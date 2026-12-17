@@ -16,6 +16,7 @@ import caseReviewRoutes from './routes/caseReviewRoutes.js';
 import publicationRoutes from './routes/publicationRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import writingRoutes from './routes/writingRoutes.js';
+import analyticsRoutes from './routes/analyticsRoutes.js';
 
 const app = express();
 const PORT = Number(process.env.PORT || 5000);
@@ -119,6 +120,7 @@ app.use('/api/cases', caseReviewRoutes);
 app.use('/api/publications', publicationRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/writing', writingRoutes);
+app.use('/api/analytics', analyticsRoutes);
 
 app.use('/api', (_req, res) => {
   res.status(404).json({
