@@ -184,6 +184,7 @@
         }
       }
     </style>
+    <script src="../assets/js/admin-analytics.js" defer></script>
   </head>
 
   <body class="min-h-screen">
@@ -698,75 +699,5 @@
         </footer>
       </div>
     </main>
-
-    <script>
-      // Theme
-      const themeToggle = document.getElementById("themeToggle");
-
-      function updateThemeIcon() {
-        const isDark = document.documentElement.classList.contains("dark");
-
-        themeToggle.innerHTML = isDark
-          ? '<i data-lucide="sun" class="h-4 w-4"></i>'
-          : '<i data-lucide="moon" class="h-4 w-4"></i>';
-
-        lucide.createIcons();
-      }
-
-      themeToggle.addEventListener("click", () => {
-        const isDark = document.documentElement.classList.toggle("dark");
-
-        localStorage.setItem("lex-portfolio-theme", isDark ? "dark" : "light");
-
-        updateThemeIcon();
-      });
-
-      // Sidebar
-      function toggleSidebar() {
-        document.getElementById("sidebar").classList.toggle("open");
-        document.getElementById("sidebarOverlay").classList.toggle("hidden");
-      }
-
-      // Analytics controls
-      function changePeriod() {
-        const period = document.getElementById("periodFilter").value;
-
-        alert(
-          `The ${period}-day analytics filter will work after backend integration.`,
-        );
-      }
-
-      function refreshAnalytics() {
-        alert(
-          "Analytics are not connected to the backend yet. No data can be refreshed.",
-        );
-      }
-
-      function searchVisitors() {
-        const search = document.getElementById("visitorSearch").value.trim();
-
-        if (search.length > 0) {
-          // Search will be connected to the visitor API.
-        }
-      }
-
-      function exportVisitors() {
-        alert(
-          "Visitor data export will be available after backend integration.",
-        );
-      }
-
-      function logout() {
-        alert(
-          "Authentication and sign-out will be connected during backend development.",
-        );
-      }
-
-      // Initialisation
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      updateThemeIcon();
-      lucide.createIcons();
-    </script>
   </body>
 </html>
