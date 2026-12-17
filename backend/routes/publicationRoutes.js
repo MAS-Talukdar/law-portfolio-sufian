@@ -5,11 +5,11 @@ import { requireAdmin } from '../middleware/requireAdmin.js';
 
 const router = express.Router();
 
-const PUBLICATION_FIELDS = [
+const FIELDS = [
   'title',
-  'type',
-  'journal',
-  'year',
+  'publication_type',
+  'journal_name',
+  'publication_year',
   'authors',
   'publisher',
   'description',
@@ -20,56 +20,82 @@ const PUBLICATION_FIELDS = [
   'issn',
   'external_url',
   'pdf_url',
-  'featured'
+  'is_featured',
+  'display_order'
 ];
 
-const ALLOWED_STATUSES = ['draft', 'published', 'archived'];
+const ALIASES = {
+  type: 'publication_type',
+  journal: 'journal_name',
+  year: 'publication_year',
+  featured: 'is_featured'
+};
 
-function isValidId(id) {
+const STATUSES = ['draft', 'published', 'archived'];
+
+function validId(id) {
   return /^\d+$/.test(String(id));
 }
 
-function getProvidedFields(body, allowedFields) {
-  return allowedFields.filter(field =>
+function normalizeBody(body = {}) {
+  const normalized = { ...body };
+
+  for (const [oldName, newName] of Object.entries(ALIASES)) {
+    if (
+      Object.prototype.hasOwnProperty.call(normalized, oldName) &&
+      !Object.prototype.hasOwnProperty.call(normalized, newName)
+    ) {
+      normalized[newName] = normalized[oldName];
+    }
+
+    delete normalized[oldName];
+  }
+
+  return normalized;
+}
+
+function makeSlug(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 220);
+}
+
+function getFields(body) {
+  return FIELDS.filter(field =>
     Object.prototype.hasOwnProperty.call(body, field)
   );
 }
 
-/*
-|--------------------------------------------------------------------------
-| ADMIN: Get all publications
-| IMPORTANT: Keep fixed admin routes before dynamic routes.
-|--------------------------------------------------------------------------
-*/
+// ADMIN: all publications
 router.get('/admin/all', requireAdmin, async (req, res) => {
   try {
-    const result = await pool.query(`
-      SELECT *
-      FROM publications
-      ORDER BY year DESC NULLS LAST, id DESC
-    `);
+    const result = await pool.query(
+      `SELECT *
+       FROM publications
+       ORDER BY publication_year DESC NULLS LAST, id DESC`
+    );
 
-    return res.json({
+    res.json({
       success: true,
       publications: result.rows
     });
   } catch (error) {
-    console.error('Admin publication list error:', error);
-    return res.status(500).json({
+    console.error('Admin publication list:', error);
+    res.status(500).json({
       success: false,
       message: 'Could not load publications.'
     });
   }
 });
 
-/*
-|--------------------------------------------------------------------------
-| ADMIN: Create publication
-|--------------------------------------------------------------------------
-*/
+// ADMIN: create publication; always draft
 router.post('/', requireAdmin, async (req, res) => {
   try {
-    const body = req.body || {};
+    const body = normalizeBody(req.body);
 
     if (typeof body.title !== 'string' || !body.title.trim()) {
       return res.status(400).json({
@@ -78,14 +104,13 @@ router.post('/', requireAdmin, async (req, res) => {
       });
     }
 
-    const fields = getProvidedFields(body, PUBLICATION_FIELDS);
+    const fields = getFields(body);
     const values = fields.map(field => body[field]);
 
-    // Every new publication starts as a draft.
-    fields.push('status');
-    values.push('draft');
+    fields.push('slug', 'status');
+    values.push(makeSlug(body.title), 'draft');
 
-    const placeholders = values.map((_, index) => `$${index + 1}`);
+    const placeholders = values.map((_, i) => `$${i + 1}`);
 
     const result = await pool.query(
       `INSERT INTO publications (${fields.join(', ')})
@@ -94,42 +119,36 @@ router.post('/', requireAdmin, async (req, res) => {
       values
     );
 
-    return res.status(201).json({
+    res.status(201).json({
       success: true,
       message: 'Publication created as draft.',
       publication: result.rows[0]
     });
   } catch (error) {
-    console.error('Create publication error:', error);
-    return res.status(500).json({
+    console.error('Create publication:', error);
+    res.status(500).json({
       success: false,
       message: 'Could not create the publication.'
     });
   }
 });
 
-/*
-|--------------------------------------------------------------------------
-| ADMIN: Update publication
-|--------------------------------------------------------------------------
-*/
+// ADMIN: update publication
 router.patch('/:id', requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
 
-    if (!isValidId(id)) {
+    if (!validId(id)) {
       return res.status(400).json({
         success: false,
         message: 'Invalid publication ID.'
       });
     }
 
-    const fields = getProvidedFields(
-      req.body || {},
-      PUBLICATION_FIELDS
-    );
+    const body = normalizeBody(req.body);
+    const fields = getFields(body);
 
-    if (fields.length === 0) {
+    if (!fields.length) {
       return res.status(400).json({
         success: false,
         message: 'No editable fields were provided.'
@@ -137,8 +156,8 @@ router.patch('/:id', requireAdmin, async (req, res) => {
     }
 
     if (
-      Object.prototype.hasOwnProperty.call(req.body, 'title') &&
-      (typeof req.body.title !== 'string' || !req.body.title.trim())
+      body.title !== undefined &&
+      (typeof body.title !== 'string' || !body.title.trim())
     ) {
       return res.status(400).json({
         success: false,
@@ -146,11 +165,15 @@ router.patch('/:id', requireAdmin, async (req, res) => {
       });
     }
 
-    const values = fields.map(field => req.body[field]);
-
+    const values = fields.map(field => body[field]);
     const assignments = fields.map(
-      (field, index) => `${field} = $${index + 1}`
+      (field, i) => `${field} = $${i + 1}`
     );
+
+    if (body.title !== undefined) {
+      values.push(makeSlug(body.title));
+      assignments.push(`slug = $${values.length}`);
+    }
 
     values.push(id);
 
@@ -163,45 +186,41 @@ router.patch('/:id', requireAdmin, async (req, res) => {
       values
     );
 
-    if (!result.rows[0]) {
+    if (!result.rowCount) {
       return res.status(404).json({
         success: false,
         message: 'Publication not found.'
       });
     }
 
-    return res.json({
+    res.json({
       success: true,
       message: 'Publication updated.',
       publication: result.rows[0]
     });
   } catch (error) {
-    console.error('Update publication error:', error);
-    return res.status(500).json({
+    console.error('Update publication:', error);
+    res.status(500).json({
       success: false,
       message: 'Could not update the publication.'
     });
   }
 });
 
-/*
-|--------------------------------------------------------------------------
-| ADMIN: Change publication status
-|--------------------------------------------------------------------------
-*/
+// ADMIN: change status
 router.patch('/:id/status', requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
     const { status } = req.body || {};
 
-    if (!isValidId(id)) {
+    if (!validId(id)) {
       return res.status(400).json({
         success: false,
         message: 'Invalid publication ID.'
       });
     }
 
-    if (!ALLOWED_STATUSES.includes(status)) {
+    if (!STATUSES.includes(status)) {
       return res.status(400).json({
         success: false,
         message: 'Invalid status.'
@@ -211,99 +230,92 @@ router.patch('/:id/status', requireAdmin, async (req, res) => {
     const result = await pool.query(
       `UPDATE publications
        SET status = $1,
+           published_at = CASE
+             WHEN $1 = 'published'
+               THEN COALESCE(published_at, NOW())
+             ELSE NULL
+           END,
            updated_at = NOW()
        WHERE id = $2
        RETURNING *`,
       [status, id]
     );
 
-    if (!result.rows[0]) {
+    if (!result.rowCount) {
       return res.status(404).json({
         success: false,
         message: 'Publication not found.'
       });
     }
 
-    return res.json({
+    res.json({
       success: true,
       message: `Publication status changed to ${status}.`,
       publication: result.rows[0]
     });
   } catch (error) {
-    console.error('Publication status error:', error);
-    return res.status(500).json({
+    console.error('Publication status:', error);
+    res.status(500).json({
       success: false,
       message: 'Could not change publication status.'
     });
   }
 });
 
-/*
-|--------------------------------------------------------------------------
-| PUBLIC: Get published publications
-|--------------------------------------------------------------------------
-*/
+// PUBLIC: published publications
 router.get('/', async (req, res) => {
   try {
-    const result = await pool.query(`
-      SELECT *
-      FROM publications
-      WHERE status = 'published'
-      ORDER BY featured DESC, year DESC NULLS LAST, id DESC
-    `);
+    const result = await pool.query(
+      `SELECT *
+       FROM publications
+       WHERE status = 'published'
+       ORDER BY is_featured DESC,
+                publication_year DESC NULLS LAST,
+                published_at DESC NULLS LAST`
+    );
 
-    return res.json({
+    res.json({
       success: true,
       publications: result.rows
     });
   } catch (error) {
-    console.error('Public publication list error:', error);
-    return res.status(500).json({
+    console.error('Public publications:', error);
+    res.status(500).json({
       success: false,
       message: 'Could not load publications.'
     });
   }
 });
 
-/*
-|--------------------------------------------------------------------------
-| PUBLIC: Get one published publication
-|--------------------------------------------------------------------------
-*/
+// PUBLIC: one publication by ID or slug
 router.get('/:id', async (req, res) => {
   try {
     const { id } = req.params;
-
-    if (!isValidId(id)) {
-      return res.status(404).json({
-        success: false,
-        message: 'Publication not found.'
-      });
-    }
+    const isId = validId(id);
 
     const result = await pool.query(
       `SELECT *
        FROM publications
-       WHERE id = $1
-         AND status = 'published'
+       WHERE status = 'published'
+         AND ${isId ? 'id = $1' : 'slug = $1'}
        LIMIT 1`,
       [id]
     );
 
-    if (!result.rows[0]) {
+    if (!result.rowCount) {
       return res.status(404).json({
         success: false,
-        message: 'Publication not found.'
+        message: 'Published publication not found.'
       });
     }
 
-    return res.json({
+    res.json({
       success: true,
       publication: result.rows[0]
     });
   } catch (error) {
-    console.error('Public publication detail error:', error);
-    return res.status(500).json({
+    console.error('Public publication detail:', error);
+    res.status(500).json({
       success: false,
       message: 'Could not load the publication.'
     });

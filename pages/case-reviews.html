@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Case Reviews | MD. ABU SUFIAN TALUKDAR</title>
+
+    <meta
+      name="description"
+      content="Explore legal case reviews, judicial decisions, case analysis and legal reasoning by MD. Abu Sufian Talukdar."
+    />
+
+    <meta name="author" content="MD. Abu Sufian Talukdar" />
+    <meta name="theme-color" content="#F8F7F3" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ivory: "#F8F7F3",
+              paper: "#FFFFFF",
+              charcoal: "#292929",
+              muted: "#77736F",
+              burgundy: "#783D45",
+              line: "#E8E4DE",
+            },
+            fontFamily: {
+              serif: ["Playfair Display", "Georgia", "serif"],
+              sans: ["DM Sans", "Arial", "sans-serif"],
+            },
+            letterSpacing: {
+              editorial: "0.18em",
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      :root {
+        color-scheme: light;
+        --background: #f8f7f3;
+        --surface: #ffffff;
+        --text: #292929;
+        --muted: #77736f;
+        --accent: #783d45;
+        --border: #e8e4de;
+      }
+
+      html.dark {
+        color-scheme: dark;
+        --background: #171717;
+        --surface: #222222;
+        --text: #f1eee9;
+        --muted: #aaa49d;
+        --accent: #c18a91;
+        --border: #373331;
+      }
+
+      body {
+        background: var(--background);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        transition:
+          background-color 0.25s ease,
+          color 0.25s ease;
+      }
+
+      .theme-bg {
+        background-color: var(--background);
+      }
+      .theme-surface {
+        background-color: var(--surface);
+      }
+      .theme-text {
+        color: var(--text);
+      }
+      .theme-muted {
+        color: var(--muted);
+      }
+      .theme-accent {
+        color: var(--accent);
+      }
+      .theme-border {
+        border-color: var(--border);
+      }
+
+      .editorial-heading {
+        font-family: "Playfair Display", Georgia, serif;
+      }
+
+      .nav-link {
+        position: relative;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -7px;
+        width: 0;
+        height: 1px;
+        background: var(--accent);
+        transition: width 0.25s ease;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .primary-button {
+        background: var(--accent);
+        color: white;
+        transition: 0.2s ease;
+      }
+
+      .primary-button:hover {
+        opacity: 0.88;
+        transform: translateY(-2px);
+      }
+
+      .outline-button {
+        border: 1px solid var(--border);
+        transition: 0.2s ease;
+      }
+
+      .outline-button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .mobile-menu {
+        display: none;
+      }
+      .mobile-menu.open {
+        display: block;
+      }
+
+      .case-card {
+        transition:
+          border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .case-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-3px);
+      }
+
+      .filter-control {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        outline: none;
+      }
+
+      .filter-control:focus {
+        border-color: var(--accent);
+      }
+
+      ::selection {
+        background: var(--accent);
+        color: white;
+      }
+    </style>
+
+    <script>
+      (() => {
+        const savedTheme = localStorage.getItem("lex-portfolio-theme");
+
+        if (
+          savedTheme === "dark" ||
+          (!savedTheme &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header
+      class="sticky top-0 z-50 border-b theme-border theme-bg bg-opacity-95 backdrop-blur-md"
+    >
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="h-20 flex items-center justify-between">
+          <a href="../index.html" class="flex items-center gap-3">
+            <div
+              class="w-11 h-11 border theme-border flex items-center justify-center"
+            >
+              <span class="editorial-heading text-xl theme-accent">ST.</span>
+            </div>
+
+            <div>
+              <p class="text-sm font-semibold tracking-wide theme-text">
+                MD. ABU SUFIAN TALUKDAR
+              </p>
+
+              <p class="text-[9px] tracking-editorial theme-muted mt-1">
+                PERSONAL LEGAL PORTFOLIO
+              </p>
+            </div>
+          </a>
+
+          <!-- <!-- <nav class="hidden lg:flex items-center gap-8"> -->
+            <a href="../index.html" class="nav-link text-sm theme-muted"
+              >Home</a
+            >
+            <a href="about.html" class="nav-link text-sm theme-muted">About</a>
+            <a href="research.html" class="nav-link text-sm theme-muted"
+              >Research</a
+            >
+            <a href="case-reviews.html" class="nav-link text-sm theme-accent"
+              >Case Reviews</a
+            >
+            <a href="publications.html" class="nav-link text-sm theme-muted"
+              >Publications</a
+            >
+            <a href="contact.html" class="nav-link text-sm theme-muted"
+              >Contact</a
+            >
+          </nav>
+
+          <div class="flex items-center gap-4">
+            <button
+              id="themeToggle"
+              type="button"
+              aria-label="Switch theme"
+              class="w-10 h-10 flex items-center justify-center rounded-full outline-button theme-text"
+            >
+              <i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i>
+            </button>
+
+            <a
+              href="contact.html"
+              class="hidden sm:inline-flex primary-button px-5 py-3 text-xs tracking-wide"
+            >
+              GET IN TOUCH
+            </a>
+
+            <button
+              id="mobileMenuButton"
+              type="button"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              class="lg:hidden w-10 h-10 flex items-center justify-center outline-button theme-text"
+            >
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <nav
+          id="mobileMenu"
+          class="mobile-menu lg:hidden border-t theme-border py-5"
+        >
+          <div class="flex flex-col gap-5">
+            <a href="../index.html" class="text-sm theme-muted">Home</a>
+            <a href="about.html" class="text-sm theme-muted">About</a>
+            <a href="research.html" class="text-sm theme-muted">Research</a>
+            <a href="case-reviews.html" class="text-sm theme-accent"
+              >Case Reviews</a
+            >
+            <a href="publications.html" class="text-sm theme-muted"
+              >Publications</a
+            >
+            <a href="education.html" class="text-sm theme-muted">Education</a>
+            <a href="skills.html" class="text-sm theme-muted">Skills</a>
+            <a href="writing.html" class="text-sm theme-muted">Writing</a>
+            <a href="contact.html" class="text-sm theme-muted">Contact</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section
+        class="max-w-7xl mx-auto px-6 lg:px-10 pt-20 pb-24 lg:pt-28 lg:pb-32"
+      >
+        <div class="max-w-4xl">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-px theme-accent bg-current"></span>
+
+            <p
+              class="text-[10px] tracking-editorial theme-accent font-semibold"
+            >
+              CASE LAW & JUDICIAL ANALYSIS
+            </p>
+          </div>
+
+          <h1
+            class="editorial-heading text-5xl sm:text-6xl lg:text-7xl theme-text leading-tight mt-8"
+          >
+            Understanding
+            <span class="theme-accent italic">Judicial Decisions.</span>
+          </h1>
+
+          <p class="theme-muted text-base lg:text-lg leading-8 max-w-2xl mt-9">
+            A collection of case notes and legal analyses focused on judicial
+            reasoning, statutory interpretation, constitutional principles and
+            the development of law.
+          </p>
+
+          <div class="flex items-center gap-3 mt-10 text-xs theme-muted">
+            <a href="../index.html" class="hover:theme-accent">Home</a>
+            <i data-lucide="chevron-right" class="w-3 h-3"></i>
+            <span class="theme-accent">Case Reviews</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CASE LIBRARY INTRO -->
+      <section class="theme-surface border-y theme-border">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20">
+          <div class="grid md:grid-cols-3 gap-12">
+            <div>
+              <p
+                class="text-[10px] tracking-editorial theme-accent font-semibold"
+              >
+                CASE LAW LIBRARY
+              </p>
+
+              <h2 class="editorial-heading text-3xl theme-text mt-5">
+                Decisions.
+                <span class="theme-accent italic">Principles.</span>
+                Analysis.
+              </h2>
+            </div>
+
+            <div class="md:col-span-2">
+              <p class="text-sm theme-muted leading-8">
+                Judicial decisions are an essential source of legal
+                understanding. A careful case review considers the facts,
+                issues, arguments, applicable legal principles and the court's
+                reasoning.
+              </p>
+
+              <p class="text-sm theme-muted leading-8 mt-5">
+                This library is designed to present case analyses in a
+                structured and accessible format, with appropriate references to
+                authoritative sources.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CASE SEARCH AND FILTERS -->
+      <section class="max-w-7xl mx-auto px-6 lg:px-10 py-24">
+        <div
+          class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12"
+        >
+          <div>
+            <p
+              class="text-[10px] tracking-editorial theme-accent font-semibold"
+            >
+              01 / CASE COLLECTION
+            </p>
+
+            <h2 class="editorial-heading text-4xl lg:text-5xl theme-text mt-6">
+              Browse Case Reviews.
+            </h2>
+          </div>
+
+          <p class="text-sm theme-muted leading-7 max-w-sm">
+            Search and filter case analyses by title, court or decision year.
+          </p>
+        </div>
+
+        <!-- Search -->
+        <div class="theme-surface border theme-border p-6 lg:p-8">
+          <label for="caseSearch" class="text-xs font-semibold theme-text">
+            SEARCH CASE REVIEWS
+          </label>
+
+          <div class="relative mt-3">
+            <i
+              data-lucide="search"
+              class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 theme-muted"
+            ></i>
+
+            <input
+              id="caseSearch"
+              type="search"
+              placeholder="Search by case title, citation or legal issue..."
+              class="filter-control w-full py-4 pl-12 pr-5 text-sm"
+            />
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+            <div>
+              <label for="courtFilter" class="text-xs theme-muted">
+                Court
+              </label>
+
+              <select
+                id="courtFilter"
+                class="filter-control w-full px-4 py-3 mt-2 text-sm"
+              >
+                <option value="">All Courts</option>
+                <option value="supreme">Supreme Court of Bangladesh</option>
+                <option value="appellate">Appellate Division</option>
+                <option value="high-court">High Court Division</option>
+                <option value="international">International Courts</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="yearFilter" class="text-xs theme-muted">
+                Decision Year
+              </label>
+
+              <select
+                id="yearFilter"
+                class="filter-control w-full px-4 py-3 mt-2 text-sm"
+              >
+                <option value="">All Years</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="topicFilter" class="text-xs theme-muted">
+                Legal Subject
+              </label>
+
+              <select
+                id="topicFilter"
+                class="filter-control w-full px-4 py-3 mt-2 text-sm"
+              >
+                <option value="">All Subjects</option>
+                <option value="constitutional">Constitutional Law</option>
+                <option value="criminal">Criminal Law</option>
+                <option value="jurisprudence">Jurisprudence</option>
+                <option value="human-rights">Human Rights</option>
+                <option value="administrative">Administrative Law</option>
+                <option value="civil">Civil Law</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-between items-center gap-4 mt-7">
+            <p class="text-xs theme-muted" id="resultCount">0 case reviews</p>
+
+            <button
+              id="resetFilters"
+              class="text-xs font-semibold theme-accent"
+            >
+              RESET FILTERS
+            </button>
+          </div>
+        </div>
+
+        <!-- Case List -->
+        <div class="mt-12">
+          <div id="caseGrid" class="grid md:grid-cols-2 gap-6">
+            <!-- Empty State -->
+            <div
+              id="emptyState"
+              class="md:col-span-2 border theme-border p-12 lg:p-20 text-center"
+            >
+              <i
+                data-lucide="folder-search"
+                class="w-12 h-12 theme-accent mx-auto"
+              ></i>
+
+              <h3 class="editorial-heading text-2xl theme-text mt-7">
+                No Case Reviews Available
+              </h3>
+
+              <p class="text-sm theme-muted leading-7 max-w-lg mx-auto mt-5">
+                No case analyses have been published yet. New reviews will
+                appear here once verified research and analysis are available.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CASE ANALYSIS STRUCTURE -->
+      <section class="theme-surface border-y theme-border">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-24 lg:py-28">
+          <div class="max-w-3xl">
+            <p
+              class="text-[10px] tracking-editorial theme-accent font-semibold"
+            >
+              02 / ANALYTICAL FRAMEWORK
+            </p>
+
+            <h2 class="editorial-heading text-4xl lg:text-5xl theme-text mt-6">
+              Anatomy of a Case Review.
+            </h2>
+
+            <p class="text-sm theme-muted leading-8 mt-6">
+              Each detailed case analysis will follow a structured approach to
+              help readers understand the decision and its legal significance.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+            <article class="border-t theme-border pt-7">
+              <span class="editorial-heading text-3xl theme-accent">01</span>
+
+              <h3 class="editorial-heading text-xl theme-text mt-6">
+                Case Identification
+              </h3>
+
+              <p class="text-sm theme-muted leading-7 mt-4">
+                Case title, citation, court, case number and date of judgment.
+              </p>
+            </article>
+
+            <article class="border-t theme-border pt-7">
+              <span class="editorial-heading text-3xl theme-accent">02</span>
+
+              <h3 class="editorial-heading text-xl theme-text mt-6">
+                Material Facts
+              </h3>
+
+              <p class="text-sm theme-muted leading-7 mt-4">
+                Relevant factual background and procedural history.
+              </p>
+            </article>
+
+            <article class="border-t theme-border pt-7">
+              <span class="editorial-heading text-3xl theme-accent">03</span>
+
+              <h3 class="editorial-heading text-xl theme-text mt-6">
+                Legal Issues
+              </h3>
+
+              <p class="text-sm theme-muted leading-7 mt-4">
+                The principal questions of law considered by the court.
+              </p>
+            </article>
+
+            <article class="border-t theme-border pt-7">
+              <span class="editorial-heading text-3xl theme-accent">04</span>
+
+              <h3 class="editorial-heading text-xl theme-text mt-6">
+                Arguments
+              </h3>
+
+              <p class="text-sm theme-muted leading-7 mt-4">
+                Relevant submissions and competing legal positions of the
+                parties.
+              </p>
+            </article>
+
+            <article class="border-t theme-border pt-7">
+              <span class="editorial-heading text-3xl theme-accent">05</span>
+
+              <h3 class="editorial-heading text-xl theme-text mt-6">
+                Judicial Reasoning
+              </h3>
+
+              <p class="text-sm theme-muted leading-7 mt-4">
+                The court's reasoning, applicable principles and legal
+                interpretation.
+              </p>
+            </article>
+
+            <article class="border-t theme-border pt-7">
+              <span class="editorial-heading text-3xl theme-accent">06</span>
+
+              <h3 class="editorial-heading text-xl theme-text mt-6">
+                Legal Significance
+              </h3>
+
+              <p class="text-sm theme-muted leading-7 mt-4">
+                The decision's significance, implications and relevant
+                observations.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOURCE POLICY -->
+      <section class="max-w-7xl mx-auto px-6 lg:px-10 py-24 lg:py-28">
+        <div class="grid lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-5">
+            <p
+              class="text-[10px] tracking-editorial theme-accent font-semibold"
+            >
+              03 / RESEARCH STANDARDS
+            </p>
+
+            <h2 class="editorial-heading text-4xl lg:text-5xl theme-text mt-6">
+              Accuracy Before Assertion.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-6 lg:col-start-7">
+            <p class="text-sm theme-muted leading-8">
+              Legal analysis must be supported by reliable legal materials. Case
+              references and citations should be checked against authoritative
+              sources wherever possible.
+            </p>
+
+            <div class="space-y-6 mt-9">
+              <div class="flex gap-4">
+                <i
+                  data-lucide="check-circle-2"
+                  class="w-5 h-5 theme-accent shrink-0"
+                ></i>
+
+                <p class="text-sm theme-muted leading-7">
+                  Accurate case names, citations and court details.
+                </p>
+              </div>
+
+              <div class="flex gap-4">
+                <i
+                  data-lucide="check-circle-2"
+                  class="w-5 h-5 theme-accent shrink-0"
+                ></i>
+
+                <p class="text-sm theme-muted leading-7">
+                  Clear distinction between judicial holdings and personal
+                  commentary.
+                </p>
+              </div>
+
+              <div class="flex gap-4">
+                <i
+                  data-lucide="check-circle-2"
+                  class="w-5 h-5 theme-accent shrink-0"
+                ></i>
+
+                <p class="text-sm theme-muted leading-7">
+                  Appropriate references to legislation and reported judgments.
+                </p>
+              </div>
+
+              <div class="flex gap-4">
+                <i
+                  data-lucide="check-circle-2"
+                  class="w-5 h-5 theme-accent shrink-0"
+                ></i>
+
+                <p class="text-sm theme-muted leading-7">
+                  Transparent acknowledgement of uncertainty where a source
+                  cannot be verified.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT CTA -->
+      <section class="theme-surface border-y theme-border">
+        <div class="max-w-5xl mx-auto px-6 py-24 lg:py-28 text-center">
+          <p class="text-[10px] tracking-editorial theme-accent font-semibold">
+            LEGAL DISCUSSION
+          </p>
+
+          <h2 class="editorial-heading text-4xl lg:text-5xl theme-text mt-7">
+            Every judgment tells a story of law.
+          </h2>
+
+          <p class="text-sm theme-muted leading-8 max-w-xl mx-auto mt-6">
+            Interested in discussing legal principles, judicial reasoning or
+            academic research?
+          </p>
+
+          <a
+            href="contact.html"
+            class="primary-button inline-flex items-center gap-3 px-8 py-4 text-xs tracking-wide mt-9"
+          >
+            START A CONVERSATION
+
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="theme-surface border-t theme-border">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-8">
+        <div class="grid md:grid-cols-12 gap-12 pb-14">
+          <div class="md:col-span-5">
+            <a href="../index.html" class="inline-flex items-center gap-3">
+              <div
+                class="w-11 h-11 border theme-border flex items-center justify-center"
+              >
+                <span class="editorial-heading text-xl theme-accent">ST.</span>
+              </div>
+
+              <div>
+                <p class="text-sm font-semibold theme-text tracking-wide">
+                  MD. ABU SUFIAN TALUKDAR
+                </p>
+
+                <p class="text-[9px] tracking-editorial theme-muted mt-1">
+                  PERSONAL LEGAL PORTFOLIO
+                </p>
+              </div>
+            </a>
+
+            <p class="theme-muted text-sm leading-7 max-w-sm mt-7">
+              Exploring Law. Questioning Ideas. Understanding Justice.
+            </p>
+          </div>
+
+          <div class="md:col-span-3">
+            <h3 class="text-xs font-semibold theme-text tracking-wide">
+              EXPLORE
+            </h3>
+
+            <div class="flex flex-col gap-4 mt-6">
+              <a href="../index.html" class="text-sm theme-muted">Home</a>
+              <a href="about.html" class="text-sm theme-muted">About</a>
+              <a href="research.html" class="text-sm theme-muted">Research</a>
+              <a href="case-reviews.html" class="text-sm theme-accent"
+                >Case Reviews</a
+              >
+            </div>
+          </div>
+
+          <div class="md:col-span-4">
+            <h3 class="text-xs font-semibold theme-text tracking-wide">
+              CONNECT
+            </h3>
+
+            <div class="flex flex-col gap-4 mt-6">
+              <a href="publications.html" class="text-sm theme-muted"
+                >Publications</a
+              >
+              <a href="education.html" class="text-sm theme-muted">Education</a>
+              <a href="writing.html" class="text-sm theme-muted">Writing</a>
+              <a href="contact.html" class="text-sm theme-muted">Contact</a>
+              <a href="privacy.html" class="text-sm theme-muted"
+                >Privacy Policy</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="border-t theme-border pt-7 flex flex-col sm:flex-row justify-between gap-5"
+        >
+          <p class="text-xs theme-muted">
+            © <span id="currentYear"></span> MD. Abu Sufian Talukdar. All rights
+            reserved.
+          </p>
+
+          <p class="text-xs theme-muted">
+            Designed with purpose and simplicity.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      // Initialize icons
+      lucide.createIcons();
+
+      // Theme Switch
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+
+      function updateThemeIcon() {
+        const isDark = document.documentElement.classList.contains("dark");
+
+        themeIcon.setAttribute("data-lucide", isDark ? "sun" : "moon");
+
+        themeToggle.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light theme" : "Switch to dark theme",
+        );
+
+        lucide.createIcons();
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+
+        localStorage.setItem("lex-portfolio-theme", isDark ? "dark" : "light");
+
+        updateThemeIcon();
+      });
+
+      updateThemeIcon();
+
+      // Mobile Navigation
+      const mobileMenuButton = document.getElementById("mobileMenuButton");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      mobileMenuButton.addEventListener("click", () => {
+        const isOpen = mobileMenu.classList.toggle("open");
+
+        mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
+
+        mobileMenuButton.innerHTML = isOpen
+          ? '<i data-lucide="x" class="w-5 h-5"></i>'
+          : '<i data-lucide="menu" class="w-5 h-5"></i>';
+
+        lucide.createIcons();
+      });
+
+      // Close Mobile Menu
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+
+          mobileMenuButton.setAttribute("aria-expanded", "false");
+
+          mobileMenuButton.innerHTML =
+            '<i data-lucide="menu" class="w-5 h-5"></i>';
+
+          lucide.createIcons();
+        });
+      });
+
+      // Case Search and Filters
+      const caseSearch = document.getElementById("caseSearch");
+      const courtFilter = document.getElementById("courtFilter");
+      const yearFilter = document.getElementById("yearFilter");
+      const topicFilter = document.getElementById("topicFilter");
+      const resetFilters = document.getElementById("resetFilters");
+
+      const resultCount = document.getElementById("resultCount");
+      const caseGrid = document.getElementById("caseGrid");
+
+      // This page starts with an empty collection.
+      // Future case records will be loaded from the backend.
+      const cases = [];
+
+      function renderCases() {
+        const searchTerm = caseSearch.value.trim().toLowerCase();
+        const selectedCourt = courtFilter.value;
+        const selectedYear = yearFilter.value;
+        const selectedTopic = topicFilter.value;
+
+        const filteredCases = cases.filter((item) => {
+          const searchableText = [
+            item.title,
+            item.citation,
+            item.caseNumber,
+            item.summary,
+            item.court,
+          ]
+            .join(" ")
+            .toLowerCase();
+
+          const matchesSearch =
+            !searchTerm || searchableText.includes(searchTerm);
+
+          const matchesCourt =
+            !selectedCourt || item.courtType === selectedCourt;
+
+          const matchesYear =
+            !selectedYear || String(item.year) === selectedYear;
+
+          const matchesTopic = !selectedTopic || item.topic === selectedTopic;
+
+          return matchesSearch && matchesCourt && matchesYear && matchesTopic;
+        });
+
+        resultCount.textContent = `${filteredCases.length} case review${filteredCases.length === 1 ? "" : "s"}`;
+
+        const existingCards = caseGrid.querySelectorAll(".case-card");
+
+        existingCards.forEach((card) => card.remove());
+
+        const emptyState = document.getElementById("emptyState");
+
+        emptyState.classList.toggle("hidden", filteredCases.length > 0);
+
+        filteredCases.forEach((item) => {
+          const card = document.createElement("article");
+
+          card.className = "case-card theme-surface border theme-border p-8";
+
+          const title = document.createElement("h3");
+          title.className = "editorial-heading text-2xl theme-text mt-4";
+          title.textContent = item.title;
+
+          const citation = document.createElement("p");
+          citation.className = "text-xs theme-accent mt-3";
+          citation.textContent = item.citation || "Citation unavailable";
+
+          const summary = document.createElement("p");
+          summary.className = "text-sm theme-muted leading-7 mt-5";
+          summary.textContent = item.summary || "";
+
+          const court = document.createElement("p");
+          court.className = "text-xs theme-muted mt-6";
+          court.textContent = `${item.court || "Court not specified"} · ${item.year || "Year not specified"}`;
+
+          card.append(citation, title, summary, court);
+          caseGrid.appendChild(card);
+        });
+
+        lucide.createIcons();
+      }
+
+      [caseSearch, courtFilter, yearFilter, topicFilter].forEach((control) => {
+        control.addEventListener(
+          control === caseSearch ? "input" : "change",
+          renderCases,
+        );
+      });
+
+      resetFilters.addEventListener("click", () => {
+        caseSearch.value = "";
+        courtFilter.value = "";
+        yearFilter.value = "";
+        topicFilter.value = "";
+
+        renderCases();
+      });
+
+      // Initial render
+      renderCases();
+
+      // Footer Year
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+    </script>
+  </body>
+</html>

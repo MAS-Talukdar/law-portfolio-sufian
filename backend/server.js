@@ -1,52 +1,50 @@
 
 import 'dotenv/config';
-import contentRoutes from './routes/contentRoutes.js';
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
 import rateLimit from 'express-rate-limit';
-import caseReviewRoutes from './routes/caseReviewRoutes.js';
+
 import { pool } from './config/db.js';
+import { verifyOrigin } from './middleware/verifyOrigin.js';
+
 import authRoutes from './routes/authRoutes.js';
+import contentRoutes from './routes/contentRoutes.js';
+import caseReviewRoutes from './routes/caseReviewRoutes.js';
 import publicationRoutes from './routes/publicationRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import writingRoutes from './routes/writingRoutes.js';
-import { verifyOrigin } from './middleware/verifyOrigin.js';
 
 const app = express();
-
-const PORT = process.env.PORT || 5000;
-const NODE_ENV = process.env.NODE_ENV || 'development';
-const IS_PRODUCTION = NODE_ENV === 'production';
+const PORT = Number(process.env.PORT || 5000);
+const isProduction = process.env.NODE_ENV === 'production';
 
 const allowedOrigins = (process.env.FRONTEND_URL || '')
   .split(',')
-  .map(origin => origin.trim())
+  .map(origin => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
-if (!process.env.SESSION_SECRET ||
-    process.env.SESSION_SECRET.length < 32) {
+if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
   throw new Error('SESSION_SECRET must contain at least 32 characters.');
 }
 
-if (allowedOrigins.length === 0) {
+if (!allowedOrigins.length) {
   throw new Error('FRONTEND_URL is missing.');
 }
 
-// TRUST PROXY
-if (IS_PRODUCTION) {
+if (isProduction) {
   app.set('trust proxy', 1);
 }
 
-// SECURITY
 app.disable('x-powered-by');
+
 app.use(helmet());
 
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
       return callback(null, true);
     }
 
@@ -60,19 +58,13 @@ app.use(cors({
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
-// GENERAL API RATE LIMIT
 app.use('/api', rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 300,
   standardHeaders: 'draft-8',
-  legacyHeaders: false,
-  message: {
-    success: false,
-    message: 'Too many requests. Please try again later.'
-  }
+  legacyHeaders: false
 }));
 
-// SESSION STORE
 const PgSession = connectPgSimple(session);
 
 const sessionStore = new PgSession({
@@ -82,7 +74,6 @@ const sessionStore = new PgSession({
   pruneSessionInterval: 15
 });
 
-// SESSION CONFIGURATION
 app.use(session({
   name: 'lexportfolio.sid',
   secret: process.env.SESSION_SECRET,
@@ -92,23 +83,24 @@ app.use(session({
   rolling: true,
   cookie: {
     httpOnly: true,
-    secure: IS_PRODUCTION,
-    sameSite: IS_PRODUCTION ? 'none' : 'lax',
+    secure: isProduction,
+    sameSite: isProduction ? 'none' : 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/'
   }
 }));
 
-// HEALTH CHECK
-app.get('/api/health', async (req, res) => {
+// IMPORTANT: Origin protection must run before API routes.
+app.use('/api', verifyOrigin);
+
+app.get('/api/health', async (_req, res) => {
   try {
     await pool.query('SELECT 1');
 
-    return res.status(200).json({
+    return res.json({
       success: true,
-      message: 'Legal Portfolio API is running.',
       database: 'connected',
-      environment: NODE_ENV,
+      environment: process.env.NODE_ENV || 'development',
       timestamp: new Date().toISOString()
     });
   } catch (error) {
@@ -116,31 +108,26 @@ app.get('/api/health', async (req, res) => {
 
     return res.status(503).json({
       success: false,
-      message: 'Database connection failed.',
       database: 'disconnected'
     });
   }
 });
 
-// AUTHENTICATION ROUTES
 app.use('/api/auth', authRoutes);
 app.use('/api/content', contentRoutes);
 app.use('/api/cases', caseReviewRoutes);
 app.use('/api/publications', publicationRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/writing', writingRoutes);
-app.use(verifyOrigin);
 
-// API 404
-app.use('/api', (req, res) => {
+app.use('/api', (_req, res) => {
   res.status(404).json({
     success: false,
     message: 'API endpoint not found.'
   });
 });
 
-// GLOBAL ERROR HANDLER
-app.use((error, req, res, next) => {
+app.use((error, _req, res, next) => {
   console.error('Server error:', error);
 
   if (res.headersSent) {
@@ -160,43 +147,29 @@ app.use((error, req, res, next) => {
   });
 });
 
-// START SERVER
 const server = app.listen(PORT, () => {
-  console.log('--------------------------------');
-  console.log('Legal Portfolio Backend');
-  console.log(`Environment: ${NODE_ENV}`);
-  console.log(`Port: ${PORT}`);
-  console.log('--------------------------------');
+  console.log(`Legal Portfolio API listening on port ${PORT}`);
 });
 
-// GRACEFUL SHUTDOWN
 let shuttingDown = false;
 
 async function shutdown(signal) {
   if (shuttingDown) return;
-  shuttingDown = true;
 
+  shuttingDown = true;
   console.log(`${signal} received. Shutting down...`);
 
-  server.close(async (error) => {
-    if (error) {
-      console.error('Server shutdown error:', error);
-    }
+  server.close(async error => {
+    if (error) console.error(error);
 
     try {
       await pool.end();
-      console.log('Database connections closed.');
       process.exit(0);
-    } catch (shutdownError) {
-      console.error('Database shutdown error:', shutdownError);
+    } catch (closeError) {
+      console.error(closeError);
       process.exit(1);
     }
   });
-
-  setTimeout(() => {
-    console.error('Forced shutdown.');
-    process.exit(1);
-  }, 10000).unref();
 }
 
 process.on('SIGTERM', () => shutdown('SIGTERM'));

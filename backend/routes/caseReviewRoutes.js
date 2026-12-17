@@ -1,209 +1,233 @@
-import express from "express";
-import { pool } from "../config/db.js";
-import { requireAdmin } from "../middleware/requireAdmin.js";
+
+import express from 'express';
+import { pool } from '../config/db.js';
+import { requireAdmin } from '../middleware/requireAdmin.js';
 
 const router = express.Router();
 
-const CASE_FIELDS = [
-  "title",
-  "case_no",
-  "citation",
-  "petitioner",
-  "respondent",
-  "court",
-  "decision_date",
-  "decision_year",
-  "legal_subject",
-  "legal_topics",
-  "legislation",
-  "summary",
-  "key_extracts",
-  "analysis",
-  "pdf_url",
-  "source_url",
-  "featured",
-  "display_order",
+const FIELDS = [
+  'case_title',
+  'case_number',
+  'citation',
+  'petitioner',
+  'respondent',
+  'court',
+  'decision_date',
+  'decision_year',
+  'legal_subject',
+  'legal_topics',
+  'legislation',
+  'case_summary',
+  'judgment_extracts',
+  'legal_analysis',
+  'pdf_url',
+  'source_url',
+  'is_featured',
+  'display_order'
 ];
 
-const ALLOWED_STATUSES = ["draft", "published", "archived"];
+const ALIASES = {
+  title: 'case_title',
+  case_no: 'case_number',
+  summary: 'case_summary',
+  key_extracts: 'judgment_extracts',
+  analysis: 'legal_analysis',
+  featured: 'is_featured'
+};
 
-function isValidId(id) {
+const STATUSES = ['draft', 'published', 'archived'];
+
+function validId(id) {
   return /^\d+$/.test(String(id));
 }
 
-function getProvidedFields(body, allowedFields) {
-  return allowedFields.filter((field) =>
-    Object.prototype.hasOwnProperty.call(body, field),
+function normalizeBody(body = {}) {
+  const normalized = { ...body };
+
+  for (const [oldName, newName] of Object.entries(ALIASES)) {
+    if (
+      Object.prototype.hasOwnProperty.call(normalized, oldName) &&
+      !Object.prototype.hasOwnProperty.call(normalized, newName)
+    ) {
+      normalized[newName] = normalized[oldName];
+    }
+
+    delete normalized[oldName];
+  }
+
+  return normalized;
+}
+
+function getFields(body) {
+  return FIELDS.filter(field =>
+    Object.prototype.hasOwnProperty.call(body, field)
   );
 }
 
-/*
-|--------------------------------------------------------------------------
-| ADMIN: Get all case reviews
-| IMPORTANT: Keep this route before GET /:id.
-|--------------------------------------------------------------------------
-*/
-router.get("/admin/all", requireAdmin, async (req, res) => {
-  try {
-    const result = await pool.query(`
-      SELECT *
-      FROM case_reviews
-      ORDER BY display_order ASC, id DESC
-    `);
+function makeSlug(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 220);
+}
 
-    return res.json({
-      success: true,
-      cases: result.rows,
-    });
+// ADMIN: all case reviews
+router.get('/admin/all', requireAdmin, async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT *
+       FROM case_reviews
+       ORDER BY display_order ASC, updated_at DESC, id DESC`
+    );
+
+    res.json({ success: true, cases: result.rows });
   } catch (error) {
-    console.error("Admin case list error:", error);
-    return res.status(500).json({
+    console.error('Admin case list:', error);
+    res.status(500).json({
       success: false,
-      message: "Could not load case reviews.",
+      message: 'Could not load case reviews.'
     });
   }
 });
 
-/*
-|--------------------------------------------------------------------------
-| ADMIN: Create a case review
-|--------------------------------------------------------------------------
-*/
-router.post("/", requireAdmin, async (req, res) => {
+// ADMIN: create case review; always draft
+router.post('/', requireAdmin, async (req, res) => {
   try {
-    const body = req.body || {};
+    const body = normalizeBody(req.body);
 
-    if (typeof body.title !== "string" || !body.title.trim()) {
+    if (
+      typeof body.case_title !== 'string' ||
+      !body.case_title.trim()
+    ) {
       return res.status(400).json({
         success: false,
-        message: "Case title is required.",
+        message: 'Case title is required.'
       });
     }
 
-    const fields = getProvidedFields(body, CASE_FIELDS);
-    const values = fields.map((field) => body[field]);
+    const fields = getFields(body);
+    const values = fields.map(field => body[field]);
 
-    // New case reviews are always drafts.
-    fields.push("status");
-    values.push("draft");
+    fields.push('slug', 'status');
+    values.push(makeSlug(body.case_title), 'draft');
 
-    const placeholders = values.map((_, index) => `$${index + 1}`);
+    const placeholders = values.map((_, i) => `$${i + 1}`);
 
     const result = await pool.query(
-      `INSERT INTO case_reviews (${fields.join(", ")})
-       VALUES (${placeholders.join(", ")})
+      `INSERT INTO case_reviews (${fields.join(', ')})
+       VALUES (${placeholders.join(', ')})
        RETURNING *`,
-      values,
+      values
     );
 
-    return res.status(201).json({
+    res.status(201).json({
       success: true,
-      message: "Case review created as draft.",
-      case: result.rows[0],
+      message: 'Case review created as draft.',
+      case: result.rows[0]
     });
   } catch (error) {
-    console.error("Create case review error:", error);
-    return res.status(500).json({
+    console.error('Create case review:', error);
+    res.status(500).json({
       success: false,
-      message: "Could not create the case review.",
+      message: 'Could not create the case review.'
     });
   }
 });
 
-/*
-|--------------------------------------------------------------------------
-| ADMIN: Update a case review
-|--------------------------------------------------------------------------
-*/
-router.patch("/:id", requireAdmin, async (req, res) => {
+// ADMIN: update case review
+router.patch('/:id', requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
 
-    if (!isValidId(id)) {
+    if (!validId(id)) {
       return res.status(400).json({
         success: false,
-        message: "Invalid case review ID.",
+        message: 'Invalid case review ID.'
       });
     }
 
-    const fields = getProvidedFields(req.body || {}, CASE_FIELDS);
+    const body = normalizeBody(req.body);
+    const fields = getFields(body);
 
-    if (fields.length === 0) {
+    if (!fields.length) {
       return res.status(400).json({
         success: false,
-        message: "No editable fields were provided.",
+        message: 'No editable fields were provided.'
       });
     }
 
     if (
-      Object.prototype.hasOwnProperty.call(req.body, "title") &&
-      (typeof req.body.title !== "string" || !req.body.title.trim())
+      body.case_title !== undefined &&
+      (typeof body.case_title !== 'string' || !body.case_title.trim())
     ) {
       return res.status(400).json({
         success: false,
-        message: "Case title cannot be empty.",
+        message: 'Case title cannot be empty.'
       });
     }
 
-    const values = fields.map((field) => req.body[field]);
-
+    const values = fields.map(field => body[field]);
     const assignments = fields.map(
-      (field, index) => `${field} = $${index + 1}`,
+      (field, i) => `${field} = $${i + 1}`
     );
+
+    if (body.case_title !== undefined) {
+      values.push(makeSlug(body.case_title));
+      assignments.push(`slug = $${values.length}`);
+    }
 
     values.push(id);
 
     const result = await pool.query(
       `UPDATE case_reviews
-       SET ${assignments.join(", ")},
+       SET ${assignments.join(', ')},
            updated_at = NOW()
        WHERE id = $${values.length}
        RETURNING *`,
-      values,
+      values
     );
 
-    if (!result.rows[0]) {
+    if (!result.rowCount) {
       return res.status(404).json({
         success: false,
-        message: "Case review not found.",
+        message: 'Case review not found.'
       });
     }
 
-    return res.json({
+    res.json({
       success: true,
-      message: "Case review updated.",
-      case: result.rows[0],
+      message: 'Case review updated.',
+      case: result.rows[0]
     });
   } catch (error) {
-    console.error("Update case review error:", error);
-    return res.status(500).json({
+    console.error('Update case review:', error);
+    res.status(500).json({
       success: false,
-      message: "Could not update the case review.",
+      message: 'Could not update the case review.'
     });
   }
 });
 
-/*
-|--------------------------------------------------------------------------
-| ADMIN: Change publication status
-|--------------------------------------------------------------------------
-*/
-router.patch("/:id/status", requireAdmin, async (req, res) => {
+// ADMIN: change status
+router.patch('/:id/status', requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
     const { status } = req.body || {};
 
-    if (!isValidId(id)) {
+    if (!validId(id)) {
       return res.status(400).json({
         success: false,
-        message: "Invalid case review ID.",
+        message: 'Invalid case review ID.'
       });
     }
 
-    if (!ALLOWED_STATUSES.includes(status)) {
+    if (!STATUSES.includes(status)) {
       return res.status(400).json({
         success: false,
-        message: "Invalid status.",
+        message: 'Invalid status.'
       });
     }
 
@@ -218,99 +242,80 @@ router.patch("/:id/status", requireAdmin, async (req, res) => {
            updated_at = NOW()
        WHERE id = $2
        RETURNING *`,
-      [status, id],
+      [status, id]
     );
 
-    if (!result.rows[0]) {
+    if (!result.rowCount) {
       return res.status(404).json({
         success: false,
-        message: "Case review not found.",
+        message: 'Case review not found.'
       });
     }
 
-    return res.json({
+    res.json({
       success: true,
       message: `Case review status changed to ${status}.`,
-      case: result.rows[0],
+      case: result.rows[0]
     });
   } catch (error) {
-    console.error("Case review status error:", error);
-    return res.status(500).json({
+    console.error('Change case status:', error);
+    res.status(500).json({
       success: false,
-      message: "Could not change case review status.",
+      message: 'Could not change case review status.'
     });
   }
 });
 
-/*
-|--------------------------------------------------------------------------
-| PUBLIC: Get published case reviews
-|--------------------------------------------------------------------------
-*/
-router.get("/", async (req, res) => {
+// PUBLIC: published case reviews
+router.get('/', async (req, res) => {
   try {
-    const result = await pool.query(`
-      SELECT *
-      FROM case_reviews
-      WHERE status = 'published'
-      ORDER BY featured DESC, display_order ASC, published_at DESC NULLS LAST
-    `);
+    const result = await pool.query(
+      `SELECT *
+       FROM case_reviews
+       WHERE status = 'published'
+       ORDER BY is_featured DESC,
+                display_order ASC,
+                published_at DESC NULLS LAST`
+    );
 
-    return res.json({
-      success: true,
-      cases: result.rows,
-    });
+    res.json({ success: true, cases: result.rows });
   } catch (error) {
-    console.error("Public case list error:", error);
-    return res.status(500).json({
+    console.error('Public case list:', error);
+    res.status(500).json({
       success: false,
-      message: "Could not load case reviews.",
+      message: 'Could not load case reviews.'
     });
   }
 });
 
-/*
-|--------------------------------------------------------------------------
-| PUBLIC: Get one published case review
-| Keep this dynamic route after all fixed routes.
-|--------------------------------------------------------------------------
-*/
-router.get("/:id", async (req, res) => {
+// PUBLIC: one published case by ID or slug
+router.get('/:id', async (req, res) => {
   try {
     const { id } = req.params;
-
-    if (!isValidId(id)) {
-      return res.status(404).json({
-        success: false,
-        message: "Case review not found.",
-      });
-    }
+    const isId = validId(id);
 
     const result = await pool.query(
       `SELECT *
        FROM case_reviews
-       WHERE id = $1
-         AND status = 'published'
+       WHERE status = 'published'
+         AND ${isId ? 'id = $1' : 'slug = $1'}
        LIMIT 1`,
-      [id],
+      [isId ? id : id]
     );
 
-    if (!result.rows[0]) {
+    if (!result.rowCount) {
       return res.status(404).json({
         success: false,
-        message: "Case review not found.",
+        message: 'Published case review not found.'
       });
     }
 
-    return res.json({
-      success: true,
-      case: result.rows[0],
-    });
+    res.json({ success: true, case: result.rows[0] });
   } catch (error) {
-    console.error("Public case detail error:", error);
-    return res.status(500).json({
+    console.error('Public case detail:', error);
+    res.status(500).json({
       success: false,
-      message: "Could not load the case review.",
+      message: 'Could not load the case review.'
     });
   }
 });

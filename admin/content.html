@@ -1,0 +1,892 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8F7F3">
+  <title>Content Management | Admin</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Playfair Display', 'serif']
+          },
+          colors: {
+            paper: '#F8F7F3',
+            ink: '#292929',
+            muted: '#77736F',
+            accent: '#783D45',
+            line: '#E8E4DE'
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg: #F8F7F3;
+      --surface: #FFFFFF;
+      --text: #292929;
+      --muted: #77736F;
+      --accent: #783D45;
+      --border: #E8E4DE;
+      --editor: #FBFAF8;
+    }
+
+    html.dark {
+      --bg: #171717;
+      --surface: #222222;
+      --text: #F1EEE9;
+      --muted: #AAA49D;
+      --accent: #C18A91;
+      --border: #373331;
+      --editor: #1B1B1B;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .surface {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .muted { color: var(--muted); }
+    .border-theme { border-color: var(--border); }
+    .accent-text { color: var(--accent); }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 7px;
+      color: var(--muted);
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .sidebar-link:hover,
+    .sidebar-link.active {
+      background: var(--bg);
+      color: var(--accent);
+    }
+
+    .sidebar-link.active {
+      font-weight: 600;
+    }
+
+    .editor {
+      background: var(--editor);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: Consolas, Monaco, monospace;
+      line-height: 1.7;
+      resize: vertical;
+      min-height: 430px;
+      tab-size: 2;
+    }
+
+    .editor:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .field {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .field:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: white;
+    }
+
+    .primary-btn:hover { opacity: .9; }
+
+    .secondary-btn {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .secondary-btn:hover { background: var(--bg); }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #B7791F;
+    }
+
+    .status-dot.saved { background: #27845B; }
+
+    @media (max-width: 767px) {
+      #sidebar {
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+      }
+
+      #sidebar.open {
+        transform: translateX(0);
+      }
+
+      #sidebar-overlay.show { display: block; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen">
+
+  <div id="sidebar-overlay"
+       class="hidden fixed inset-0 bg-black/40 z-30 md:hidden"
+       onclick="toggleSidebar()"></div>
+
+  <aside id="sidebar"
+         class="fixed inset-y-0 left-0 z-40 w-64 surface border-r border-theme flex flex-col">
+
+    <div class="px-6 py-6 border-b border-theme">
+      <a href="../index.html" class="font-display text-xl font-semibold">
+        Sufian<span class="accent-text">.</span>
+      </a>
+      <p class="text-xs muted mt-1 tracking-wider">ADMINISTRATION</p>
+    </div>
+
+    <div class="px-4 py-5 flex-1">
+      <p class="text-[10px] uppercase tracking-[2px] muted font-semibold px-3 mb-3">
+        Workspace
+      </p>
+
+      <nav class="space-y-1">
+        <a href="dashboard.html" class="sidebar-link">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          Overview
+        </a>
+
+        <a href="content.html" class="sidebar-link active">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          Content Management
+        </a>
+
+        <a href="cases.html" class="sidebar-link">
+          <i data-lucide="scale" class="w-4 h-4"></i>
+          Case Reviews
+        </a>
+
+        <a href="publications.html" class="sidebar-link">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          Publications
+        </a>
+
+        <a href="messages.html" class="sidebar-link">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+          Messages
+        </a>
+
+        <a href="analytics.html" class="sidebar-link">
+          <i data-lucide="chart-no-axes-column" class="w-4 h-4"></i>
+          Analytics
+        </a>
+      </nav>
+
+      <div class="border-t border-theme my-6"></div>
+
+      <p class="text-[10px] uppercase tracking-[2px] muted font-semibold px-3 mb-3">
+        Account
+      </p>
+
+      <a href="../index.html" target="_blank" rel="noopener noreferrer" class="sidebar-link">
+        <i data-lucide="external-link" class="w-4 h-4"></i>
+        View Website
+      </a>
+
+      <button onclick="logout()" class="sidebar-link w-full text-left">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+        Sign Out
+      </button>
+    </div>
+
+    <div class="px-5 py-4 border-t border-theme">
+      <p class="text-xs muted">Signed in as</p>
+      <p id="admin-email" class="text-sm font-medium truncate mt-1">Administrator</p>
+    </div>
+  </aside>
+
+  <main class="md:ml-64 min-h-screen">
+
+    <header class="surface border-b border-theme sticky top-0 z-20">
+      <div class="px-5 md:px-9 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebar()"
+                  class="md:hidden p-2 rounded-lg secondary-btn"
+                  aria-label="Open navigation">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+
+          <div>
+            <p class="text-xs muted">Admin Workspace / Content</p>
+            <h1 class="font-display text-xl font-semibold">Content Management</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="toggleTheme()"
+                  class="p-2 rounded-lg secondary-btn"
+                  aria-label="Toggle theme">
+            <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+
+          <a href="../index.html" target="_blank" rel="noopener noreferrer"
+             class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-lg secondary-btn text-sm">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            View Site
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-5 md:px-9 py-8">
+
+      <section class="mb-8">
+        <p class="text-xs uppercase tracking-[2px] accent-text font-semibold mb-2">
+          Website Editor
+        </p>
+        <h2 class="font-display text-3xl font-semibold mb-2">
+          Manage your portfolio content.
+        </h2>
+        <p class="muted text-sm max-w-2xl leading-6">
+          Edit and save the content of your portfolio sections.
+          Changes are stored in your database and can be retrieved by the public website.
+        </p>
+      </section>
+
+      <div id="notice"
+           class="hidden mb-6 p-4 rounded-lg border text-sm"
+           role="status"
+           aria-live="polite"></div>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Section selector -->
+        <div class="lg:col-span-4">
+          <div class="surface rounded-xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-semibold">Portfolio Sections</h3>
+              <span class="text-xs muted">6 sections</span>
+            </div>
+
+            <div class="space-y-2" id="section-list">
+
+              <button type="button" data-section="home"
+                      onclick="selectSection('home')"
+                      class="section-option w-full text-left p-3 rounded-lg border border-theme">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="house" class="w-4 h-4 accent-text"></i>
+                  <div class="flex-1">
+                    <p class="text-sm font-medium">Home</p>
+                    <p class="text-xs muted">Homepage content</p>
+                  </div>
+                  <span class="status-dot" id="status-home"></span>
+                </div>
+              </button>
+
+              <button type="button" data-section="about"
+                      onclick="selectSection('about')"
+                      class="section-option w-full text-left p-3 rounded-lg border border-theme">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="user-round" class="w-4 h-4 accent-text"></i>
+                  <div class="flex-1">
+                    <p class="text-sm font-medium">About</p>
+                    <p class="text-xs muted">Biography and introduction</p>
+                  </div>
+                  <span class="status-dot" id="status-about"></span>
+                </div>
+              </button>
+
+              <button type="button" data-section="research"
+                      onclick="selectSection('research')"
+                      class="section-option w-full text-left p-3 rounded-lg border border-theme">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="microscope" class="w-4 h-4 accent-text"></i>
+                  <div class="flex-1">
+                    <p class="text-sm font-medium">Research</p>
+                    <p class="text-xs muted">Research interests and areas</p>
+                  </div>
+                  <span class="status-dot" id="status-research"></span>
+                </div>
+              </button>
+
+              <button type="button" data-section="education"
+                      onclick="selectSection('education')"
+                      class="section-option w-full text-left p-3 rounded-lg border border-theme">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="graduation-cap" class="w-4 h-4 accent-text"></i>
+                  <div class="flex-1">
+                    <p class="text-sm font-medium">Education</p>
+                    <p class="text-xs muted">Academic information</p>
+                  </div>
+                  <span class="status-dot" id="status-education"></span>
+                </div>
+              </button>
+
+              <button type="button" data-section="skills"
+                      onclick="selectSection('skills')"
+                      class="section-option w-full text-left p-3 rounded-lg border border-theme">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="lightbulb" class="w-4 h-4 accent-text"></i>
+                  <div class="flex-1">
+                    <p class="text-sm font-medium">Skills</p>
+                    <p class="text-xs muted">Knowledge and competencies</p>
+                  </div>
+                  <span class="status-dot" id="status-skills"></span>
+                </div>
+              </button>
+
+              <button type="button" data-section="writing"
+                      onclick="selectSection('writing')"
+                      class="section-option w-full text-left p-3 rounded-lg border border-theme">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="pen-line" class="w-4 h-4 accent-text"></i>
+                  <div class="flex-1">
+                    <p class="text-sm font-medium">Writing</p>
+                    <p class="text-xs muted">Writing section content</p>
+                  </div>
+                  <span class="status-dot" id="status-writing"></span>
+                </div>
+              </button>
+
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-theme">
+              <p class="text-xs muted leading-5">
+                Case Reviews and Publications are managed separately from this editor.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editor -->
+        <div class="lg:col-span-8">
+          <div class="surface rounded-xl overflow-hidden">
+
+            <div class="p-5 border-b border-theme">
+              <div class="flex items-center justify-between gap-3 flex-wrap">
+                <div>
+                  <p class="text-xs muted mb-1">Currently editing</p>
+                  <h3 id="editor-title" class="font-display text-2xl font-semibold">
+                    Home
+                  </h3>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs muted">
+                  <span class="status-dot" id="current-status"></span>
+                  <span id="save-status">Not loaded</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <div>
+                  <label for="json-editor" class="text-sm font-semibold">
+                    Section Content (JSON)
+                  </label>
+                  <p class="text-xs muted mt-1">
+                    Edit the section data using valid JSON format.
+                  </p>
+                </div>
+
+                <button type="button" onclick="formatJSON()"
+                        class="secondary-btn px-3 py-2 rounded-lg text-xs flex items-center gap-2">
+                  <i data-lucide="braces" class="w-4 h-4"></i>
+                  Format JSON
+                </button>
+              </div>
+
+              <textarea id="json-editor"
+                        class="editor w-full rounded-lg p-4 text-sm"
+                        spellcheck="false"
+                        autocapitalize="off"
+                        autocomplete="off"
+                        placeholder='{
+  "title": "Your section title",
+  "description": "Your section description"
+}'></textarea>
+
+              <div class="flex items-center justify-between mt-2">
+                <p class="text-xs muted">
+                  <span id="character-count">0</span> characters
+                </p>
+                <p id="json-validation" class="text-xs muted">
+                  JSON validation pending
+                </p>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-theme flex flex-wrap items-center justify-between gap-3">
+                <button type="button" onclick="reloadSection()"
+                        class="secondary-btn px-4 py-2.5 rounded-lg text-sm flex items-center gap-2">
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                  Reload
+                </button>
+
+                <button type="button" id="save-button"
+                        onclick="saveSection()"
+                        class="primary-btn px-5 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  Save Changes
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="surface rounded-xl p-5 mt-5">
+            <div class="flex items-start gap-3">
+              <i data-lucide="info" class="w-5 h-5 accent-text mt-0.5"></i>
+              <div>
+                <h4 class="text-sm font-semibold mb-1">Important information</h4>
+                <p class="text-xs muted leading-5">
+                  Saving content updates the database. The public pages must retrieve
+                  and render these saved values before visitors can see the changes.
+                  Do not add fabricated academic qualifications, publications,
+                  awards, or professional experience.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Change this to the Render backend URL before deployment.
+    const API_BASE_URL = 'http://localhost:5000/api';
+
+    const SECTION_NAMES = {
+      home: 'Home',
+      about: 'About',
+      research: 'Research',
+      education: 'Education',
+      skills: 'Skills',
+      writing: 'Writing'
+    };
+
+    let currentSection = 'home';
+    let originalContent = {};
+    let isDirty = false;
+    let sectionCache = {};
+
+    const editor = document.getElementById('json-editor');
+    const saveButton = document.getElementById('save-button');
+
+    function apiUrl(path) {
+      return `${API_BASE_URL}${path}`;
+    }
+
+    async function apiRequest(path, options = {}) {
+      const response = await fetch(apiUrl(path), {
+        credentials: 'include',
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+
+      let data = {};
+      try {
+        data = await response.json();
+      } catch {
+        throw new Error('The server returned an invalid response.');
+      }
+
+      if (!response.ok) {
+        if (response.status === 401) {
+          window.location.replace('login.html');
+          throw new Error('Your session has expired.');
+        }
+
+        throw new Error(data.message || 'Request failed.');
+      }
+
+      return data;
+    }
+
+    async function protectAdminPage() {
+      try {
+        const data = await apiRequest('/auth/me', {
+          method: 'GET',
+          headers: {}
+        });
+
+        const email =
+          data.admin?.email ||
+          data.user?.email ||
+          data.email ||
+          'Administrator';
+
+        document.getElementById('admin-email').textContent = email;
+        await loadAllSections();
+      } catch (error) {
+        if (!window.location.pathname.endsWith('/login.html')) {
+          window.location.replace('login.html');
+        }
+      }
+    }
+
+    async function loadAllSections() {
+      try {
+        showNotice('Loading portfolio content...', 'info');
+
+        const data = await apiRequest('/content/admin/all', {
+          method: 'GET',
+          headers: {}
+        });
+
+        sectionCache = {};
+
+        for (const section of (data.sections || [])) {
+          sectionCache[section.section_key] = section.content || {};
+          updateSectionStatus(section.section_key, true);
+        }
+
+        showNotice('Portfolio sections loaded successfully.', 'success');
+        loadEditorContent(currentSection);
+      } catch (error) {
+        showNotice(error.message, 'error');
+      }
+    }
+
+    function loadEditorContent(sectionKey) {
+      currentSection = sectionKey;
+
+      const content = sectionCache[sectionKey] || {};
+
+      originalContent = JSON.parse(JSON.stringify(content));
+
+      editor.value = JSON.stringify(content, null, 2);
+
+      document.getElementById('editor-title').textContent =
+        SECTION_NAMES[sectionKey];
+
+      document.getElementById('save-status').textContent = 'Loaded';
+      document.getElementById('current-status').classList.add('saved');
+
+      document.querySelectorAll('.section-option').forEach(button => {
+        const active = button.dataset.section === sectionKey;
+
+        button.style.background = active
+          ? 'var(--bg)'
+          : 'transparent';
+
+        button.style.borderColor = active
+          ? 'var(--accent)'
+          : 'var(--border)';
+      });
+
+      isDirty = false;
+      updateEditorStatus();
+      validateJSON();
+    }
+
+    function selectSection(sectionKey) {
+      if (!SECTION_NAMES[sectionKey]) return;
+
+      if (isDirty) {
+        const confirmed = confirm(
+          'You have unsaved changes. Switch sections and discard them?'
+        );
+
+        if (!confirmed) return;
+      }
+
+      loadEditorContent(sectionKey);
+
+      if (window.innerWidth < 768) {
+        toggleSidebar();
+      }
+    }
+
+    function updateEditorStatus() {
+      const status = document.getElementById('save-status');
+      const dot = document.getElementById('current-status');
+
+      if (isDirty) {
+        status.textContent = 'Unsaved changes';
+        dot.classList.remove('saved');
+      } else {
+        status.textContent = 'Saved / Loaded';
+        dot.classList.add('saved');
+      }
+
+      document.getElementById('character-count').textContent =
+        editor.value.length;
+    }
+
+    function updateSectionStatus(sectionKey, saved) {
+      const dot = document.getElementById(`status-${sectionKey}`);
+      if (!dot) return;
+
+      dot.classList.toggle('saved', saved);
+    }
+
+    function validateJSON() {
+      const validation = document.getElementById('json-validation');
+
+      try {
+        const parsed = JSON.parse(editor.value);
+
+        if (
+          parsed === null ||
+          typeof parsed !== 'object' ||
+          Array.isArray(parsed)
+        ) {
+          throw new Error('Content must be a JSON object.');
+        }
+
+        validation.textContent = 'Valid JSON';
+        validation.style.color = '#27845B';
+
+        return true;
+      } catch (error) {
+        validation.textContent = error.message || 'Invalid JSON';
+        validation.style.color = '#C04444';
+
+        return false;
+      }
+    }
+
+    function formatJSON() {
+      try {
+        const parsed = JSON.parse(editor.value);
+
+        if (
+          parsed === null ||
+          typeof parsed !== 'object' ||
+          Array.isArray(parsed)
+        ) {
+          throw new Error('Content must be a JSON object.');
+        }
+
+        editor.value = JSON.stringify(parsed, null, 2);
+        markDirty();
+        validateJSON();
+        showNotice('JSON formatted successfully.', 'success');
+      } catch (error) {
+        showNotice(error.message || 'Invalid JSON format.', 'error');
+      }
+    }
+
+    function markDirty() {
+      isDirty = true;
+      updateEditorStatus();
+    }
+
+    editor.addEventListener('input', () => {
+      markDirty();
+      validateJSON();
+    });
+
+    async function saveSection() {
+      if (!validateJSON()) {
+        showNotice('Please correct the JSON errors before saving.', 'error');
+        return;
+      }
+
+      let content;
+
+      try {
+        content = JSON.parse(editor.value);
+      } catch {
+        showNotice('Invalid JSON content.', 'error');
+        return;
+      }
+
+      if (
+        content === null ||
+        typeof content !== 'object' ||
+        Array.isArray(content)
+      ) {
+        showNotice('Content must be a JSON object.', 'error');
+        return;
+      }
+
+      saveButton.disabled = true;
+      saveButton.style.opacity = '.6';
+      saveButton.textContent = 'Saving...';
+
+      try {
+        const data = await apiRequest(
+          `/content/admin/${encodeURIComponent(currentSection)}`,
+          {
+            method: 'PUT',
+            body: JSON.stringify({ content })
+          }
+        );
+
+        const savedContent = data.section?.content ?? content;
+
+        sectionCache[currentSection] = savedContent;
+        originalContent = JSON.parse(JSON.stringify(savedContent));
+
+        editor.value = JSON.stringify(savedContent, null, 2);
+
+        isDirty = false;
+        updateEditorStatus();
+        updateSectionStatus(currentSection, true);
+
+        showNotice(
+          `${SECTION_NAMES[currentSection]} content saved successfully.`,
+          'success'
+        );
+      } catch (error) {
+        showNotice(error.message, 'error');
+      } finally {
+        saveButton.disabled = false;
+        saveButton.style.opacity = '1';
+        saveButton.innerHTML =
+          '<i data-lucide="save" class="w-4 h-4"></i> Save Changes';
+
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    async function reloadSection() {
+      if (isDirty) {
+        const confirmed = confirm(
+          'Reload this section and discard unsaved changes?'
+        );
+
+        if (!confirmed) return;
+      }
+
+      try {
+        const data = await apiRequest('/content/admin/all', {
+          method: 'GET',
+          headers: {}
+        });
+
+        sectionCache = {};
+
+        for (const section of (data.sections || [])) {
+          sectionCache[section.section_key] = section.content || {};
+          updateSectionStatus(section.section_key, true);
+        }
+
+        loadEditorContent(currentSection);
+        showNotice('Section reloaded successfully.', 'success');
+      } catch (error) {
+        showNotice(error.message, 'error');
+      }
+    }
+
+    async function logout() {
+      try {
+        await apiRequest('/auth/logout', {
+          method: 'POST',
+          body: JSON.stringify({})
+        });
+      } catch (error) {
+        console.error('Logout error:', error);
+      } finally {
+        window.location.replace('login.html');
+      }
+    }
+
+    function showNotice(message, type = 'info') {
+      const notice = document.getElementById('notice');
+
+      const styles = {
+        success: {
+          background: 'rgba(39,132,91,.08)',
+          borderColor: 'rgba(39,132,91,.3)',
+          color: '#27845B'
+        },
+        error: {
+          background: 'rgba(192,68,68,.08)',
+          borderColor: 'rgba(192,68,68,.3)',
+          color: '#C04444'
+        },
+        info: {
+          background: 'var(--surface)',
+          borderColor: 'var(--border)',
+          color: 'var(--text)'
+        }
+      };
+
+      Object.assign(notice.style, styles[type] || styles.info);
+
+      notice.textContent = message;
+      notice.classList.remove('hidden');
+
+      window.clearTimeout(notice._timeout);
+
+      notice._timeout = window.setTimeout(() => {
+        notice.classList.add('hidden');
+      }, 5000);
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('sidebar-overlay').classList.toggle('show');
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+
+      const icon = document.getElementById('theme-icon');
+      if (icon) {
+        icon.setAttribute(
+          'data-lucide',
+          theme === 'dark' ? 'sun' : 'moon'
+        );
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const nextTheme = isDark ? 'light' : 'dark';
+
+      localStorage.setItem('lex-portfolio-theme', nextTheme);
+      applyTheme(nextTheme);
+    }
+
+    window.addEventListener('beforeunload', event => {
+      if (!isDirty) return;
+
+      event.preventDefault();
+      event.returnValue = '';
+    });
+
+    applyTheme(localStorage.getItem('lex-portfolio-theme') || 'light');
+
+    if (window.lucide) lucide.createIcons();
+
+    protectAdminPage();
+  </script>
+
+</body>
+</html>

@@ -3,411 +3,972 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8F7F3" />
 
+    <title>MD. Abu Sufian Talukdar | Legal Researcher</title>
     <meta
       name="description"
-      content="The personal legal portfolio of MD. Abu Sufian Talukdar — Legal Researcher, Law Student and Writer."
+      content="The personal academic portfolio of MD. Abu Sufian Talukdar — Legal Researcher, Law Student and Writer."
     />
     <meta name="author" content="MD. Abu Sufian Talukdar" />
-    <meta name="theme-color" content="#101c2c" />
 
-    <title>MD. Abu Sufian Talukdar | Legal Portfolio</title>
+    <meta
+      property="og:title"
+      content="MD. Abu Sufian Talukdar | Legal Researcher"
+    />
+    <meta
+      property="og:description"
+      content="Exploring Law. Questioning Ideas. Understanding Justice."
+    />
+    <meta property="og:type" content="website" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./assets/css/style.css" />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["DM Sans", "sans-serif"],
+              display: ["Playfair Display", "serif"],
+            },
+          },
+        },
+      };
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <script src="assets/js/main.js" defer></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      (() => {
+        try {
+          const theme = localStorage.getItem("lex-portfolio-theme");
+          if (theme === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (error) {
+          console.warn("Theme preference unavailable.");
+        }
+      })();
+    </script>
+
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f8f7f3;
+        --surface: #ffffff;
+        --text: #292929;
+        --muted: #77736f;
+        --accent: #783d45;
+        --border: #e8e4de;
+      }
+
+      html.dark {
+        color-scheme: dark;
+        --bg: #171717;
+        --surface: #222222;
+        --text: #f1eee9;
+        --muted: #aaa49d;
+        --accent: #c18a91;
+        --border: #373331;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .font-display {
+        font-family: "Playfair Display", serif;
+      }
+
+      .page-container {
+        width: min(1180px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+
+      .surface {
+        background: var(--surface);
+      }
+
+      .theme-border {
+        border-color: var(--border);
+      }
+
+      .theme-text {
+        color: var(--text);
+      }
+
+      .theme-muted {
+        color: var(--muted);
+      }
+
+      .theme-accent {
+        color: var(--accent);
+      }
+
+      .section-label {
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .nav-link {
+        color: var(--muted);
+        font-size: 13px;
+        transition: color 0.2s ease;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--accent);
+      }
+
+      .primary-button,
+      .outline-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 45px;
+        padding: 11px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.2s ease;
+      }
+
+      .primary-button {
+        background: var(--accent);
+        color: white;
+        border: 1px solid var(--accent);
+      }
+
+      .primary-button:hover {
+        opacity: 0.88;
+      }
+
+      .outline-button {
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .outline-button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .theme-toggle,
+      .menu-toggle {
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text);
+        background: transparent;
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      .theme-toggle:hover,
+      .menu-toggle:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+      }
+
+      .mobile-menu {
+        display: none;
+        padding: 20px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .mobile-menu.open {
+        display: block;
+      }
+
+      .mobile-menu a {
+        display: block;
+        padding: 11px 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .mobile-menu a:hover {
+        color: var(--accent);
+      }
+
+      .hero {
+        padding-top: 85px;
+        padding-bottom: 75px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.65fr);
+        align-items: center;
+        gap: 65px;
+      }
+
+      .hero-title {
+        max-width: 760px;
+        font-size: clamp(38px, 5.4vw, 68px);
+        line-height: 1.13;
+        letter-spacing: -1.8px;
+        font-weight: 500;
+      }
+
+      .hero-description {
+        max-width: 650px;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 2;
+      }
+
+      .profile-frame {
+        width: 100%;
+        max-width: 340px;
+        aspect-ratio: 4 / 5;
+        margin-left: auto;
+        overflow: hidden;
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+
+      .profile-frame img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      .editorial-line {
+        border-top: 1px solid var(--border);
+      }
+
+      .section {
+        padding: 85px 0;
+      }
+
+      .section-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.7fr;
+        gap: 70px;
+      }
+
+      .focus-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .focus-card {
+        padding: 27px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        transition: border-color 0.2s ease;
+      }
+
+      .focus-card:hover {
+        border-color: var(--accent);
+      }
+
+      .two-column {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 55px;
+      }
+
+      .section-heading {
+        font-size: clamp(28px, 3.5vw, 42px);
+        line-height: 1.25;
+      }
+
+      .body-copy {
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 2;
+      }
+
+      .site-footer {
+        padding: 35px 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 22px;
+      }
+
+      @media (max-width: 900px) {
+        .desktop-nav {
+          gap: 14px;
+        }
+
+        .hero-grid {
+          gap: 35px;
+        }
+
+        .section-grid {
+          gap: 35px;
+        }
+
+        .focus-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 700px) {
+        .page-container {
+          width: min(100% - 36px, 560px);
+        }
+
+        .desktop-nav,
+        .desktop-contact {
+          display: none;
+        }
+
+        .header-inner {
+          min-height: 68px;
+        }
+
+        .hero {
+          padding-top: 55px;
+          padding-bottom: 55px;
+        }
+
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+
+        .hero-title {
+          font-size: clamp(37px, 10vw, 52px);
+          letter-spacing: -1px;
+        }
+
+        .hero-description {
+          font-size: 14px;
+          line-height: 1.9;
+        }
+
+        .profile-frame {
+          width: min(100%, 290px);
+          margin-inline: auto;
+        }
+
+        .section {
+          padding: 60px 0;
+        }
+
+        .section-grid,
+        .two-column {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .focus-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .focus-card {
+          padding: 23px;
+        }
+
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
   </head>
 
-  <body>
-    <div class="site-shell">
-      <!-- Navigation -->
-      <header class="site-header">
-        <div class="container nav-container">
-          <a href="index.html" class="brand" aria-label="Homepage">
-            <span class="brand-mark">ST.</span>
-            <span class="brand-text">
-              <strong>ABU SUFIAN TALUKDAR</strong>
-              <small>LEGAL PORTFOLIO</small>
-            </span>
+  <body data-content-section="home">
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="page-container">
+        <div class="header-inner">
+          <a href="index.html" class="flex items-center gap-3">
+            <div
+              class="w-11 h-11 flex items-center justify-center border theme-border"
+            >
+              <span class="font-display text-xl theme-accent">ST.</span>
+            </div>
+
+            <div>
+              <p class="text-sm font-semibold tracking-wide theme-text">
+                MD. ABU SUFIAN TALUKDAR
+              </p>
+              <p class="text-[9px] tracking-[2px] theme-muted mt-1">
+                PERSONAL LEGAL PORTFOLIO
+              </p>
+            </div>
           </a>
 
-          <button
-            class="menu-toggle"
-            id="menuToggle"
-            aria-label="Open navigation"
-            aria-expanded="false"
-          >
-            <span></span>
-            <span></span>
-          </button>
-
-          <nav class="main-nav" id="mainNav">
-            <a class="nav-link active" href="index.html">Home</a>
-            <a class="nav-link" href="pages/about.html">About</a>
-            <a class="nav-link" href="pages/research.html">Research</a>
-            <a class="nav-link" href="pages/case-reviews.html">Case Reviews</a>
-            <a class="nav-link" href="pages/publications.html">Publications</a>
-            <a class="nav-link" href="pages/contact.html">Contact</a>
-
-            <a href="pages/contact.html" class="nav-cta"
-              >Get in touch <span>↗</span></a
-            >
+          <nav class="desktop-nav" aria-label="Main navigation">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="pages/about.html" class="nav-link">About</a>
+            <a href="pages/research.html" class="nav-link">Research</a>
+            <a href="pages/case-reviews.html" class="nav-link">Case Reviews</a>
+            <a href="pages/publications.html" class="nav-link">Publications</a>
+            <a href="pages/writing.html" class="nav-link">Writing</a>
+            <a href="pages/contact.html" class="nav-link">Contact</a>
           </nav>
 
-          <button
-            class="theme-toggle"
-            id="themeToggle"
-            aria-label="Toggle colour theme"
-          >
-            <span class="theme-icon">☾</span>
-          </button>
-        </div>
-      </header>
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              class="theme-toggle"
+              id="themeToggle"
+              aria-label="Switch to dark theme"
+              title="Toggle theme"
+            >
+              <i data-lucide="moon" class="w-5 h-5"></i>
+            </button>
 
-      <main>
-        <!-- Hero -->
-        <section class="hero">
-          <div class="container hero-grid">
-            <div class="hero-content">
-              <div class="eyebrow">
-                <span class="eyebrow-line"></span>
-                PERSONAL LEGAL PORTFOLIO
-              </div>
-
-              <h1>
-                Exploring Law.<br />
-                <span>Questioning Ideas.</span><br />
-                Understanding Justice.
-              </h1>
-
-              <p class="hero-description">
-                I am MD. Abu Sufian Talukdar — a law student, legal researcher
-                and writer interested in the relationship between law, society,
-                constitutional values and justice.
-              </p>
-
-              <div class="hero-actions">
-                <a href="pages/about.html" class="button button-primary">
-                  Discover my work <span>↗</span>
-                </a>
-
-                <a href="pages/research.html" class="button button-secondary">
-                  Explore research
-                </a>
-              </div>
-
-              <div class="hero-meta">
-                <span>LEGAL RESEARCHER</span>
-                <span class="meta-dot"></span>
-                <span>LAW STUDENT</span>
-                <span class="meta-dot"></span>
-                <span>WRITER</span>
-              </div>
-            </div>
-
-            <div class="hero-visual">
-              <div class="portrait-frame">
-                <div class="portrait-placeholder">
-                  <span class="portrait-initials">ST.</span>
-                  <span class="portrait-caption">PORTRAIT IMAGE</span>
-                </div>
-                <div class="portrait-outline"></div>
-              </div>
-
-              <div class="visual-note">
-                <span class="note-number">01 / 04</span>
-                <span class="note-text"
-                  >A continuing journey through law and ideas.</span
-                >
-              </div>
-
-              <div class="gold-decoration"></div>
-            </div>
-          </div>
-
-          <div class="hero-bottom container">
-            <span>BASED IN BANGLADESH</span>
-            <span>SCROLL TO EXPLORE ↓</span>
-          </div>
-        </section>
-
-        <!-- Introduction -->
-        <section class="section introduction">
-          <div class="container intro-grid">
-            <div class="section-label">
-              <span>01</span>
-              <span>INTRODUCTION</span>
-            </div>
-
-            <div class="intro-content">
-              <p class="large-statement">
-                Law is not merely a collection of rules. It is a reflection of
-                <em>society, reason, human dignity and justice.</em>
-              </p>
-
-              <div class="intro-bottom">
-                <p>
-                  My academic interests centre on understanding legal
-                  principles, examining judicial decisions and developing
-                  independent, evidence-based legal thought.
-                </p>
-
-                <a href="pages/about.html" class="text-link">
-                  More about me <span>↗</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Research Interests -->
-        <section class="section research-section">
-          <div class="container">
-            <div class="section-heading">
-              <div>
-                <div class="section-label">
-                  <span>02</span>
-                  <span>AREAS OF INTEREST</span>
-                </div>
-                <h2>Fields of <em>inquiry.</em></h2>
-              </div>
-
-              <a href="pages/research.html" class="text-link">
-                All research interests <span>↗</span>
-              </a>
-            </div>
-
-            <div class="interest-grid">
-              <article class="interest-card">
-                <span class="card-index">01</span>
-                <div class="interest-icon">§</div>
-                <h3>Constitutional Law</h3>
-                <p>
-                  Constitutional interpretation, fundamental rights, judicial
-                  review and constitutional development.
-                </p>
-                <a
-                  href="pages/research.html"
-                  aria-label="Explore constitutional law research"
-                  >↗</a
-                >
-              </article>
-
-              <article class="interest-card">
-                <span class="card-index">02</span>
-                <div class="interest-icon">⚖</div>
-                <h3>Criminal Law</h3>
-                <p>
-                  Principles of criminal liability, criminal justice, evidence
-                  and procedural safeguards.
-                </p>
-                <a
-                  href="pages/research.html"
-                  aria-label="Explore criminal law research"
-                  >↗</a
-                >
-              </article>
-
-              <article class="interest-card">
-                <span class="card-index">03</span>
-                <div class="interest-icon">¶</div>
-                <h3>Jurisprudence</h3>
-                <p>
-                  Legal philosophy, theories of justice, legal reasoning and the
-                  nature of law.
-                </p>
-                <a
-                  href="pages/research.html"
-                  aria-label="Explore jurisprudence research"
-                  >↗</a
-                >
-              </article>
-
-              <article class="interest-card">
-                <span class="card-index">04</span>
-                <div class="interest-icon">◇</div>
-                <h3>Human Rights</h3>
-                <p>
-                  Human dignity, equality, civil liberties and the protection of
-                  fundamental rights.
-                </p>
-                <a
-                  href="pages/research.html"
-                  aria-label="Explore human rights research"
-                  >↗</a
-                >
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- Case Reviews -->
-        <section class="section cases-section">
-          <div class="container">
-            <div class="section-heading">
-              <div>
-                <div class="section-label">
-                  <span>03</span>
-                  <span>JUDICIAL ANALYSIS</span>
-                </div>
-                <h2>Selected case <em>reviews.</em></h2>
-              </div>
-
-              <a href="pages/case-reviews.html" class="text-link">
-                View all case reviews <span>↗</span>
-              </a>
-            </div>
-
-            <article class="featured-case">
-              <div class="case-number">CASE STUDY / 001</div>
-
-              <div class="case-content">
-                <div class="case-category">CONSTITUTIONAL LAW</div>
-                <h3>
-                  Judicial decisions, constitutional principles and the
-                  development of law.
-                </h3>
-                <p>
-                  A collection of case analyses examining judicial reasoning,
-                  legal principles, constitutional interpretation and their
-                  wider implications.
-                </p>
-                <a href="pages/case-reviews.html" class="button button-dark">
-                  Explore case reviews <span>↗</span>
-                </a>
-              </div>
-
-              <div class="case-symbol">§</div>
-            </article>
-          </div>
-        </section>
-
-        <!-- Publications -->
-        <section class="section publications-section">
-          <div class="container">
-            <div class="section-heading">
-              <div>
-                <div class="section-label">
-                  <span>04</span>
-                  <span>WRITTEN WORK</span>
-                </div>
-                <h2>Research & <em>publications.</em></h2>
-              </div>
-
-              <a href="pages/publications.html" class="text-link">
-                Explore publications <span>↗</span>
-              </a>
-            </div>
-
-            <div class="publication-placeholder">
-              <div class="publication-icon">✳</div>
-              <div>
-                <h3>Ideas deserve careful examination.</h3>
-                <p>
-                  Research papers, legal essays, academic writing and
-                  publications will be presented here.
-                </p>
-              </div>
-              <a
-                href="pages/publications.html"
-                class="round-link"
-                aria-label="View publications"
-                >↗</a
-              >
-            </div>
-          </div>
-        </section>
-
-        <!-- Education -->
-        <section class="section education-section">
-          <div class="container education-grid">
-            <div>
-              <div class="section-label">
-                <span>05</span>
-                <span>ACADEMIC JOURNEY</span>
-              </div>
-              <h2>Learning with <em>purpose.</em></h2>
-              <p class="education-description">
-                Academic development is a continuous process of reading,
-                questioning, research and disciplined study.
-              </p>
-              <a href="pages/education.html" class="text-link">
-                Education & achievements <span>↗</span>
-              </a>
-            </div>
-
-            <div class="education-quote">
-              <span class="quote-mark">“</span>
-              <blockquote>
-                The life of the law has not been logic: it has been experience.
-              </blockquote>
-              <span class="quote-author">OLIVER WENDELL HOLMES JR.</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- Contact CTA -->
-        <section class="contact-cta">
-          <div class="container contact-cta-inner">
-            <div class="section-label">
-              <span>06</span>
-              <span>CONNECT</span>
-            </div>
-
-            <h2>Let's engage in a<br /><em>meaningful conversation.</em></h2>
-
-            <div class="cta-bottom">
-              <p>
-                For academic discussions, research collaboration or professional
-                correspondence.
-              </p>
-
-              <a href="pages/contact.html" class="button button-light">
-                Get in touch <span>↗</span>
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <!-- Footer -->
-      <footer class="site-footer">
-        <div class="container">
-          <div class="footer-main">
-            <a href="index.html" class="brand footer-brand">
-              <span class="brand-mark">ST.</span>
-              <span class="brand-text">
-                <strong>ABU SUFIAN TALUKDAR</strong>
-                <small>LEGAL PORTFOLIO</small>
-              </span>
+            <a href="pages/contact.html" class="primary-button desktop-contact">
+              Get in Touch
             </a>
 
-            <p>Exploring Law. Questioning Ideas. Understanding Justice.</p>
+            <button
+              type="button"
+              class="menu-toggle lg:hidden"
+              id="mobileMenuButton"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobileMenu"
+            >
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
 
-            <div class="footer-links">
-              <a href="pages/about.html">About</a>
-              <a href="pages/research.html">Research</a>
-              <a href="pages/writing.html">Writing</a>
-              <a href="pages/contact.html">Contact</a>
-              <a href="pages/privacy.html">Privacy</a>
+        <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile navigation">
+          <a href="index.html">Home</a>
+          <a href="pages/about.html">About</a>
+          <a href="pages/research.html">Research</a>
+          <a href="pages/case-reviews.html">Case Reviews</a>
+          <a href="pages/publications.html">Publications</a>
+          <a href="pages/education.html">Education</a>
+          <a href="pages/skills.html">Skills</a>
+          <a href="pages/writing.html">Writing</a>
+          <a href="pages/contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="page-container">
+          <div class="hero-grid">
+            <div>
+              <p class="section-label mb-7">
+                LEGAL RESEARCHER · LAW STUDENT · WRITER
+              </p>
+
+              <h1 class="font-display hero-title">
+                <span data-content="title">
+                  Exploring Law. Questioning Ideas. Understanding Justice.
+                </span>
+              </h1>
+
+              <p class="hero-description mt-7" data-content="description">
+                An academic space dedicated to exploring legal principles,
+                examining judicial decisions and developing thoughtful
+                perspectives on law and justice.
+              </p>
+
+              <div class="flex flex-wrap gap-3 mt-9">
+                <a href="pages/about.html" class="primary-button">
+                  Discover My Work
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+
+                <a href="pages/contact.html" class="outline-button">
+                  Get in Touch
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- PROFILE PHOTO -->
+            <div class="profile-illustration">
+              <!-- Courthouse Illustration -->
+              <svg
+                class="law-illustration"
+                viewBox="0 0 160 160"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M15 55L80 15L145 55H15Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+
+                <path
+                  d="M25 65H135M30 65V125M55 65V125M80 65V125M105 65V125M130 65V125"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+
+                <path
+                  d="M18 130H142M12 140H148"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+
+                <circle
+                  cx="80"
+                  cy="42"
+                  r="5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </svg>
+
+              <!-- Profile Photo -->
+              <div class="profile-photo-frame">
+                <img
+                  id="profilePhoto"
+                  src="assets/me.jpg"
+                  alt="MD. Abu Sufian Talukdar"
+                  data-content="profile_image"
+                  data-content-type="image"
+                  data-content-attr="src"
+                  onerror="
+                    this.onerror = null;
+                    this.src = 'assets/my-photo.jpg';
+                  "
+                />
+              </div>
+
+              <!-- Law Books Illustration -->
+              <svg
+                class="book-illustration"
+                viewBox="0 0 160 100"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M15 65L140 65L150 82H10L15 65Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+
+                <path
+                  d="M20 40H130L140 60H15L20 40Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+
+                <path
+                  d="M30 15H115L125 35H25L30 15Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+
+                <path
+                  d="M45 25H105M40 50H115M35 75H120"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+              </svg>
+
+              <div class="profile-caption">MD. Abu Sufian Talukdar</div>
             </div>
           </div>
 
-          <div class="footer-bottom">
-            <span
-              >© <span id="currentYear"></span> MD. ABU SUFIAN TALUKDAR</span
-            >
-            <span>INDEPENDENT LEGAL & ACADEMIC PORTFOLIO</span>
-            <a href="#top" id="backToTop">BACK TO TOP ↑</a>
+          <div
+            class="editorial-line mt-20 pt-5 flex flex-wrap justify-between gap-3"
+          >
+            <p class="text-xs uppercase tracking-[1.5px] theme-muted">
+              Independent Academic Portfolio
+            </p>
+            <p class="text-xs theme-muted">Law · Research · Writing</p>
           </div>
         </div>
-      </footer>
-    </div>
+      </section>
+
+      <!-- INTRODUCTION -->
+      <section class="surface border-y theme-border">
+        <div class="page-container section">
+          <div class="section-grid">
+            <div>
+              <p class="section-label mb-4">01 / Introduction</p>
+              <h2 class="font-display section-heading">
+                A space for legal thought and inquiry.
+              </h2>
+            </div>
+
+            <div>
+              <p class="body-copy" data-content="introduction">
+                This portfolio brings together my academic interests, legal
+                research, case analysis and writing. It is a continuing record
+                of learning, inquiry and engagement with legal ideas.
+              </p>
+
+              <a
+                href="pages/about.html"
+                class="inline-flex items-center gap-2 mt-7 text-sm font-semibold theme-accent"
+              >
+                Read more about me
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AREAS OF INTEREST -->
+      <section class="page-container section">
+        <div class="flex flex-wrap items-end justify-between gap-5 mb-10">
+          <div>
+            <p class="section-label mb-4">02 / Areas of Interest</p>
+            <h2 class="font-display section-heading">Exploring legal ideas.</h2>
+          </div>
+
+          <a
+            href="pages/research.html"
+            class="text-sm font-semibold theme-accent inline-flex items-center gap-2"
+          >
+            Explore Research
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="focus-grid">
+          <article class="focus-card">
+            <span class="section-label">01</span>
+            <h3 class="font-display text-xl mt-5 mb-3">Constitutional Law</h3>
+            <p class="text-sm theme-muted leading-7">
+              Constitutional principles, fundamental rights and the structure of
+              public authority.
+            </p>
+          </article>
+
+          <article class="focus-card">
+            <span class="section-label">02</span>
+            <h3 class="font-display text-xl mt-5 mb-3">Criminal Law</h3>
+            <p class="text-sm theme-muted leading-7">
+              Criminal responsibility, statutory interpretation and the
+              administration of criminal justice.
+            </p>
+          </article>
+
+          <article class="focus-card">
+            <span class="section-label">03</span>
+            <h3 class="font-display text-xl mt-5 mb-3">Human Rights</h3>
+            <p class="text-sm theme-muted leading-7">
+              Legal protections, individual liberties and the relationship
+              between law and society.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CASE REVIEWS AND PUBLICATIONS -->
+      <section class="surface border-y theme-border">
+        <div class="page-container section">
+          <div class="two-column">
+            <div>
+              <p class="section-label mb-4">03 / Case Reviews</p>
+
+              <h2 class="font-display section-heading mb-5">
+                Reading judgments beyond their conclusions.
+              </h2>
+
+              <p class="body-copy">
+                Explore case reviews examining judicial reasoning, legal
+                principles and the interpretation of law.
+              </p>
+
+              <a
+                href="pages/case-reviews.html"
+                class="inline-flex items-center gap-2 mt-7 text-sm font-semibold theme-accent"
+              >
+                Explore Case Reviews
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+
+            <div class="md:border-l theme-border md:pl-12">
+              <p class="section-label mb-4">04 / Publications</p>
+
+              <h2 class="font-display section-heading mb-5">
+                Writing as a form of inquiry.
+              </h2>
+
+              <p class="body-copy">
+                A collection of academic and research-oriented writing,
+                including published work when available.
+              </p>
+
+              <a
+                href="pages/publications.html"
+                class="inline-flex items-center gap-2 mt-7 text-sm font-semibold theme-accent"
+              >
+                Explore Publications
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WRITING -->
+      <section class="page-container section">
+        <div class="max-w-3xl">
+          <p class="section-label mb-4">05 / Writing & Reflection</p>
+
+          <h2 class="font-display section-heading mb-6">
+            Ideas develop through questions.
+          </h2>
+
+          <p class="body-copy" data-content="writing_intro">
+            Writing offers an opportunity to examine legal questions, organise
+            ideas and communicate reflections on law and society.
+          </p>
+
+          <a
+            href="pages/writing.html"
+            class="inline-flex items-center gap-2 mt-8 text-sm font-semibold theme-accent"
+          >
+            Visit Writing
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="surface border-y theme-border">
+        <div class="page-container section">
+          <div
+            class="flex flex-col md:flex-row md:items-center justify-between gap-8"
+          >
+            <div class="max-w-2xl">
+              <p class="section-label mb-4">06 / Contact</p>
+
+              <h2 class="font-display section-heading mb-4">
+                Continue the conversation.
+              </h2>
+
+              <p class="body-copy">
+                For academic discussions, research-related communication or
+                general enquiries, you are welcome to get in touch.
+              </p>
+            </div>
+
+            <a href="pages/contact.html" class="primary-button shrink-0">
+              Contact Me
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="page-container">
+        <div class="footer-inner">
+          <div>
+            <a href="index.html" class="font-display text-xl font-semibold">
+              Sufian<span class="theme-accent">.</span>
+            </a>
+
+            <p class="text-xs theme-muted mt-2">
+              Exploring Law. Questioning Ideas. Understanding Justice.
+            </p>
+          </div>
+
+          <nav
+            class="footer-links text-xs theme-muted"
+            aria-label="Footer navigation"
+          >
+            <a href="pages/about.html" class="nav-link">About</a>
+            <a href="pages/research.html" class="nav-link">Research</a>
+            <a href="pages/publications.html" class="nav-link">Publications</a>
+            <a href="pages/contact.html" class="nav-link">Contact</a>
+            <a href="pages/privacy.html" class="nav-link">Privacy Policy</a>
+          </nav>
+        </div>
+
+        <div
+          class="editorial-line mt-8 pt-5 flex flex-col sm:flex-row justify-between gap-3"
+        >
+          <p class="text-xs theme-muted">
+            © <span id="currentYear"></span> MD. Abu Sufian Talukdar. All rights
+            reserved.
+          </p>
+
+          <p class="text-xs theme-muted">Personal Academic Portfolio</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Theme management
+      const themeToggle = document.getElementById("themeToggle");
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+
+        document.documentElement.classList.toggle("dark", isDark);
+
+        themeToggle.innerHTML = isDark
+          ? '<i data-lucide="sun" class="w-5 h-5"></i>'
+          : '<i data-lucide="moon" class="w-5 h-5"></i>';
+
+        themeToggle.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light theme" : "Switch to dark theme",
+        );
+
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", isDark ? "#171717" : "#F8F7F3");
+
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.contains("dark");
+        const nextTheme = isDark ? "light" : "dark";
+
+        try {
+          localStorage.setItem("lex-portfolio-theme", nextTheme);
+        } catch (error) {
+          console.warn("Unable to save theme preference.");
+        }
+
+        applyTheme(nextTheme);
+      });
+
+      // Mobile navigation
+      const menuButton = document.getElementById("mobileMenuButton");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      menuButton.addEventListener("click", () => {
+        const isOpen = mobileMenu.classList.toggle("open");
+
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute(
+          "aria-label",
+          isOpen ? "Close navigation menu" : "Open navigation menu",
+        );
+
+        menuButton.innerHTML = isOpen
+          ? '<i data-lucide="x" class="w-5 h-5"></i>'
+          : '<i data-lucide="menu" class="w-5 h-5"></i>';
+
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+      });
+
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Open navigation menu");
+          menuButton.innerHTML = '<i data-lucide="menu" class="w-5 h-5"></i>';
+
+          if (window.lucide) {
+            window.lucide.createIcons();
+          }
+        });
+      });
+
+      // Footer year
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+      // Initial theme and icons
+      applyTheme(
+        document.documentElement.classList.contains("dark") ? "dark" : "light",
+      );
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    </script>
+
+    <script src="assets/js/content-loader.js"></script>
   </body>
 </html>

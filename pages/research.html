@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8F7F3">
+
+  <title>Research | MD. Abu Sufian Talukdar</title>
+  <meta name="description" content="Explore the legal research interests and academic approach of MD. Abu Sufian Talukdar.">
+  <meta name="author" content="MD. Abu Sufian Talukdar">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg: #F8F7F3;
+      --surface: #FFFFFF;
+      --text: #292929;
+      --muted: #77736F;
+      --accent: #783D45;
+      --border: #E8E4DE;
+    }
+
+    html.dark {
+      --bg: #171717;
+      --surface: #222222;
+      --text: #F1EEE9;
+      --muted: #AAA49D;
+      --accent: #C18A91;
+      --border: #373331;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .surface {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .muted { color: var(--muted); }
+    .accent { color: var(--accent); }
+    .border-theme { border-color: var(--border); }
+
+    .nav-link {
+      color: var(--muted);
+      transition: color .2s ease;
+    }
+
+    .nav-link:hover { color: var(--accent); }
+
+    .section-label {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 19px;
+      background: var(--accent);
+      color: white;
+      transition: opacity .2s ease;
+    }
+
+    .primary-button:hover { opacity: .88; }
+
+    .editorial-line {
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-menu { display: none; }
+    .mobile-menu.open { display: block; }
+
+    .research-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color .2s ease;
+    }
+
+    .research-card:hover {
+      border-color: var(--accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition-duration: .01ms !important; }
+    }
+  </style>
+
+  <script>
+    (() => {
+      if (localStorage.getItem('lex-portfolio-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+
+<body data-content-section="research">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-50 border-b border-theme"
+          style="background:var(--bg);">
+
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="h-20 flex items-center justify-between">
+
+        <a href="../index.html" class="font-display text-xl md:text-2xl font-semibold">
+          Sufian<span class="accent">.</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 text-sm">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="research.html" class="accent font-semibold">Research</a>
+          <a href="case-reviews.html" class="nav-link">Case Reviews</a>
+          <a href="publications.html" class="nav-link">Publications</a>
+          <a href="writing.html" class="nav-link">Writing</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button id="theme-toggle"
+                  type="button"
+                  class="p-2.5 rounded-full border border-theme"
+                  aria-label="Toggle dark mode">
+            <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+
+          <button id="mobile-menu-button"
+                  type="button"
+                  class="lg:hidden p-2.5 rounded-full border border-theme"
+                  aria-label="Open navigation"
+                  aria-expanded="false">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <nav id="mobile-menu"
+           class="mobile-menu lg:hidden pb-5 border-t border-theme pt-4">
+        <div class="grid grid-cols-2 gap-4 text-sm">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="research.html" class="nav-link">Research</a>
+          <a href="case-reviews.html" class="nav-link">Case Reviews</a>
+          <a href="publications.html" class="nav-link">Publications</a>
+          <a href="education.html" class="nav-link">Education</a>
+          <a href="skills.html" class="nav-link">Skills</a>
+          <a href="writing.html" class="nav-link">Writing</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="privacy.html" class="nav-link">Privacy</a>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Page introduction -->
+    <section class="max-w-7xl mx-auto px-5 md:px-8 pt-20 md:pt-28 pb-16">
+
+      <p class="section-label mb-6">Research & Academic Interests</p>
+
+      <h1 class="font-display text-4xl sm:text-5xl md:text-6xl leading-tight max-w-4xl">
+        Examining law through research and critical inquiry.
+      </h1>
+
+      <p class="muted text-base md:text-lg leading-8 max-w-2xl mt-7"
+         data-content="introduction">
+        An evolving exploration of legal principles, judicial decisions,
+        legislation and the relationship between law and society.
+      </p>
+
+      <div class="editorial-line mt-16"></div>
+    </section>
+
+    <!-- Research interests -->
+    <section class="max-w-7xl mx-auto px-5 md:px-8 pb-20 md:pb-28">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="section-label mb-4">01 / Research Interests</p>
+          <h2 class="font-display text-3xl md:text-4xl">
+            Areas of exploration.
+          </h2>
+        </div>
+
+        <p class="muted text-sm leading-7 max-w-md"
+           data-content="interests_intro">
+          These areas represent subjects of academic interest and
+          continuing study, rather than claims of specialised professional practice.
+        </p>
+      </div>
+
+      <div id="research-interests"
+           class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <article class="research-card rounded-lg p-6">
+          <p class="section-label">01</p>
+          <h3 class="font-display text-xl mt-5 mb-3">
+            Constitutional Law
+          </h3>
+          <p class="muted text-sm leading-7">
+            Constitutional interpretation, fundamental rights,
+            judicial review and constitutional governance.
+          </p>
+        </article>
+
+        <article class="research-card rounded-lg p-6">
+          <p class="section-label">02</p>
+          <h3 class="font-display text-xl mt-5 mb-3">
+            Criminal Law
+          </h3>
+          <p class="muted text-sm leading-7">
+            Criminal responsibility, statutory interpretation
+            and the principles of criminal justice.
+          </p>
+        </article>
+
+        <article class="research-card rounded-lg p-6">
+          <p class="section-label">03</p>
+          <h3 class="font-display text-xl mt-5 mb-3">
+            Human Rights
+          </h3>
+          <p class="muted text-sm leading-7">
+            Fundamental freedoms, legal protections and
+            the relationship between individuals and the state.
+          </p>
+        </article>
+
+      </div>
+
+      <!-- Dynamic research-interest template -->
+      <template data-content-list="research_interests"
+                data-content-container="#research-interests">
+
+        <article class="research-card rounded-lg p-6">
+          <p class="section-label" data-content-field="number"></p>
+
+          <h3 class="font-display text-xl mt-5 mb-3"
+              data-content-field="title"></h3>
+
+          <p class="muted text-sm leading-7"
+             data-content-field="description"></p>
+        </article>
+
+      </template>
+
+    </section>
+
+    <!-- Research approach -->
+    <section class="border-y border-theme"
+             style="background:var(--surface);">
+
+      <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-24">
+
+        <div class="grid md:grid-cols-12 gap-10 md:gap-20">
+
+          <div class="md:col-span-4">
+            <p class="section-label mb-4">02 / Research Approach</p>
+
+            <h2 class="font-display text-3xl leading-tight">
+              A structured approach to legal inquiry.
+            </h2>
+          </div>
+
+          <div class="md:col-span-8">
+
+            <p class="muted text-base leading-8"
+               data-content="approach">
+              Legal research requires careful identification of issues,
+              examination of relevant legal sources and a reasoned
+              assessment of arguments and judicial decisions.
+            </p>
+
+            <div class="mt-8 space-y-6">
+
+              <div class="flex gap-5">
+                <span class="section-label pt-1">01</span>
+                <div>
+                  <h3 class="font-semibold mb-2">Identify the legal issue</h3>
+                  <p class="muted text-sm leading-7">
+                    Define the question, identify relevant facts and
+                    determine the applicable legal framework.
+                  </p>
+                </div>
+              </div>
+
+              <div class="editorial-line"></div>
+
+              <div class="flex gap-5">
+                <span class="section-label pt-1">02</span>
+                <div>
+                  <h3 class="font-semibold mb-2">Examine legal sources</h3>
+                  <p class="muted text-sm leading-7">
+                    Study legislation, judicial decisions and
+                    appropriate secondary academic materials.
+                  </p>
+                </div>
+              </div>
+
+              <div class="editorial-line"></div>
+
+              <div class="flex gap-5">
+                <span class="section-label pt-1">03</span>
+                <div>
+                  <h3 class="font-semibold mb-2">Develop a reasoned analysis</h3>
+                  <p class="muted text-sm leading-7">
+                    Compare interpretations, evaluate arguments and
+                    communicate findings with appropriate references.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Jurisdictional focus -->
+    <section class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-24">
+
+      <div class="grid md:grid-cols-12 gap-10 md:gap-20">
+
+        <div class="md:col-span-4">
+          <p class="section-label mb-4">03 / Legal Context</p>
+
+          <h2 class="font-display text-3xl leading-tight">
+            Jurisdiction and legal context.
+          </h2>
+        </div>
+
+        <div class="md:col-span-8">
+
+          <p class="muted text-base leading-8"
+             data-content="jurisdictional_focus">
+            My academic study places particular attention on the
+            legal system of Bangladesh, including its constitutional
+            framework, legislation and judicial decisions.
+          </p>
+
+          <p class="muted text-base leading-8 mt-6"
+             data-content="jurisdictional_secondary">
+            Comparative legal materials may also provide useful
+            perspectives when they are relevant to the research question.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Research priorities -->
+    <section class="border-y border-theme"
+             style="background:var(--surface);">
+
+      <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-24">
+
+        <div class="mb-10">
+          <p class="section-label mb-4">04 / Continuing Development</p>
+
+          <h2 class="font-display text-3xl md:text-4xl">
+            Research priorities.
+          </h2>
+
+          <p class="muted text-sm leading-7 max-w-2xl mt-5"
+             data-content="priorities_intro">
+            Areas in which I aim to strengthen my knowledge,
+            analytical ability and academic research practice.
+          </p>
+        </div>
+
+        <div id="research-priorities" class="grid md:grid-cols-2 gap-5">
+
+          <div class="surface rounded-lg p-6">
+            <h3 class="font-display text-xl mb-3">Case Analysis</h3>
+            <p class="muted text-sm leading-7">
+              Developing the ability to identify issues,
+              understand judicial reasoning and examine legal principles.
+            </p>
+          </div>
+
+          <div class="surface rounded-lg p-6">
+            <h3 class="font-display text-xl mb-3">Legal Writing</h3>
+            <p class="muted text-sm leading-7">
+              Improving structured argumentation, citation
+              practices and academic communication.
+            </p>
+          </div>
+
+        </div>
+
+        <template data-content-list="research_priorities"
+                  data-content-container="#research-priorities">
+
+          <article class="surface rounded-lg p-6">
+            <h3 class="font-display text-xl mb-3"
+                data-content-field="title"></h3>
+
+            <p class="muted text-sm leading-7"
+               data-content-field="description"></p>
+          </article>
+
+        </template>
+
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-24">
+
+      <div class="max-w-3xl">
+        <p class="section-label mb-4">05 / Further Exploration</p>
+
+        <h2 class="font-display text-3xl md:text-5xl leading-tight mb-6"
+            data-content="closing_title">
+          Research begins with a question.
+        </h2>
+
+        <p class="muted leading-8"
+           data-content="closing_text">
+          Explore the case reviews and publications sections
+          to follow the development of legal analysis and writing.
+        </p>
+
+        <div class="flex flex-wrap gap-3 mt-8">
+
+          <a href="case-reviews.html"
+             class="primary-button text-sm">
+            Case Reviews
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+
+          <a href="publications.html"
+             class="px-5 py-3 border border-theme text-sm inline-flex items-center gap-2">
+            Publications
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-theme">
+
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-9">
+
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+
+        <div>
+          <a href="../index.html" class="font-display text-xl font-semibold">
+            Sufian<span class="accent">.</span>
+          </a>
+
+          <p class="text-xs muted mt-2">
+            Exploring Law. Questioning Ideas. Understanding Justice.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-x-6 gap-y-3 text-xs muted">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="publications.html" class="nav-link">Publications</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="privacy.html" class="nav-link">Privacy Policy</a>
+        </div>
+
+      </div>
+
+      <div class="editorial-line mt-8 pt-5 flex flex-col sm:flex-row justify-between gap-3">
+        <p class="text-xs muted">
+          © <span id="current-year"></span> MD. Abu Sufian Talukdar.
+          All rights reserved.
+        </p>
+
+        <p class="text-xs muted">Personal Academic Portfolio</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // Theme
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+
+    function updateThemeIcon() {
+      const dark = document.documentElement.classList.contains('dark');
+
+      themeIcon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const dark = document.documentElement.classList.contains('dark');
+      const nextTheme = dark ? 'light' : 'dark';
+
+      document.documentElement.classList.toggle('dark', nextTheme === 'dark');
+      localStorage.setItem('lex-portfolio-theme', nextTheme);
+
+      updateThemeIcon();
+    });
+
+    // Mobile navigation
+    const menuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+
+      menuButton.innerHTML = isOpen
+        ? '<i data-lucide="x" class="w-5 h-5"></i>'
+        : '<i data-lucide="menu" class="w-5 h-5"></i>';
+
+      if (window.lucide) lucide.createIcons();
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.getElementById('current-year').textContent =
+      new Date().getFullYear();
+
+    updateThemeIcon();
+
+    if (window.lucide) lucide.createIcons();
+  </script>
+
+  <script src="../assets/js/content-loader.js"></script>
+
+</body>
+</html>

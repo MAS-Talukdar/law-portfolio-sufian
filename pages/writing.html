@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Legal writing, academic reflections and research notes by MD. Abu Sufian Talukdar.">
+
+  <title>Writing | MD. Abu Sufian Talukdar</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Playfair Display', 'serif'],
+            body: ['DM Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg: #F8F7F3;
+      --surface: #FFFFFF;
+      --text: #292929;
+      --muted: #77736F;
+      --accent: #783D45;
+      --border: #E8E4DE;
+    }
+
+    html.dark {
+      --bg: #171717;
+      --surface: #222222;
+      --text: #F1EEE9;
+      --muted: #AAA49D;
+      --accent: #C18A91;
+      --border: #373331;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .surface {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .muted { color: var(--muted); }
+    .accent { color: var(--accent); }
+
+    .nav-link {
+      color: var(--muted);
+      font-size: 13px;
+      transition: color .2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent);
+    }
+
+    .editorial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color .2s ease;
+    }
+
+    .editorial-card:hover {
+      border-color: var(--accent);
+    }
+
+    .featured-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .article-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .article-link:hover {
+      text-decoration: underline;
+    }
+
+    .field {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 14px;
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: var(--accent);
+    }
+
+    .tag {
+      color: var(--accent);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen">
+
+  <!-- NAVIGATION -->
+  <header class="surface border-b sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-5 flex justify-between items-center">
+
+      <a href="../index.html" class="font-heading text-xl font-semibold">
+        Sufian.
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="research.html" class="nav-link">Research</a>
+        <a href="case-reviews.html" class="nav-link">Case Reviews</a>
+        <a href="publications.html" class="nav-link">Publications</a>
+        <a href="education.html" class="nav-link">Education</a>
+        <a href="skills.html" class="nav-link">Skills</a>
+        <a href="writing.html" class="nav-link active">Writing</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <button onclick="toggleTheme()"
+              class="p-2 border rounded"
+              style="border-color:var(--border)"
+              aria-label="Toggle theme">
+        <i data-lucide="moon" id="themeIcon" class="w-4 h-4"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="max-w-7xl mx-auto px-5 md:px-8 pt-20 md:pt-28 pb-16">
+
+      <p class="tag">WRITING & REFLECTIONS</p>
+
+      <h1 class="font-heading text-4xl md:text-6xl max-w-4xl leading-tight mt-6">
+        Ideas become clearer when they are put into words.
+      </h1>
+
+      <p class="muted text-base md:text-lg leading-8 max-w-2xl mt-7">
+        A collection of legal writing, academic reflections and research
+        notes exploring law, justice and society.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#articles"
+           class="inline-flex items-center gap-2 px-5 py-3 text-sm text-white rounded"
+           style="background:var(--accent)">
+          Explore Writing
+          <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        </a>
+
+        <a href="contact.html"
+           class="inline-flex items-center gap-2 px-5 py-3 text-sm border rounded"
+           style="border-color:var(--border)">
+          Get in Touch
+        </a>
+      </div>
+
+    </section>
+
+    <!-- WRITING APPROACH -->
+    <section class="border-y"
+             style="border-color:var(--border)">
+
+      <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 grid md:grid-cols-2 gap-12">
+
+        <div>
+          <p class="tag">APPROACH</p>
+          <h2 class="font-heading text-3xl mt-5">
+            Writing as a way of thinking.
+          </h2>
+        </div>
+
+        <div>
+          <p class="muted leading-8 text-sm md:text-base">
+            Legal writing requires clarity, careful reasoning and attention
+            to sources. It offers a way to examine legal principles,
+            understand judicial reasoning and communicate ideas in a
+            structured manner.
+          </p>
+
+          <p class="muted leading-8 text-sm md:text-base mt-5">
+            This section brings together written work and reflections
+            developed through academic study and independent research.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FEATURED ARTICLE -->
+    <section class="max-w-7xl mx-auto px-5 md:px-8 py-20">
+
+      <div class="flex justify-between items-end gap-5 mb-9">
+        <div>
+          <p class="tag">SELECTED WORK</p>
+          <h2 class="font-heading text-3xl md:text-4xl mt-4">
+            Featured Writing
+          </h2>
+        </div>
+      </div>
+
+      <div id="featuredArticle" class="featured-card p-7 md:p-12">
+        <p class="muted text-sm">Loading featured writing...</p>
+      </div>
+
+    </section>
+
+    <!-- ARTICLES -->
+    <section id="articles"
+             class="border-t"
+             style="border-color:var(--border)">
+
+      <div class="max-w-7xl mx-auto px-5 md:px-8 py-20">
+
+        <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-7 mb-10">
+
+          <div>
+            <p class="tag">ARTICLE LIBRARY</p>
+
+            <h2 class="font-heading text-3xl md:text-4xl mt-4">
+              All Writing
+            </h2>
+
+            <p class="muted text-sm mt-3">
+              Explore published articles and academic reflections.
+            </p>
+          </div>
+
+          <div class="w-full md:w-80">
+            <label for="articleSearch"
+                   class="text-xs muted block mb-2">
+              Search articles
+            </label>
+
+            <div class="relative">
+              <i data-lucide="search"
+                 class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 muted"></i>
+
+              <input id="articleSearch"
+                     type="search"
+                     class="field pl-10"
+                     placeholder="Search by title or type...">
+            </div>
+          </div>
+
+        </div>
+
+        <!-- LOADING -->
+        <div id="loadingState" class="py-16 text-center">
+          <p class="muted text-sm">Loading published articles...</p>
+        </div>
+
+        <!-- ERROR -->
+        <div id="errorState" class="hidden py-16 text-center">
+          <i data-lucide="alert-circle"
+             class="w-8 h-8 muted mx-auto mb-4"></i>
+
+          <p class="font-heading text-xl">
+            Unable to load articles
+          </p>
+
+          <p id="errorMessage" class="muted text-sm mt-3"></p>
+
+          <button onclick="loadArticles()"
+                  class="article-link mt-5">
+            Try Again
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- EMPTY -->
+        <div id="emptyState" class="hidden py-16 text-center">
+          <i data-lucide="book-open"
+             class="w-8 h-8 muted mx-auto mb-4"></i>
+
+          <p class="font-heading text-xl">
+            No published articles yet
+          </p>
+
+          <p class="muted text-sm mt-3">
+            Written work will appear here when it is published.
+          </p>
+        </div>
+
+        <!-- SEARCH EMPTY -->
+        <div id="searchEmptyState" class="hidden py-16 text-center">
+          <p class="font-heading text-xl">No matching articles</p>
+          <p class="muted text-sm mt-3">
+            Try a different search term.
+          </p>
+        </div>
+
+        <!-- ARTICLE GRID -->
+        <div id="articleGrid"
+             class="hidden grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="max-w-7xl mx-auto px-5 md:px-8 py-20">
+
+      <div class="surface p-8 md:p-12">
+
+        <p class="tag">CONTINUE THE CONVERSATION</p>
+
+        <h2 class="font-heading text-3xl md:text-4xl mt-5 max-w-2xl">
+          Every thoughtful question is the beginning of deeper understanding.
+        </h2>
+
+        <p class="muted text-sm leading-7 mt-5 max-w-xl">
+          Writing and research are ongoing processes. I welcome thoughtful
+          academic discussions and opportunities for intellectual exchange.
+        </p>
+
+        <a href="contact.html"
+           class="inline-flex items-center gap-2 mt-8 article-link">
+          Contact Me
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t"
+          style="border-color:var(--border)">
+
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-8 flex flex-col md:flex-row justify-between gap-4">
+
+      <p class="text-xs muted">
+        © <span id="currentYear"></span> MD. Abu Sufian Talukdar.
+        All rights reserved.
+      </p>
+
+      <div class="flex gap-5 text-xs muted">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+    </div>
+  </footer>
+
+<script>
+  const API_BASE_URL = 'http://localhost:5000/api';
+
+  let articles = [];
+
+  const $ = id => document.getElementById(id);
+
+  function getTheme() {
+    return localStorage.getItem('lex-portfolio-theme') || 'light';
+  }
+
+  function applyTheme() {
+    const dark = getTheme() === 'dark';
+
+    document.documentElement.classList.toggle('dark', dark);
+
+    $('themeIcon').setAttribute(
+      'data-lucide',
+      dark ? 'sun' : 'moon'
+    );
+
+    lucide.createIcons();
+  }
+
+  function toggleTheme() {
+    localStorage.setItem(
+      'lex-portfolio-theme',
+      getTheme() === 'dark' ? 'light' : 'dark'
+    );
+
+    applyTheme();
+  }
+
+  function escapeHTML(value = '') {
+    return String(value).replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;'
+    })[char]);
+  }
+
+  function safeUrl(value) {
+    if (!value) return null;
+
+    try {
+      const url = new URL(value);
+
+      return ['http:', 'https:'].includes(url.protocol)
+        ? url.href
+        : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function formatDate(value) {
+    if (!value) return 'Date not specified';
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+      return 'Date not specified';
+    }
+
+    return date.toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    });
+  }
+
+  function articleUrl(id) {
+    return `writing-details.html?id=${encodeURIComponent(id)}`;
+  }
+
+  function renderFeatured(article) {
+    if (!article) {
+      $('featuredArticle').innerHTML = `
+        <p class="muted text-sm">
+          No featured article is available at the moment.
+        </p>
+      `;
+      return;
+    }
+
+    $('featuredArticle').innerHTML = `
+      <div class="max-w-3xl">
+
+        <p class="tag">FEATURED ARTICLE</p>
+
+        <p class="text-xs muted mt-5">
+          ${escapeHTML(article.type || 'Writing')}
+          ·
+          ${formatDate(article.published_at || article.created_at)}
+        </p>
+
+        <h3 class="font-heading text-3xl md:text-4xl leading-tight mt-5">
+          ${escapeHTML(article.title)}
+        </h3>
+
+        <p class="muted leading-8 text-sm md:text-base mt-5">
+          ${escapeHTML(article.description || 'Explore this published article.')}
+        </p>
+
+        <a href="${articleUrl(article.id)}"
+           class="article-link mt-7">
+          Read Article
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+
+      </div>
+    `;
+
+    lucide.createIcons();
+  }
+
+  function renderArticles(list) {
+    if (!list.length) {
+      $('articleGrid').classList.add('hidden');
+      $('searchEmptyState').classList.remove('hidden');
+      return;
+    }
+
+    $('searchEmptyState').classList.add('hidden');
+    $('articleGrid').classList.remove('hidden');
+
+    $('articleGrid').innerHTML = list.map(article => `
+      <article class="editorial-card p-6 flex flex-col">
+
+        <div class="flex justify-between items-center gap-3">
+          <span class="tag">
+            ${escapeHTML(article.type || 'Writing')}
+          </span>
+
+          ${article.featured
+            ? '<span class="text-[10px] accent font-semibold">FEATURED</span>'
+            : ''}
+        </div>
+
+        <h3 class="font-heading text-2xl leading-snug mt-6">
+          ${escapeHTML(article.title)}
+        </h3>
+
+        <p class="text-xs muted mt-3">
+          ${formatDate(article.published_at || article.created_at)}
+        </p>
+
+        <p class="muted text-sm leading-7 mt-5 flex-1">
+          ${escapeHTML(article.description || 'Read this article to explore its ideas and arguments.')}
+        </p>
+
+        <div class="border-t mt-7 pt-5"
+             style="border-color:var(--border)">
+
+          <a href="${articleUrl(article.id)}"
+             class="article-link">
+            Read Article
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+
+        </div>
+
+      </article>
+    `).join('');
+
+    lucide.createIcons();
+  }
+
+  function filterArticles() {
+    const query = $('articleSearch').value.trim().toLowerCase();
+
+    const filtered = articles.filter(article => {
+      const title = (article.title || '').toLowerCase();
+      const type = (article.type || '').toLowerCase();
+      const description = (article.description || '').toLowerCase();
+
+      return title.includes(query) ||
+             type.includes(query) ||
+             description.includes(query);
+    });
+
+    renderArticles(filtered);
+  }
+
+  async function loadArticles() {
+    $('loadingState').classList.remove('hidden');
+    $('errorState').classList.add('hidden');
+    $('emptyState').classList.add('hidden');
+    $('searchEmptyState').classList.add('hidden');
+    $('articleGrid').classList.add('hidden');
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/writing`);
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Could not retrieve published articles.');
+      }
+
+      articles = Array.isArray(data.articles) ? data.articles : [];
+
+      $('loadingState').classList.add('hidden');
+
+      if (!articles.length) {
+        $('emptyState').classList.remove('hidden');
+        renderFeatured(null);
+        return;
+      }
+
+      const featured = articles.find(article => article.featured) || null;
+
+      renderFeatured(featured);
+
+      const nonFeatured = articles.filter(
+        article => !featured || Number(article.id) !== Number(featured.id)
+      );
+
+      renderArticles(nonFeatured);
+
+      // If there is only one article and it is featured,
+      // the featured section still displays it.
+      if (!nonFeatured.length) {
+        $('articleGrid').classList.add('hidden');
+        $('searchEmptyState').classList.add('hidden');
+      }
+
+    } catch (error) {
+      console.error('Writing page error:', error);
+
+      $('loadingState').classList.add('hidden');
+      $('errorState').classList.remove('hidden');
+      $('errorMessage').textContent = error.message;
+
+      renderFeatured(null);
+    }
+  }
+
+  $('articleSearch').addEventListener('input', filterArticles);
+
+  $('currentYear').textContent = new Date().getFullYear();
+
+  applyTheme();
+  loadArticles();
+</script>
+
+</body>
+</html>

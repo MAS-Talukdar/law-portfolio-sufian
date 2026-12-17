@@ -5,118 +5,119 @@ import { requireAdmin } from '../middleware/requireAdmin.js';
 
 const router = express.Router();
 
-const ALLOWED_FIELDS = [
+const FIELDS = [
   'title',
-  'type',
-  'description',
-  'content',
-  'external_url',
-  'pdf_url',
-  'featured'
+  'category',
+  'excerpt',
+  'body',
+  'cover_image_url',
+  'tags'
 ];
 
-const VALID_STATUSES = ['draft', 'published', 'archived'];
+const STATUSES = ['draft', 'published', 'archived'];
 
-function isValidUrl(value) {
-  if (!value) return true;
-
-  try {
-    const url = new URL(value);
-    return ['http:', 'https:'].includes(url.protocol);
-  } catch {
-    return false;
-  }
+function validId(id) {
+  return /^\d+$/.test(String(id));
 }
 
-function validateArticle(data, partial = false) {
-  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+function makeSlug(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 220);
+}
+
+function getFields(body) {
+  return FIELDS.filter(field =>
+    Object.prototype.hasOwnProperty.call(body, field)
+  );
+}
+
+function validateBody(body, partial = false) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return 'Invalid article data.';
   }
 
-  if (!partial && (!data.title || typeof data.title !== 'string' || !data.title.trim())) {
+  if (
+    !partial &&
+    (typeof body.title !== 'string' || !body.title.trim())
+  ) {
     return 'Article title is required.';
   }
 
   if (
-    data.title !== undefined &&
-    (typeof data.title !== 'string' || !data.title.trim() || data.title.length > 300)
+    body.title !== undefined &&
+    (typeof body.title !== 'string' || !body.title.trim())
   ) {
-    return 'Title must be between 1 and 300 characters.';
+    return 'Article title cannot be empty.';
   }
 
-  if (
-    data.type !== undefined &&
-    (typeof data.type !== 'string' || !data.type.trim() || data.type.length > 80)
-  ) {
-    return 'Invalid article type.';
-  }
-
-  for (const field of ['description', 'content']) {
-    if (data[field] !== undefined && typeof data[field] !== 'string') {
+  for (const field of [
+    'category',
+    'excerpt',
+    'body',
+    'cover_image_url'
+  ]) {
+    if (
+      body[field] !== undefined &&
+      body[field] !== null &&
+      typeof body[field] !== 'string'
+    ) {
       return `Invalid ${field}.`;
     }
   }
 
-  for (const field of ['external_url', 'pdf_url']) {
-    if (data[field] !== undefined && !isValidUrl(data[field])) {
-      return `Invalid ${field}. Only HTTP and HTTPS URLs are allowed.`;
-    }
+  if (
+    body.tags !== undefined &&
+    (!Array.isArray(body.tags) ||
+      !body.tags.every(tag => typeof tag === 'string'))
+  ) {
+    return 'Tags must be an array of strings.';
   }
 
-  if (data.featured !== undefined && typeof data.featured !== 'boolean') {
-    return 'Featured must be true or false.';
+  if (body.cover_image_url) {
+    try {
+      const url = new URL(body.cover_image_url);
+
+      if (!['http:', 'https:'].includes(url.protocol)) {
+        return 'Cover image URL must use HTTP or HTTPS.';
+      }
+    } catch {
+      return 'Invalid cover image URL.';
+    }
   }
 
   return null;
 }
 
-function getEditableFields(body) {
-  const fields = {};
-
-  for (const field of ALLOWED_FIELDS) {
-    if (Object.prototype.hasOwnProperty.call(body, field)) {
-      fields[field] = body[field];
-    }
-  }
-
-  return fields;
-}
-
-// PUBLIC: Published articles only
+// PUBLIC: published articles
 router.get('/', async (req, res) => {
   try {
     const result = await pool.query(
-      `SELECT
-        id,
-        title,
-        type,
-        description,
-        content,
-        external_url,
-        pdf_url,
-        featured,
-        published_at,
-        created_at
+      `SELECT id, slug, title, category, excerpt,
+              cover_image_url, tags, published_at, created_at
        FROM writing_articles
        WHERE status = 'published'
-       ORDER BY featured DESC, published_at DESC NULLS LAST, id DESC`
+       ORDER BY published_at DESC NULLS LAST, id DESC`
     );
 
-    return res.json({
+    res.json({
       success: true,
       articles: result.rows
     });
   } catch (error) {
-    console.error('Public writing retrieval error:', error);
-
-    return res.status(500).json({
+    console.error('Public writing list:', error);
+    res.status(500).json({
       success: false,
       message: 'Unable to retrieve writing articles.'
     });
   }
 });
 
-// ADMIN: All articles
+// ADMIN: all articles
 router.get('/admin/all', requireAdmin, async (req, res) => {
   try {
     const result = await pool.query(
@@ -125,24 +126,24 @@ router.get('/admin/all', requireAdmin, async (req, res) => {
        ORDER BY updated_at DESC, id DESC`
     );
 
-    return res.json({
+    res.json({
       success: true,
       articles: result.rows
     });
   } catch (error) {
-    console.error('Admin writing retrieval error:', error);
-
-    return res.status(500).json({
+    console.error('Admin writing list:', error);
+    res.status(500).json({
       success: false,
       message: 'Unable to retrieve articles.'
     });
   }
 });
 
-// ADMIN: Create article
+// ADMIN: create article as draft
 router.post('/', requireAdmin, async (req, res) => {
   try {
-    const validationError = validateArticle(req.body);
+    const body = req.body || {};
+    const validationError = validateBody(body);
 
     if (validationError) {
       return res.status(400).json({
@@ -151,54 +152,57 @@ router.post('/', requireAdmin, async (req, res) => {
       });
     }
 
-    const fields = getEditableFields(req.body);
-    const columns = Object.keys(fields);
+    const fields = getFields(body);
+    const values = fields.map(field => body[field]);
 
-    if (!columns.includes('title')) {
-      return res.status(400).json({
-        success: false,
-        message: 'Article title is required.'
-      });
-    }
+    fields.push('slug', 'status');
+    values.push(makeSlug(body.title), 'draft');
 
-    const values = columns.map(column => fields[column]);
-    const placeholders = columns.map((_, index) => `$${index + 1}`);
+    const placeholders = values.map((_, i) => `$${i + 1}`);
 
     const result = await pool.query(
-      `INSERT INTO writing_articles (${columns.join(', ')})
+      `INSERT INTO writing_articles (${fields.join(', ')})
        VALUES (${placeholders.join(', ')})
        RETURNING *`,
       values
     );
 
-    return res.status(201).json({
+    res.status(201).json({
       success: true,
-      message: 'Article created successfully as draft.',
+      message: 'Article created as draft.',
       article: result.rows[0]
     });
   } catch (error) {
-    console.error('Writing article creation error:', error);
+    console.error('Create writing article:', error);
 
-    return res.status(500).json({
+    if (error.code === '23505') {
+      return res.status(409).json({
+        success: false,
+        message: 'An article with this slug already exists. Change the title and try again.'
+      });
+    }
+
+    res.status(500).json({
       success: false,
       message: 'Unable to create article.'
     });
   }
 });
 
-// ADMIN: Update article
+// ADMIN: update article
 router.patch('/:id', requireAdmin, async (req, res) => {
   try {
-    const id = Number(req.params.id);
+    const { id } = req.params;
 
-    if (!Number.isSafeInteger(id) || id <= 0) {
+    if (!validId(id)) {
       return res.status(400).json({
         success: false,
         message: 'Invalid article ID.'
       });
     }
 
-    const validationError = validateArticle(req.body, true);
+    const body = req.body || {};
+    const validationError = validateBody(body, true);
 
     if (validationError) {
       return res.status(400).json({
@@ -207,20 +211,24 @@ router.patch('/:id', requireAdmin, async (req, res) => {
       });
     }
 
-    const fields = getEditableFields(req.body);
-    const columns = Object.keys(fields);
+    const fields = getFields(body);
 
-    if (columns.length === 0) {
+    if (!fields.length) {
       return res.status(400).json({
         success: false,
-        message: 'No valid fields provided.'
+        message: 'No editable fields provided.'
       });
     }
 
-    const values = columns.map(column => fields[column]);
-    const assignments = columns.map(
-      (column, index) => `${column} = $${index + 1}`
+    const values = fields.map(field => body[field]);
+    const assignments = fields.map(
+      (field, i) => `${field} = $${i + 1}`
     );
+
+    if (body.title !== undefined) {
+      values.push(makeSlug(body.title));
+      assignments.push(`slug = $${values.length}`);
+    }
 
     values.push(id);
 
@@ -233,42 +241,49 @@ router.patch('/:id', requireAdmin, async (req, res) => {
       values
     );
 
-    if (result.rowCount === 0) {
+    if (!result.rowCount) {
       return res.status(404).json({
         success: false,
         message: 'Article not found.'
       });
     }
 
-    return res.json({
+    res.json({
       success: true,
-      message: 'Article updated successfully.',
+      message: 'Article updated.',
       article: result.rows[0]
     });
   } catch (error) {
-    console.error('Writing article update error:', error);
+    console.error('Update writing article:', error);
 
-    return res.status(500).json({
+    if (error.code === '23505') {
+      return res.status(409).json({
+        success: false,
+        message: 'An article with this slug already exists.'
+      });
+    }
+
+    res.status(500).json({
       success: false,
       message: 'Unable to update article.'
     });
   }
 });
 
-// ADMIN: Change article status
+// ADMIN: change status
 router.patch('/:id/status', requireAdmin, async (req, res) => {
   try {
-    const id = Number(req.params.id);
-    const { status } = req.body ?? {};
+    const { id } = req.params;
+    const { status } = req.body || {};
 
-    if (!Number.isSafeInteger(id) || id <= 0) {
+    if (!validId(id)) {
       return res.status(400).json({
         success: false,
         message: 'Invalid article ID.'
       });
     }
 
-    if (!VALID_STATUSES.includes(status)) {
+    if (!STATUSES.includes(status)) {
       return res.status(400).json({
         success: false,
         message: 'Status must be draft, published or archived.'
@@ -289,73 +304,57 @@ router.patch('/:id/status', requireAdmin, async (req, res) => {
       [status, id]
     );
 
-    if (result.rowCount === 0) {
+    if (!result.rowCount) {
       return res.status(404).json({
         success: false,
         message: 'Article not found.'
       });
     }
 
-    return res.json({
+    res.json({
       success: true,
       message: `Article status changed to ${status}.`,
       article: result.rows[0]
     });
   } catch (error) {
-    console.error('Writing status update error:', error);
-
-    return res.status(500).json({
+    console.error('Writing status update:', error);
+    res.status(500).json({
       success: false,
       message: 'Unable to update article status.'
     });
   }
 });
 
-// PUBLIC: Single published article
+// PUBLIC: one published article by ID or slug
 router.get('/:id', async (req, res) => {
   try {
-    const id = Number(req.params.id);
-
-    if (!Number.isSafeInteger(id) || id <= 0) {
-      return res.status(400).json({
-        success: false,
-        message: 'Invalid article ID.'
-      });
-    }
+    const { id } = req.params;
+    const isId = validId(id);
 
     const result = await pool.query(
-      `SELECT
-        id,
-        title,
-        type,
-        description,
-        content,
-        external_url,
-        pdf_url,
-        featured,
-        published_at,
-        created_at
+      `SELECT id, slug, title, category, excerpt, body,
+              cover_image_url, tags, published_at, created_at
        FROM writing_articles
-       WHERE id = $1 AND status = 'published'
+       WHERE status = 'published'
+         AND ${isId ? 'id = $1' : 'slug = $1'}
        LIMIT 1`,
       [id]
     );
 
-    if (result.rowCount === 0) {
+    if (!result.rowCount) {
       return res.status(404).json({
         success: false,
         message: 'Published article not found.'
       });
     }
 
-    return res.json({
+    res.json({
       success: true,
       article: result.rows[0]
     });
   } catch (error) {
-    console.error('Single writing retrieval error:', error);
-
-    return res.status(500).json({
+    console.error('Public writing detail:', error);
+    res.status(500).json({
       success: false,
       message: 'Unable to retrieve article.'
     });

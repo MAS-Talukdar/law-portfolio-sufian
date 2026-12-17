@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Privacy Policy of MD. Abu Sufian Talukdar's personal legal portfolio."
+    />
+    <title>Privacy Policy | MD. Abu Sufian Talukdar</title>
+
+    <script>
+      const savedTheme = localStorage.getItem("lex-portfolio-theme");
+      if (savedTheme === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["DM Sans", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f8f7f3;
+        --surface: #ffffff;
+        --text: #292929;
+        --muted: #77736f;
+        --accent: #783d45;
+        --border: #e8e4de;
+      }
+
+      .dark {
+        color-scheme: dark;
+        --bg: #171717;
+        --surface: #222222;
+        --text: #f1eee9;
+        --muted: #aaa49d;
+        --accent: #c18a91;
+        --border: #373331;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .theme-surface {
+        background: var(--surface);
+      }
+      .theme-border {
+        border-color: var(--border);
+      }
+      .theme-muted {
+        color: var(--muted);
+      }
+      .theme-accent {
+        color: var(--accent);
+      }
+      .theme-link:hover {
+        color: var(--accent);
+      }
+      .theme-button {
+        background: var(--accent);
+        color: white;
+      }
+      .theme-button:hover {
+        opacity: 0.88;
+      }
+
+      .legal-content h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.55rem;
+        font-weight: 600;
+        margin-top: 2.7rem;
+        margin-bottom: 1rem;
+      }
+
+      .legal-content p {
+        color: var(--muted);
+        line-height: 1.9;
+        margin-bottom: 1rem;
+      }
+
+      .legal-content ul {
+        color: var(--muted);
+        list-style: disc;
+        padding-left: 1.5rem;
+        margin: 1rem 0 1.5rem;
+      }
+
+      .legal-content li {
+        line-height: 1.8;
+        margin-bottom: 0.55rem;
+      }
+
+      .legal-content strong {
+        color: var(--text);
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 border-b theme-border theme-surface">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="h-20 flex items-center justify-between">
+          <a href="../index.html" class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 flex items-center justify-center border theme-border theme-accent font-serif font-bold"
+            >
+              ST.
+            </div>
+            <div>
+              <p class="font-semibold tracking-wide text-sm">
+                MD. ABU SUFIAN TALUKDAR
+              </p>
+              <p class="text-[10px] tracking-[.18em] theme-muted">
+                LEGAL RESEARCHER & WRITER
+              </p>
+            </div>
+          </a>
+
+          <nav class="hidden lg:flex items-center gap-7 text-sm theme-muted">
+            <a href="../index.html" class="theme-link">Home</a>
+            <a href="about.html" class="theme-link">About</a>
+            <a href="research.html" class="theme-link">Research</a>
+            <a href="case-reviews.html" class="theme-link">Case Reviews</a>
+            <a href="publications.html" class="theme-link">Publications</a>
+            <a href="writing.html" class="theme-link">Writing</a>
+            <a href="contact.html" class="theme-link">Contact</a>
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <button
+              id="themeToggle"
+              aria-label="Toggle dark theme"
+              class="w-10 h-10 rounded-full border theme-border flex items-center justify-center theme-link"
+            >
+              <i data-lucide="moon" class="w-4 h-4" id="themeIcon"></i>
+            </button>
+
+            <button
+              id="mobileMenuButton"
+              aria-label="Open navigation menu"
+              class="lg:hidden w-10 h-10 flex items-center justify-center"
+            >
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <nav
+          id="mobileMenu"
+          class="hidden lg:hidden pb-5 border-t theme-border pt-4"
+        >
+          <div class="flex flex-col gap-4 text-sm theme-muted">
+            <a href="../index.html" class="theme-link">Home</a>
+            <a href="about.html" class="theme-link">About</a>
+            <a href="research.html" class="theme-link">Research</a>
+            <a href="case-reviews.html" class="theme-link">Case Reviews</a>
+            <a href="publications.html" class="theme-link">Publications</a>
+            <a href="education.html" class="theme-link">Education</a>
+            <a href="skills.html" class="theme-link">Skills</a>
+            <a href="writing.html" class="theme-link">Writing</a>
+            <a href="contact.html" class="theme-link">Contact</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="border-b theme-border">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+          <p class="text-xs tracking-[.25em] uppercase theme-accent mb-5">
+            Your Privacy Matters
+          </p>
+          <h1
+            class="font-serif text-5xl md:text-6xl lg:text-7xl leading-tight max-w-4xl"
+          >
+            Privacy Policy
+          </h1>
+          <p class="theme-muted mt-7 max-w-2xl leading-8">
+            This policy explains how information may be collected, used, stored
+            and protected when you visit this personal legal portfolio.
+          </p>
+          <p class="text-xs theme-muted mt-6">Last updated: December 2026</p>
+        </div>
+      </section>
+
+      <!-- Policy Content -->
+      <section class="py-20">
+        <div class="max-w-4xl mx-auto px-6 lg:px-10">
+          <div class="p-6 border theme-border theme-surface mb-12">
+            <div class="flex gap-3 items-start">
+              <i
+                data-lucide="info"
+                class="w-5 h-5 theme-accent shrink-0 mt-1"
+              ></i>
+              <div>
+                <h2 class="font-semibold mb-2">
+                  Important implementation notice
+                </h2>
+                <p class="text-sm theme-muted leading-7">
+                  The website's backend, contact form processing and visitor
+                  analytics are not yet connected. The data collection practices
+                  described below represent the intended operation of the
+                  website. They will apply only after the relevant systems are
+                  implemented and deployed. This policy will be updated if the
+                  actual practices differ from those described here.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <article class="legal-content">
+            <h2>1. Introduction</h2>
+            <p>
+              Welcome to the personal legal portfolio of MD. Abu Sufian
+              Talukdar. This website is intended to present academic interests,
+              legal research, case reviews, publications and written work.
+            </p>
+            <p>
+              Your privacy is important. This policy describes the information
+              that may be collected when you use this website and how that
+              information is intended to be handled.
+            </p>
+
+            <h2>2. Information We May Collect</h2>
+            <p>
+              Depending on the features you use, the website may collect the
+              following categories of information:
+            </p>
+
+            <ul>
+              <li>
+                <strong>Technical information:</strong> IP address, browser
+                type, device type, operating system and technical request
+                information.
+              </li>
+              <li>
+                <strong>Usage information:</strong> pages visited, approximate
+                visit time, referring website and interaction with website
+                pages.
+              </li>
+              <li>
+                <strong>Approximate location:</strong> an estimated country or
+                city derived from an IP address. This is not intended to
+                identify your precise physical location.
+              </li>
+              <li>
+                <strong>Contact information:</strong> name, email address,
+                subject and message submitted through the contact form.
+              </li>
+            </ul>
+
+            <h2>3. IP Address and Visitor Analytics</h2>
+            <p>
+              The planned analytics system may record visitor IP addresses to
+              support website security, traffic analysis and abuse prevention.
+            </p>
+            <p>
+              The intended retention period for identifiable IP address records
+              is a maximum of <strong>180 days</strong>. Records older than this
+              period are intended to be deleted through a retention-management
+              process.
+            </p>
+            <p>
+              The website may also collect page views, approximate location,
+              browser and device information, referral sources and visit
+              timestamps. These details may be used to understand general
+              website usage and improve the website.
+            </p>
+            <p>
+              Actual deletion timing may depend on backend availability and
+              hosting infrastructure. The retention process will be implemented
+              and monitored as part of the deployed system.
+            </p>
+
+            <h2>4. Contact Form Information</h2>
+            <p>
+              If you contact the website through its contact form, the planned
+              system may collect the information you voluntarily provide,
+              including your name, email address, subject and message.
+            </p>
+            <p>
+              This information will be used to read, manage and respond to your
+              enquiry. It will not be used for unrelated purposes without an
+              appropriate basis.
+            </p>
+
+            <h2>5. Cookies and Local Storage</h2>
+            <p>
+              The website may use browser local storage to remember your
+              selected display preference, such as light or dark theme.
+            </p>
+            <p>
+              This preference is intended to remain on your device so that your
+              chosen appearance can be maintained when you return. It is not
+              intended to identify you personally.
+            </p>
+            <p>
+              Any additional cookies or similar technologies, if introduced,
+              will be disclosed in an updated version of this policy where
+              appropriate.
+            </p>
+
+            <h2>6. Why Information May Be Used</h2>
+            <p>Collected information may be used for the following purposes:</p>
+            <ul>
+              <li>Operating and maintaining the website.</li>
+              <li>Monitoring website traffic and general usage patterns.</li>
+              <li>
+                Protecting the website against spam, abuse and unauthorised
+                access.
+              </li>
+              <li>
+                Understanding technical problems and improving performance.
+              </li>
+              <li>Receiving and responding to messages and enquiries.</li>
+            </ul>
+
+            <h2>7. Data Access and Security</h2>
+            <p>
+              The intended administration system is private and restricted to
+              the website administrator. Public visitors will not have access to
+              the administration dashboard or stored visitor records.
+            </p>
+            <p>
+              Reasonable technical and organisational measures will be used to
+              protect information against unauthorised access, alteration,
+              disclosure or destruction.
+            </p>
+            <p>
+              However, no method of internet transmission or electronic storage
+              can be guaranteed to be completely secure.
+            </p>
+
+            <h2>8. Sharing of Information</h2>
+            <p>
+              Personal information will not be sold or rented to advertisers or
+              other third parties.
+            </p>
+            <p>
+              Limited information may be processed by hosting, database or
+              infrastructure providers where necessary to operate the website.
+              Such processing will be subject to the relevant providers'
+              services and applicable terms.
+            </p>
+
+            <h2>9. Data Retention</h2>
+            <p>
+              Information will be retained only for as long as reasonably
+              necessary for the purposes described in this policy, subject to
+              applicable legal requirements.
+            </p>
+            <ul>
+              <li>Visitor IP records: intended maximum of 180 days.</li>
+              <li>
+                Contact messages: retained as reasonably necessary to manage and
+                respond to enquiries.
+              </li>
+              <li>
+                Theme preference: stored locally in the visitor's browser until
+                cleared or changed.
+              </li>
+            </ul>
+
+            <h2>10. Your Privacy Choices</h2>
+            <p>
+              You may choose not to submit information through the contact form.
+              You can also clear your browser's local storage to remove the
+              saved theme preference.
+            </p>
+            <p>
+              Once the relevant data systems are operational, you may request
+              access to, correction of or deletion of personal information
+              associated with your enquiry, subject to applicable legal
+              obligations and reasonable verification.
+            </p>
+            <p>
+              Contact details for privacy-related requests will be published on
+              this website when an official contact address is available.
+            </p>
+
+            <h2>11. External Links</h2>
+            <p>
+              This website may contain links to external websites, academic
+              resources, legal databases and other third-party services. Their
+              privacy practices are governed by their own policies. We are not
+              responsible for the content or privacy practices of external
+              websites.
+            </p>
+
+            <h2>12. Children's Privacy</h2>
+            <p>
+              This website is not designed to knowingly collect personal
+              information from children. Visitors should avoid submitting
+              sensitive personal information through public forms.
+            </p>
+
+            <h2>13. Changes to This Policy</h2>
+            <p>
+              This Privacy Policy may be updated when website features, data
+              practices or applicable requirements change. Any revised version
+              will be published on this page with an updated date.
+            </p>
+
+            <h2>14. Contact</h2>
+            <p>
+              For questions about this Privacy Policy or the handling of
+              personal information, please use the website's
+              <a
+                href="contact.html"
+                class="theme-accent underline underline-offset-4"
+              >
+                Contact page
+              </a>
+              when the contact service becomes available.
+            </p>
+          </article>
+
+          <div class="mt-16 pt-8 border-t theme-border">
+            <p class="text-sm theme-muted leading-7">
+              By continuing to use this website, you acknowledge that you have
+              had the opportunity to read this Privacy Policy. This statement
+              does not replace any rights or obligations established by
+              applicable law.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t theme-border theme-surface">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-10">
+        <div class="flex flex-col md:flex-row justify-between gap-8">
+          <div>
+            <a href="../index.html" class="font-serif text-xl font-semibold">
+              MD. ABU SUFIAN TALUKDAR
+            </a>
+            <p class="text-xs tracking-[.18em] theme-muted mt-2">
+              LEGAL RESEARCHER · LAW STUDENT · WRITER
+            </p>
+            <p class="text-sm theme-muted mt-4">
+              Exploring Law. Questioning Ideas. Understanding Justice.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm theme-muted">
+            <a href="../index.html" class="theme-link">Home</a>
+            <a href="about.html" class="theme-link">About</a>
+            <a href="research.html" class="theme-link">Research</a>
+            <a href="writing.html" class="theme-link">Writing</a>
+            <a href="contact.html" class="theme-link">Contact</a>
+            <a href="privacy.html" class="theme-accent">Privacy Policy</a>
+          </div>
+        </div>
+
+        <div
+          class="border-t theme-border mt-8 pt-6 flex flex-col sm:flex-row justify-between gap-3"
+        >
+          <p class="text-xs theme-muted">
+            © <span id="currentYear"></span> MD. Abu Sufian Talukdar. All rights
+            reserved.
+          </p>
+          <p class="text-xs theme-muted">Built with purpose and clarity.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Theme management
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+
+      function updateThemeIcon() {
+        const isDark = document.documentElement.classList.contains("dark");
+        themeIcon.setAttribute("data-lucide", isDark ? "sun" : "moon");
+        lucide.createIcons();
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem("lex-portfolio-theme", isDark ? "dark" : "light");
+        updateThemeIcon();
+      });
+
+      // Mobile navigation
+      const mobileMenuButton = document.getElementById("mobileMenuButton");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      mobileMenuButton.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+        const isOpen = !mobileMenu.classList.contains("hidden");
+        mobileMenuButton.setAttribute(
+          "aria-label",
+          isOpen ? "Close navigation menu" : "Open navigation menu",
+        );
+        mobileMenuButton.innerHTML = isOpen
+          ? '<i data-lucide="x" class="w-5 h-5"></i>'
+          : '<i data-lucide="menu" class="w-5 h-5"></i>';
+        lucide.createIcons();
+      });
+
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+      lucide.createIcons();
+      updateThemeIcon();
+    </script>
+  </body>
+</html>

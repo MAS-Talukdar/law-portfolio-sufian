@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Read legal writing and academic reflections by MD. Abu Sufian Talukdar.">
+
+  <title>Article | MD. Abu Sufian Talukdar</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Playfair Display', 'serif'],
+            body: ['DM Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg: #F8F7F3;
+      --surface: #FFFFFF;
+      --text: #292929;
+      --muted: #77736F;
+      --accent: #783D45;
+      --border: #E8E4DE;
+    }
+
+    html.dark {
+      --bg: #171717;
+      --surface: #222222;
+      --text: #F1EEE9;
+      --muted: #AAA49D;
+      --accent: #C18A91;
+      --border: #373331;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .surface {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .muted { color: var(--muted); }
+    .accent { color: var(--accent); }
+
+    .article-content {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 2;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .article-content a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .article-content p {
+      margin-bottom: 1.25rem;
+    }
+
+    .article-content h2,
+    .article-content h3 {
+      font-family: 'Playfair Display', serif;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .article-content h2 { font-size: 1.6rem; }
+    .article-content h3 { font-size: 1.3rem; }
+
+    .article-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      padding: 11px 15px;
+      font-size: 13px;
+      border-radius: 4px;
+    }
+
+    .article-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen">
+
+  <!-- HEADER -->
+  <header class="surface border-b sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-5 md:px-8 py-5 flex justify-between items-center">
+
+      <a href="../index.html" class="font-heading text-xl font-semibold">
+        Sufian.
+      </a>
+
+      <div class="flex items-center gap-5">
+        <a href="writing.html"
+           class="text-sm muted hover:text-[var(--accent)]">
+          Writing
+        </a>
+
+        <button onclick="toggleTheme()"
+                class="p-2 border rounded"
+                style="border-color:var(--border)"
+                aria-label="Toggle theme">
+          <i data-lucide="moon" id="themeIcon" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="max-w-5xl mx-auto px-5 md:px-8 py-12 md:py-20">
+
+    <div class="mb-10">
+      <a href="writing.html"
+         class="inline-flex items-center gap-2 text-sm muted hover:text-[var(--accent)]">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        Back to Writing
+      </a>
+    </div>
+
+    <!-- LOADING -->
+    <section id="loading" class="py-20 text-center">
+      <div class="animate-pulse muted text-sm">
+        Loading article...
+      </div>
+    </section>
+
+    <!-- ERROR -->
+    <section id="errorState" class="hidden py-20 text-center">
+      <i data-lucide="file-question"
+         class="w-10 h-10 mx-auto muted mb-5"></i>
+
+      <h1 class="font-heading text-2xl mb-3">
+        Article unavailable
+      </h1>
+
+      <p id="errorMessage" class="muted text-sm leading-7 mb-7">
+        The requested article could not be found.
+      </p>
+
+      <a href="writing.html"
+         class="inline-block px-5 py-3 text-sm text-white rounded"
+         style="background:var(--accent)">
+        Return to Writing
+      </a>
+    </section>
+
+    <!-- ARTICLE -->
+    <article id="article" class="hidden">
+
+      <div class="mb-8">
+        <p id="articleType"
+           class="text-xs tracking-[.18em] uppercase accent font-semibold">
+        </p>
+
+        <h1 id="articleTitle"
+            class="font-heading text-3xl md:text-5xl leading-tight mt-5">
+        </h1>
+
+        <div class="flex flex-wrap gap-x-5 gap-y-2 mt-6 text-xs muted">
+          <span class="flex items-center gap-2">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            <span id="articleDate"></span>
+          </span>
+
+          <span class="flex items-center gap-2">
+            <i data-lucide="user" class="w-4 h-4"></i>
+            MD. Abu Sufian Talukdar
+          </span>
+        </div>
+      </div>
+
+      <div class="border-t mb-8"
+           style="border-color:var(--border)"></div>
+
+      <section id="descriptionSection"
+               class="mb-10 hidden">
+
+        <p id="articleDescription"
+           class="text-lg md:text-xl leading-9 muted">
+        </p>
+
+      </section>
+
+      <section class="surface p-5 md:p-10 rounded-sm">
+
+        <div id="articleContent"
+             class="article-content">
+        </div>
+
+        <p id="emptyContent"
+           class="hidden muted text-sm leading-7">
+          The full article content has not been added yet.
+        </p>
+
+      </section>
+
+      <section id="resourceSection"
+               class="hidden mt-9">
+
+        <h2 class="font-heading text-xl mb-4">
+          Related Resources
+        </h2>
+
+        <div class="flex flex-wrap gap-3">
+
+          <a id="pdfLink"
+             href="#"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="article-link hidden">
+            <i data-lucide="file-pdf" class="w-4 h-4"></i>
+            Read PDF
+          </a>
+
+          <a id="externalLink"
+             href="#"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="article-link hidden">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            External Publication
+          </a>
+
+        </div>
+      </section>
+
+      <div class="border-t mt-14 pt-8"
+           style="border-color:var(--border)">
+
+        <p class="font-heading text-xl">
+          Exploring Law. Questioning Ideas. Understanding Justice.
+        </p>
+
+        <p class="text-xs muted mt-3">
+          MD. Abu Sufian Talukdar · Legal Researcher · Law Student · Writer
+        </p>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t mt-10"
+          style="border-color:var(--border)">
+
+    <div class="max-w-5xl mx-auto px-5 md:px-8 py-7">
+      <p class="text-xs muted">
+        © <span id="currentYear"></span> MD. Abu Sufian Talukdar.
+        All rights reserved.
+      </p>
+    </div>
+
+  </footer>
+
+<script>
+  const API_BASE_URL = 'http://localhost:5000/api';
+
+  const $ = id => document.getElementById(id);
+
+  function getTheme() {
+    return localStorage.getItem('lex-portfolio-theme') || 'light';
+  }
+
+  function applyTheme() {
+    const dark = getTheme() === 'dark';
+
+    document.documentElement.classList.toggle('dark', dark);
+
+    $('themeIcon').setAttribute(
+      'data-lucide',
+      dark ? 'sun' : 'moon'
+    );
+
+    lucide.createIcons();
+  }
+
+  function toggleTheme() {
+    localStorage.setItem(
+      'lex-portfolio-theme',
+      getTheme() === 'dark' ? 'light' : 'dark'
+    );
+
+    applyTheme();
+  }
+
+  function escapeHTML(value = '') {
+    return String(value).replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;'
+    })[char]);
+  }
+
+  function safeUrl(value) {
+    if (!value) return null;
+
+    try {
+      const url = new URL(value);
+
+      if (!['http:', 'https:'].includes(url.protocol)) {
+        return null;
+      }
+
+      return url.href;
+    } catch {
+      return null;
+    }
+  }
+
+  function formatDate(value) {
+    if (!value) return 'Date not specified';
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+      return 'Date not specified';
+    }
+
+    return date.toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    });
+  }
+
+  function showError(message) {
+    $('loading').classList.add('hidden');
+    $('article').classList.add('hidden');
+    $('errorState').classList.remove('hidden');
+    $('errorMessage').textContent = message;
+
+    lucide.createIcons();
+  }
+
+  function showArticle(article) {
+    $('loading').classList.add('hidden');
+    $('errorState').classList.add('hidden');
+    $('article').classList.remove('hidden');
+
+    document.title =
+      `${article.title} | MD. Abu Sufian Talukdar`;
+
+    $('articleType').textContent =
+      article.type || 'Writing';
+
+    $('articleTitle').textContent =
+      article.title || 'Untitled Article';
+
+    $('articleDate').textContent =
+      formatDate(article.published_at || article.created_at);
+
+    if (article.description) {
+      $('descriptionSection').classList.remove('hidden');
+      $('articleDescription').textContent =
+        article.description;
+    }
+
+    if (article.content) {
+      // Plain text only: do not execute Admin-provided HTML.
+      $('articleContent').textContent = article.content;
+    } else {
+      $('emptyContent').classList.remove('hidden');
+    }
+
+    const pdf = safeUrl(article.pdf_url);
+    const external = safeUrl(article.external_url);
+
+    if (pdf) {
+      $('pdfLink').href = pdf;
+      $('pdfLink').classList.remove('hidden');
+      $('resourceSection').classList.remove('hidden');
+    }
+
+    if (external) {
+      $('externalLink').href = external;
+      $('externalLink').classList.remove('hidden');
+      $('resourceSection').classList.remove('hidden');
+    }
+
+    lucide.createIcons();
+  }
+
+  async function loadArticle() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+
+    if (!id || !/^[1-9]\d*$/.test(id)) {
+      showError('A valid article ID was not provided.');
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/writing/${encodeURIComponent(id)}`
+      );
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || !data.success || !data.article) {
+        throw new Error(
+          data.message || 'This article is unavailable or has not been published.'
+        );
+      }
+
+      showArticle(data.article);
+
+    } catch (error) {
+      console.error('Article loading error:', error);
+
+      showError(
+        error.message || 'Unable to load this article. Please try again later.'
+      );
+    }
+  }
+
+  $('currentYear').textContent = new Date().getFullYear();
+
+  applyTheme();
+  loadArticle();
+</script>
+
+</body>
+</html>

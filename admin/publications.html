@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Publication management - Admin" />
+    <title>Publications | Admin Panel</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["DM Sans", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f8f7f3;
+        --surface: #ffffff;
+        --text: #292929;
+        --muted: #77736f;
+        --accent: #783d45;
+        --border: #e8e4de;
+      }
+
+      html.dark {
+        color-scheme: dark;
+        --bg: #171717;
+        --surface: #222222;
+        --text: #f1eee9;
+        --muted: #aaa49d;
+        --accent: #c18a91;
+        --border: #373331;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .surface {
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+      .accent {
+        color: var(--accent);
+      }
+
+      .field {
+        width: 100%;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        border-radius: 7px;
+        padding: 10px 12px;
+        outline: none;
+        font-size: 14px;
+      }
+
+      .field:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 12%, transparent);
+      }
+
+      .field-label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: white;
+        border-radius: 7px;
+        padding: 10px 15px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .btn-secondary {
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 9px 13px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .nav-link {
+        display: block;
+        padding: 10px 12px;
+        border-radius: 7px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        background: color-mix(in srgb, var(--accent) 9%, transparent);
+        color: var(--accent);
+      }
+
+      .status {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 4px 9px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: capitalize;
+      }
+
+      .status-published {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .status-draft {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .status-archived {
+        background: #e5e7eb;
+        color: #374151;
+      }
+
+      html.dark .status-published {
+        background: #123522;
+        color: #86efac;
+      }
+      html.dark .status-draft {
+        background: #45330f;
+        color: #fcd34d;
+      }
+      html.dark .status-archived {
+        background: #383838;
+        color: #d1d5db;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 720px;
+      }
+
+      th,
+      td {
+        padding: 13px 15px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+        vertical-align: middle;
+      }
+
+      th {
+        color: var(--muted);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 700;
+      }
+
+      .notice {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 13px;
+      }
+
+      .notice-error {
+        background: #fef2f2;
+        color: #991b1b;
+        border-color: #fecaca;
+      }
+
+      .notice-success {
+        background: #f0fdf4;
+        color: #166534;
+        border-color: #bbf7d0;
+      }
+
+      html.dark .notice-error {
+        background: #351b1b;
+        color: #fecaca;
+        border-color: #653030;
+      }
+
+      html.dark .notice-success {
+        background: #173222;
+        color: #bbf7d0;
+        border-color: #28563a;
+      }
+
+      .hidden-view {
+        display: none !important;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen">
+    <!-- Session verification -->
+    <div
+      id="sessionLoading"
+      class="min-h-screen flex items-center justify-center"
+    >
+      <div class="text-center">
+        <div
+          class="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-current border-t-transparent"
+        ></div>
+        <p class="muted text-sm">Checking administrator session...</p>
+      </div>
+    </div>
+
+    <div id="app" class="hidden-view min-h-screen">
+      <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="surface hidden w-64 shrink-0 border-r p-5 lg:block">
+          <a href="../index.html" class="font-serif text-xl font-semibold">
+            Sufian<span class="accent">.</span>
+          </a>
+
+          <p class="muted mt-1 text-xs">Administration</p>
+
+          <div class="my-7 border-t" style="border-color: var(--border)"></div>
+
+          <p
+            class="muted mb-3 px-3 text-[10px] font-bold uppercase tracking-widest"
+          >
+            Workspace
+          </p>
+
+          <nav class="space-y-1">
+            <a href="dashboard.html" class="nav-link">Overview</a>
+            <a href="content.html" class="nav-link">Website Content</a>
+            <a href="cases.html" class="nav-link">Case Reviews</a>
+            <a href="publications.html" class="nav-link active">Publications</a>
+            <a href="messages.html" class="nav-link">Messages</a>
+            <a href="analytics.html" class="nav-link">Analytics</a>
+          </nav>
+
+          <div class="mt-10">
+            <p class="muted px-3 text-xs">Private administrator access</p>
+          </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="min-w-0 flex-1">
+          <header
+            class="surface flex flex-wrap items-center justify-between gap-4 border-b px-5 py-4 md:px-8"
+          >
+            <div>
+              <p class="muted text-xs">Administration / Content</p>
+              <h1 class="mt-1 font-serif text-2xl font-semibold">
+                Publications
+              </h1>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="themeButton" class="btn-secondary" type="button">
+                Toggle theme
+              </button>
+              <button id="logoutButton" class="btn-secondary" type="button">
+                Log out
+              </button>
+            </div>
+          </header>
+
+          <div class="mx-auto max-w-7xl space-y-6 p-5 md:p-8">
+            <div
+              id="notification"
+              class="notice hidden-view"
+              role="status"
+            ></div>
+
+            <!-- Statistics -->
+            <section class="grid gap-4 sm:grid-cols-3">
+              <div class="surface rounded-xl p-5">
+                <p class="muted text-xs">Total publications</p>
+                <p
+                  id="totalCount"
+                  class="mt-2 font-serif text-3xl font-semibold"
+                >
+                  —
+                </p>
+              </div>
+
+              <div class="surface rounded-xl p-5">
+                <p class="muted text-xs">Published</p>
+                <p
+                  id="publishedCount"
+                  class="mt-2 font-serif text-3xl font-semibold"
+                >
+                  —
+                </p>
+              </div>
+
+              <div class="surface rounded-xl p-5">
+                <p class="muted text-xs">Drafts</p>
+                <p
+                  id="draftCount"
+                  class="mt-2 font-serif text-3xl font-semibold"
+                >
+                  —
+                </p>
+              </div>
+            </section>
+
+            <!-- Form -->
+            <section id="editorSection" class="surface rounded-xl p-5 md:p-7">
+              <div
+                class="mb-6 flex flex-wrap items-start justify-between gap-3"
+              >
+                <div>
+                  <p class="accent text-xs font-bold uppercase tracking-widest">
+                    Publication management
+                  </p>
+                  <h2
+                    id="formHeading"
+                    class="mt-1 font-serif text-xl font-semibold"
+                  >
+                    Add a publication
+                  </h2>
+                  <p class="muted mt-1 text-sm">
+                    New publications are saved as Drafts.
+                  </p>
+                </div>
+
+                <button id="resetButton" class="btn-secondary" type="button">
+                  Clear form
+                </button>
+              </div>
+
+              <form id="publicationForm" class="space-y-6">
+                <input type="hidden" id="publicationId" />
+
+                <div class="grid gap-5 md:grid-cols-2">
+                  <div class="md:col-span-2">
+                    <label class="field-label" for="title"
+                      >Publication title *</label
+                    >
+                    <input
+                      class="field"
+                      id="title"
+                      required
+                      maxlength="500"
+                      placeholder="Enter publication title"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="field-label" for="type"
+                      >Publication type</label
+                    >
+                    <select class="field" id="type">
+                      <option value="">Select type</option>
+                      <option value="Research Article">Research Article</option>
+                      <option value="Journal Article">Journal Article</option>
+                      <option value="Working Paper">Working Paper</option>
+                      <option value="Book Chapter">Book Chapter</option>
+                      <option value="Conference Paper">Conference Paper</option>
+                      <option value="Essay">Essay</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="field-label" for="year"
+                      >Publication year</label
+                    >
+                    <input
+                      class="field"
+                      id="year"
+                      type="number"
+                      min="1000"
+                      max="2200"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="field-label" for="authors">Author(s)</label>
+                    <input
+                      class="field"
+                      id="authors"
+                      placeholder="Author names"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="field-label" for="publisher">Publisher</label>
+                    <input class="field" id="publisher" />
+                  </div>
+
+                  <div class="md:col-span-2">
+                    <label class="field-label" for="journal"
+                      >Journal / Publication name</label
+                    >
+                    <input class="field" id="journal" />
+                  </div>
+
+                  <div class="md:col-span-2">
+                    <label class="field-label" for="description"
+                      >Short description</label
+                    >
+                    <textarea
+                      class="field"
+                      id="description"
+                      rows="3"
+                      placeholder="A short description for the public listing..."
+                    ></textarea>
+                  </div>
+
+                  <div class="md:col-span-2">
+                    <label class="field-label" for="abstract">Abstract</label>
+                    <textarea
+                      class="field"
+                      id="abstract"
+                      rows="6"
+                      placeholder="Publication abstract..."
+                    ></textarea>
+                  </div>
+
+                  <div class="md:col-span-2">
+                    <label class="field-label" for="keywords">Keywords</label>
+                    <input
+                      class="field"
+                      id="keywords"
+                      placeholder="Separate keywords with commas"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="field-label" for="doi">DOI</label>
+                    <input class="field" id="doi" placeholder="10.xxxx/xxxxx" />
+                  </div>
+
+                  <div>
+                    <label class="field-label" for="isbn">ISBN</label>
+                    <input class="field" id="isbn" />
+                  </div>
+
+                  <div>
+                    <label class="field-label" for="issn">ISSN</label>
+                    <input class="field" id="issn" />
+                  </div>
+
+                  <div>
+                    <label class="field-label" for="external_url"
+                      >External publication URL</label
+                    >
+                    <input
+                      class="field"
+                      id="external_url"
+                      type="url"
+                      placeholder="https://..."
+                    />
+                  </div>
+
+                  <div class="md:col-span-2">
+                    <label class="field-label" for="pdf_url">PDF URL</label>
+                    <input
+                      class="field"
+                      id="pdf_url"
+                      type="url"
+                      placeholder="https://..."
+                    />
+                  </div>
+
+                  <div class="md:col-span-2">
+                    <label class="flex items-center gap-2 text-sm">
+                      <input id="featured" type="checkbox" class="h-4 w-4" />
+                      Feature this publication
+                    </label>
+                  </div>
+                </div>
+
+                <div
+                  class="flex flex-wrap items-center gap-3 border-t pt-5"
+                  style="border-color: var(--border)"
+                >
+                  <button id="saveButton" class="btn-primary" type="submit">
+                    Save publication
+                  </button>
+
+                  <button
+                    id="cancelEditButton"
+                    class="btn-secondary hidden-view"
+                    type="button"
+                  >
+                    Cancel editing
+                  </button>
+
+                  <p class="muted text-xs">Publishing is handled separately.</p>
+                </div>
+              </form>
+            </section>
+
+            <!-- Publication list -->
+            <section class="surface overflow-hidden rounded-xl">
+              <div
+                class="flex flex-wrap items-center justify-between gap-3 p-5 md:p-6"
+              >
+                <div>
+                  <h2 class="font-serif text-xl font-semibold">
+                    All publications
+                  </h2>
+                  <p class="muted mt-1 text-xs">
+                    Manage your publication records.
+                  </p>
+                </div>
+
+                <button id="refreshButton" class="btn-secondary" type="button">
+                  Refresh list
+                </button>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Publication</th>
+                      <th>Type</th>
+                      <th>Year</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="publicationTableBody">
+                    <tr>
+                      <td colspan="5" class="muted text-center">
+                        Loading publications...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <footer class="muted pb-5 text-center text-xs">
+              Personal Legal Portfolio · Private Admin Workspace
+            </footer>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      // Use localhost for local testing. Replace with Render URL for deployment.
+      const API_BASE_URL = "http://localhost:5000/api";
+
+      const $ = (id) => document.getElementById(id);
+
+      let publicationRecords = [];
+
+      // Light is the default theme.
+      function applyTheme(theme) {
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        localStorage.setItem("lex-portfolio-theme", theme);
+      }
+
+      applyTheme(localStorage.getItem("lex-portfolio-theme") || "light");
+
+      $("themeButton").addEventListener("click", () => {
+        const isDark = document.documentElement.classList.contains("dark");
+        applyTheme(isDark ? "light" : "dark");
+      });
+
+      function escapeHTML(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (character) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[character],
+        );
+      }
+
+      function notify(message, type = "success") {
+        const element = $("notification");
+        element.textContent = message;
+        element.className = `notice notice-${type}`;
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        window.setTimeout(() => {
+          element.classList.add("hidden-view");
+        }, 5000);
+      }
+
+      async function apiRequest(path, options = {}) {
+        const response = await fetch(`${API_BASE_URL}${path}`, {
+          ...options,
+          credentials: "include",
+          headers: {
+            ...(options.body ? { "Content-Type": "application/json" } : {}),
+            ...options.headers,
+          },
+        });
+
+        let data = {};
+
+        try {
+          data = await response.json();
+        } catch {
+          data = {};
+        }
+
+        if (response.status === 401) {
+          window.location.href = "login.html";
+          throw new Error("Your admin session has expired.");
+        }
+
+        if (!response.ok || data.success === false) {
+          throw new Error(data.message || "Request failed.");
+        }
+
+        return data;
+      }
+
+      async function checkSession() {
+        try {
+          await apiRequest("/auth/me");
+
+          $("sessionLoading").classList.add("hidden-view");
+          $("app").classList.remove("hidden-view");
+
+          await loadPublications();
+        } catch (error) {
+          $("sessionLoading").innerHTML = `
+          <div class="max-w-sm px-5 text-center">
+            <p class="font-semibold">Unable to verify administrator session.</p>
+            <p class="muted mt-2 text-sm">${escapeHTML(error.message)}</p>
+            <a href="login.html" class="btn-primary mt-5 inline-block">Go to login</a>
+          </div>
+        `;
+        }
+      }
+
+      async function logout() {
+        try {
+          await apiRequest("/auth/logout", { method: "POST" });
+        } catch (error) {
+          console.error("Logout error:", error);
+        }
+
+        window.location.href = "login.html";
+      }
+
+      $("logoutButton").addEventListener("click", logout);
+
+      function updateCounts() {
+        $("totalCount").textContent = publicationRecords.length;
+
+        $("publishedCount").textContent = publicationRecords.filter(
+          (item) => item.status === "published",
+        ).length;
+
+        $("draftCount").textContent = publicationRecords.filter(
+          (item) => item.status === "draft",
+        ).length;
+      }
+
+      function statusBadge(status) {
+        const allowed = ["draft", "published", "archived"];
+        const safeStatus = allowed.includes(status) ? status : "draft";
+
+        return `<span class="status status-${safeStatus}">${safeStatus}</span>`;
+      }
+
+      function renderPublications() {
+        const tbody = $("publicationTableBody");
+
+        if (!publicationRecords.length) {
+          tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="muted py-10 text-center">
+              No publications found. Add your first publication above.
+            </td>
+          </tr>
+        `;
+
+          updateCounts();
+          return;
+        }
+
+        tbody.innerHTML = publicationRecords
+          .map((item) => {
+            const id = Number(item.id);
+
+            return `
+          <tr>
+            <td>
+              <p class="font-semibold">${escapeHTML(item.title)}</p>
+              <p class="muted mt-1 text-xs">${escapeHTML(item.authors || "Author not specified")}</p>
+            </td>
+
+            <td>${escapeHTML(item.type || "—")}</td>
+            <td>${escapeHTML(item.year || "—")}</td>
+            <td>${statusBadge(item.status)}</td>
+
+            <td>
+              <div class="flex flex-wrap gap-2">
+                <button class="btn-secondary" data-action="edit" data-id="${id}" type="button">
+                  Edit
+                </button>
+
+                <button class="btn-secondary" data-action="status"
+                  data-status="published" data-id="${id}" type="button">
+                  Publish
+                </button>
+
+                <button class="btn-secondary" data-action="status"
+                  data-status="draft" data-id="${id}" type="button">
+                  Draft
+                </button>
+
+                <button class="btn-secondary" data-action="status"
+                  data-status="archived" data-id="${id}" type="button">
+                  Archive
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+          })
+          .join("");
+
+        updateCounts();
+      }
+
+      async function loadPublications() {
+        $("publicationTableBody").innerHTML = `
+        <tr><td colspan="5" class="muted text-center">Loading...</td></tr>
+      `;
+
+        try {
+          const data = await apiRequest("/publications/admin/all");
+
+          publicationRecords = Array.isArray(data.publications)
+            ? data.publications
+            : [];
+
+          renderPublications();
+        } catch (error) {
+          $("publicationTableBody").innerHTML = `
+          <tr>
+            <td colspan="5" class="text-center text-red-600">
+              ${escapeHTML(error.message)}
+            </td>
+          </tr>
+        `;
+        }
+      }
+
+      $("refreshButton").addEventListener("click", loadPublications);
+
+      function resetForm() {
+        $("publicationForm").reset();
+        $("publicationId").value = "";
+
+        $("formHeading").textContent = "Add a publication";
+        $("saveButton").textContent = "Save publication";
+
+        $("cancelEditButton").classList.add("hidden-view");
+      }
+
+      $("resetButton").addEventListener("click", resetForm);
+      $("cancelEditButton").addEventListener("click", resetForm);
+
+      const fields = [
+        "title",
+        "type",
+        "year",
+        "authors",
+        "publisher",
+        "description",
+        "abstract",
+        "journal",
+        "keywords",
+        "doi",
+        "isbn",
+        "issn",
+        "external_url",
+        "pdf_url",
+      ];
+
+      function editPublication(id) {
+        const item = publicationRecords.find(
+          (record) => Number(record.id) === id,
+        );
+
+        if (!item) {
+          notify("Publication not found.", "error");
+          return;
+        }
+
+        $("publicationId").value = item.id;
+
+        fields.forEach((field) => {
+          $(field).value = item[field] ?? "";
+        });
+
+        $("featured").checked = Boolean(item.featured);
+
+        $("formHeading").textContent = "Edit publication";
+        $("saveButton").textContent = "Update publication";
+        $("cancelEditButton").classList.remove("hidden-view");
+
+        $("editorSection").scrollIntoView({ behavior: "smooth" });
+      }
+
+      function buildFormData() {
+        const data = {};
+
+        fields.forEach((field) => {
+          const value = $(field).value.trim();
+          data[field] = value || null;
+        });
+
+        data.year = data.year ? Number(data.year) : null;
+        data.featured = $("featured").checked;
+
+        return data;
+      }
+
+      function isValidUrl(value) {
+        if (!value) return true;
+
+        try {
+          const url = new URL(value);
+          return url.protocol === "http:" || url.protocol === "https:";
+        } catch {
+          return false;
+        }
+      }
+
+      $("publicationForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const id = $("publicationId").value;
+        const data = buildFormData();
+
+        if (!data.title) {
+          notify("Publication title is required.", "error");
+          $("title").focus();
+          return;
+        }
+
+        if (!isValidUrl(data.external_url) || !isValidUrl(data.pdf_url)) {
+          notify("Please enter valid HTTP or HTTPS URLs.", "error");
+          return;
+        }
+
+        const button = $("saveButton");
+        button.disabled = true;
+        button.textContent = "Saving...";
+
+        try {
+          if (id) {
+            await apiRequest(`/publications/${encodeURIComponent(id)}`, {
+              method: "PATCH",
+              body: JSON.stringify(data),
+            });
+
+            notify("Publication updated successfully.");
+          } else {
+            await apiRequest("/publications", {
+              method: "POST",
+              body: JSON.stringify(data),
+            });
+
+            notify("Publication created as Draft.");
+          }
+
+          resetForm();
+          await loadPublications();
+        } catch (error) {
+          notify(error.message, "error");
+        } finally {
+          button.disabled = false;
+          button.textContent = $("publicationId").value
+            ? "Update publication"
+            : "Save publication";
+        }
+      });
+
+      async function changeStatus(id, status) {
+        const item = publicationRecords.find(
+          (record) => Number(record.id) === id,
+        );
+
+        if (!item) return;
+
+        if (item.status === status) {
+          notify(`Publication is already ${status}.`, "error");
+          return;
+        }
+
+        if (!window.confirm(`Change publication status to "${status}"?`)) {
+          return;
+        }
+
+        try {
+          await apiRequest(`/publications/${encodeURIComponent(id)}/status`, {
+            method: "PATCH",
+            body: JSON.stringify({ status }),
+          });
+
+          notify(`Publication status changed to ${status}.`);
+          await loadPublications();
+        } catch (error) {
+          notify(error.message, "error");
+        }
+      }
+
+      $("publicationTableBody").addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-action]");
+
+        if (!button) return;
+
+        const id = Number(button.dataset.id);
+
+        if (!Number.isInteger(id)) return;
+
+        if (button.dataset.action === "edit") {
+          editPublication(id);
+        }
+
+        if (button.dataset.action === "status") {
+          changeStatus(id, button.dataset.status);
+        }
+      });
+
+      checkSession();
+    </script>
+  </body>
+</html>

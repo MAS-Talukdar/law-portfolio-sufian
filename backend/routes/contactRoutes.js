@@ -17,21 +17,21 @@ const contactLimiter = rateLimit({
   }
 });
 
-function cleanText(value) {
+function clean(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-function isValidEmail(email) {
+function validEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-// PUBLIC: Submit a contact message
+// PUBLIC: submit contact message
 router.post('/', contactLimiter, async (req, res) => {
   try {
-    const name = cleanText(req.body?.name);
-    const email = cleanText(req.body?.email).toLowerCase();
-    const subject = cleanText(req.body?.subject);
-    const message = cleanText(req.body?.message);
+    const name = clean(req.body?.name);
+    const email = clean(req.body?.email).toLowerCase();
+    const subject = clean(req.body?.subject);
+    const message = clean(req.body?.message);
 
     if (!name || !email || !message) {
       return res.status(400).json({
@@ -47,7 +47,7 @@ router.post('/', contactLimiter, async (req, res) => {
       });
     }
 
-    if (email.length > 255 || !isValidEmail(email)) {
+    if (email.length > 255 || !validEmail(email)) {
       return res.status(400).json({
         success: false,
         message: 'Please provide a valid email address.'
@@ -70,99 +70,94 @@ router.post('/', contactLimiter, async (req, res) => {
 
     const result = await pool.query(
       `INSERT INTO contact_messages
-        (name, email, subject, message)
+        (sender_name, sender_email, subject, message)
        VALUES ($1, $2, $3, $4)
        RETURNING id, created_at`,
-      [
-        name,
-        email,
-        subject || null,
-        message
-      ]
+      [name, email, subject || null, message]
     );
 
-    return res.status(201).json({
+    res.status(201).json({
       success: true,
       message: 'Your message has been submitted successfully.',
       submission: result.rows[0]
     });
-
   } catch (error) {
-    console.error('Contact submission error:', error);
-
-    return res.status(500).json({
+    console.error('Contact submission:', error);
+    res.status(500).json({
       success: false,
       message: 'Unable to submit your message. Please try again later.'
     });
   }
 });
 
-// All routes below this point require Admin authentication.
+// All following routes require Admin
 router.use(requireAdmin);
 
-// ADMIN: Retrieve all messages
+// ADMIN: all messages
 router.get('/admin/all', async (req, res) => {
   try {
     const result = await pool.query(
-      `SELECT
-        id,
-        name,
-        email,
-        subject,
-        message,
-        is_read,
-        created_at
+      `SELECT id,
+              sender_name AS name,
+              sender_email AS email,
+              subject,
+              message,
+              status,
+              (status = 'read') AS is_read,
+              admin_note,
+              read_at,
+              created_at
        FROM contact_messages
        ORDER BY
-        is_read ASC,
-        created_at DESC,
-        id DESC`
+         CASE status
+           WHEN 'unread' THEN 0
+           WHEN 'read' THEN 1
+           ELSE 2
+         END,
+         created_at DESC,
+         id DESC`
     );
 
-    return res.json({
+    res.json({
       success: true,
       messages: result.rows
     });
-
   } catch (error) {
-    console.error('Admin message retrieval error:', error);
-
-    return res.status(500).json({
+    console.error('Admin messages:', error);
+    res.status(500).json({
       success: false,
       message: 'Unable to retrieve messages.'
     });
   }
 });
 
-// ADMIN: Unread message count
+// ADMIN: unread count
 router.get('/admin/unread-count', async (req, res) => {
   try {
     const result = await pool.query(
       `SELECT COUNT(*)::INTEGER AS unread_count
        FROM contact_messages
-       WHERE is_read = FALSE`
+       WHERE status = 'unread'`
     );
 
-    return res.json({
+    res.json({
       success: true,
       unread_count: result.rows[0].unread_count
     });
-
   } catch (error) {
-    console.error('Unread count error:', error);
-
-    return res.status(500).json({
+    console.error('Unread count:', error);
+    res.status(500).json({
       success: false,
       message: 'Unable to retrieve unread message count.'
     });
   }
 });
 
-// ADMIN: Mark message as read or unread
+// ADMIN: mark read/unread
 router.patch('/admin/:id/read', async (req, res) => {
   try {
     const id = Number(req.params.id);
-    const { is_read } = req.body ?? {};
+    const { is_read } = req.body || {};
 
     if (!Number.isSafeInteger(id) || id <= 0) {
       return res.status(400).json({
@@ -178,40 +173,83 @@ router.patch('/admin/:id/read', async (req, res) => {
       });
     }
 
+    const status = is_read ? 'read' : 'unread';
+
     const result = await pool.query(
       `UPDATE contact_messages
-       SET is_read = $1
+       SET status = $1,
+           read_at = CASE
+             WHEN $1 = 'read' THEN COALESCE(read_at, NOW())
+             ELSE NULL
+           END
        WHERE id = $2
-       RETURNING id, is_read`,
-      [is_read, id]
+       RETURNING id, status, read_at`,
+      [status, id]
     );
 
-    if (result.rowCount === 0) {
+    if (!result.rowCount) {
       return res.status(404).json({
         success: false,
         message: 'Message not found.'
       });
     }
 
-    return res.json({
+    res.json({
       success: true,
-      message: is_read
-        ? 'Message marked as read.'
-        : 'Message marked as unread.',
+      message: is_read ? 'Message marked as read.' : 'Message marked as unread.',
       data: result.rows[0]
     });
-
   } catch (error) {
-    console.error('Message status update error:', error);
-
-    return res.status(500).json({
+    console.error('Update message status:', error);
+    res.status(500).json({
       success: false,
       message: 'Unable to update message status.'
     });
   }
 });
 
-// ADMIN: Delete a message
+// ADMIN: archive message
+router.patch('/admin/:id/archive', async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid message ID.'
+      });
+    }
+
+    const result = await pool.query(
+      `UPDATE contact_messages
+       SET status = 'archived'
+       WHERE id = $1
+       RETURNING id, status`,
+      [id]
+    );
+
+    if (!result.rowCount) {
+      return res.status(404).json({
+        success: false,
+        message: 'Message not found.'
+      });
+    }
+
+    res.json({
+      success: true,
+      message: 'Message archived.',
+      data: result.rows[0]
+    });
+  } catch (error) {
+    console.error('Archive message:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Unable to archive message.'
+    });
+  }
+});
+
+// ADMIN: delete message
 router.delete('/admin/:id', async (req, res) => {
   try {
     const id = Number(req.params.id);
@@ -230,22 +268,20 @@ router.delete('/admin/:id', async (req, res) => {
       [id]
     );
 
-    if (result.rowCount === 0) {
+    if (!result.rowCount) {
       return res.status(404).json({
         success: false,
         message: 'Message not found.'
       });
     }
 
-    return res.json({
+    res.json({
       success: true,
       message: 'Message deleted successfully.'
     });
-
   } catch (error) {
-    console.error('Message deletion error:', error);
-
-    return res.status(500).json({
+    console.error('Delete message:', error);
+    res.status(500).json({
       success: false,
       message: 'Unable to delete message.'
     });

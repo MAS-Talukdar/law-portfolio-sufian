@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8F7F3">
+  <title>Case Reviews | Admin</title>
+
+  <script>
+    window.PORTFOLIO_API_BASE_URL = 'http://localhost:5000/api';
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #F8F7F3;
+      --surface: #FFFFFF;
+      --text: #292929;
+      --muted: #77736F;
+      --accent: #783D45;
+      --border: #E8E4DE;
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --background: #171717;
+      --surface: #222222;
+      --text: #F1EEE9;
+      --muted: #AAA49D;
+      --accent: #C18A91;
+      --border: #373331;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+    }
+
+    .surface { background: var(--surface); }
+    .muted { color: var(--muted); }
+    .border-custom { border-color: var(--border); }
+    .accent { color: var(--accent); }
+
+    .field {
+      width: 100%;
+      background: var(--background);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 11px 13px;
+      outline: none;
+    }
+
+    .field:focus { border-color: var(--accent); }
+
+    .button-primary {
+      background: var(--accent);
+      color: white;
+      padding: 11px 18px;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .button-secondary {
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+
+    .button-primary:disabled,
+    .button-secondary:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 3px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      border: 1px solid var(--border);
+    }
+
+    .status-published { color: #25835B; }
+    .status-draft { color: var(--muted); }
+    .status-archived { color: #B07838; }
+
+    .notice {
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 13px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 11px 13px;
+      border-radius: 3px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: var(--background);
+      color: var(--text);
+    }
+
+    .nav-link.active {
+      border-left: 3px solid var(--accent);
+    }
+
+    .table-row {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .table-row:last-child { border-bottom: 0; }
+
+    textarea.field { min-height: 110px; resize: vertical; }
+
+    .editor-panel[hidden] { display: none; }
+  </style>
+
+  <script>
+    (() => {
+      if (localStorage.getItem('lex-portfolio-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+
+<body class="font-sans min-h-screen">
+
+  <div class="min-h-screen flex">
+
+    <!-- Sidebar -->
+    <aside class="hidden lg:flex w-64 shrink-0 border-r border-custom flex-col p-6">
+      <a href="../index.html" class="mb-10">
+        <span class="font-serif text-xl font-semibold">Sufian</span>
+        <span class="block text-[10px] tracking-[.2em] muted mt-1">ADMINISTRATION</span>
+      </a>
+
+      <p class="text-[10px] uppercase tracking-[.2em] muted mb-3">Workspace</p>
+
+      <nav class="space-y-1">
+        <a href="dashboard.html" class="nav-link">Overview</a>
+        <a href="content.html" class="nav-link">Website Content</a>
+        <a href="cases.html" class="nav-link active">Case Reviews</a>
+        <a href="publications.html" class="nav-link">Publications</a>
+        <a href="writing.html" class="nav-link">Writing</a>
+        <a href="messages.html" class="nav-link">Messages</a>
+        <a href="analytics.html" class="nav-link">Analytics</a>
+      </nav>
+
+      <div class="mt-auto border-t border-custom pt-5">
+        <a href="../index.html" target="_blank" rel="noopener noreferrer" class="nav-link">
+          View Website ↗
+        </a>
+        <button id="logoutButton" class="nav-link w-full text-left">
+          Sign out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 min-w-0">
+
+      <header class="border-b border-custom px-6 lg:px-10 py-5 flex justify-between items-center gap-4">
+        <div>
+          <p class="text-xs muted tracking-[.15em] uppercase">Content management</p>
+          <h1 class="font-serif text-2xl mt-1">Case Reviews</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="themeToggle" class="button-secondary">
+            <span id="themeLabel">Dark mode</span>
+          </button>
+          <button id="newCaseButton" class="button-primary">
+            + New Case
+          </button>
+        </div>
+      </header>
+
+      <div class="p-6 lg:p-10 max-w-7xl mx-auto">
+
+        <div id="pageNotice" class="hidden notice mb-6" role="status" aria-live="polite"></div>
+
+        <!-- Statistics -->
+        <section class="grid sm:grid-cols-3 gap-4 mb-8">
+          <div class="surface border border-custom p-5">
+            <p class="muted text-xs uppercase tracking-wider">Total cases</p>
+            <p id="totalCount" class="font-serif text-3xl mt-3">—</p>
+          </div>
+          <div class="surface border border-custom p-5">
+            <p class="muted text-xs uppercase tracking-wider">Published</p>
+            <p id="publishedCount" class="font-serif text-3xl mt-3">—</p>
+          </div>
+          <div class="surface border border-custom p-5">
+            <p class="muted text-xs uppercase tracking-wider">Drafts</p>
+            <p id="draftCount" class="font-serif text-3xl mt-3">—</p>
+          </div>
+        </section>
+
+        <!-- Editor -->
+        <section id="editorPanel" class="editor-panel surface border border-custom p-6 lg:p-8 mb-8" hidden>
+
+          <div class="flex justify-between items-start gap-4 mb-7">
+            <div>
+              <p class="accent text-xs uppercase tracking-[.15em] mb-2">Case editor</p>
+              <h2 id="editorTitle" class="font-serif text-2xl">Create Case Review</h2>
+            </div>
+
+            <button id="closeEditorButton" class="button-secondary">
+              Close
+            </button>
+          </div>
+
+          <form id="caseForm">
+
+            <input type="hidden" id="caseId">
+
+            <div class="grid md:grid-cols-2 gap-5">
+
+              <div class="md:col-span-2">
+                <label for="title" class="block text-sm font-semibold mb-2">
+                  Case Title *
+                </label>
+                <input class="field" id="title" maxlength="500" required>
+              </div>
+
+              <div>
+                <label for="caseNumber" class="block text-sm font-semibold mb-2">
+                  Case Number
+                </label>
+                <input class="field" id="caseNumber" maxlength="150">
+              </div>
+
+              <div>
+                <label for="citation" class="block text-sm font-semibold mb-2">
+                  Citation
+                </label>
+                <input class="field" id="citation" maxlength="300">
+              </div>
+
+              <div>
+                <label for="petitioner" class="block text-sm font-semibold mb-2">
+                  Petitioner / Appellant
+                </label>
+                <input class="field" id="petitioner" maxlength="300">
+              </div>
+
+              <div>
+                <label for="respondent" class="block text-sm font-semibold mb-2">
+                  Respondent
+                </label>
+                <input class="field" id="respondent" maxlength="300">
+              </div>
+
+              <div>
+                <label for="court" class="block text-sm font-semibold mb-2">
+                  Court
+                </label>
+                <input class="field" id="court" maxlength="200">
+              </div>
+
+              <div>
+                <label for="decisionDate" class="block text-sm font-semibold mb-2">
+                  Decision Date
+                </label>
+                <input class="field" id="decisionDate" type="date">
+              </div>
+
+              <div>
+                <label for="legalSubject" class="block text-sm font-semibold mb-2">
+                  Primary Legal Subject
+                </label>
+                <input class="field" id="legalSubject" maxlength="200">
+              </div>
+
+              <div>
+                <label for="legalTopics" class="block text-sm font-semibold mb-2">
+                  Legal Topics
+                </label>
+                <input class="field" id="legalTopics" maxlength="1000" placeholder="Separate topics with commas">
+              </div>
+
+              <div class="md:col-span-2">
+                <label for="legislation" class="block text-sm font-semibold mb-2">
+                  Legislation
+                </label>
+                <input class="field" id="legislation" maxlength="1000">
+              </div>
+
+              <div class="md:col-span-2">
+                <label for="summary" class="block text-sm font-semibold mb-2">
+                  Case Summary
+                </label>
+                <textarea class="field" id="summary" maxlength="10000"></textarea>
+              </div>
+
+              <div class="md:col-span-2">
+                <label for="keyExtracts" class="block text-sm font-semibold mb-2">
+                  Key Judgment Extracts
+                </label>
+                <textarea class="field" id="keyExtracts" maxlength="20000"></textarea>
+              </div>
+
+              <div class="md:col-span-2">
+                <label for="analysis" class="block text-sm font-semibold mb-2">
+                  Legal Analysis
+                </label>
+                <textarea class="field" id="analysis" maxlength="20000"></textarea>
+              </div>
+
+              <div>
+                <label for="pdfUrl" class="block text-sm font-semibold mb-2">
+                  Judgment PDF URL
+                </label>
+                <input class="field" id="pdfUrl" type="url" maxlength="2000" placeholder="https://...">
+              </div>
+
+              <div>
+                <label for="sourceUrl" class="block text-sm font-semibold mb-2">
+                  Source URL
+                </label>
+                <input class="field" id="sourceUrl" type="url" maxlength="2000" placeholder="https://...">
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="flex items-center gap-3 text-sm">
+                  <input type="checkbox" id="featured">
+                  Feature this case on the website
+                </label>
+              </div>
+
+            </div>
+
+            <div class="border-t border-custom mt-8 pt-6 flex flex-wrap gap-3">
+              <button type="submit" id="saveDraftButton" class="button-secondary">
+                Save Draft
+              </button>
+
+              <button type="button" id="publishButton" class="button-primary">
+                Save & Publish
+              </button>
+
+              <button type="button" id="cancelEditorButton" class="button-secondary">
+                Cancel
+              </button>
+            </div>
+
+          </form>
+        </section>
+
+        <!-- Case List -->
+        <section class="surface border border-custom">
+
+          <div class="p-5 lg:p-6 border-b border-custom flex flex-col md:flex-row justify-between gap-4">
+            <div>
+              <h2 class="font-serif text-xl">All Case Reviews</h2>
+              <p class="muted text-xs mt-1">Manage your case analysis and publication status.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <input
+                id="searchInput"
+                class="field !w-auto min-w-[180px]"
+                type="search"
+                placeholder="Search cases..."
+              >
+
+              <select id="statusFilter" class="field !w-auto">
+                <option value="all">All statuses</option>
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="caseList" class="p-5 lg:p-6">
+            <p class="muted text-sm">Loading case reviews...</p>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE_URL = window.PORTFOLIO_API_BASE_URL;
+
+    const $ = id => document.getElementById(id);
+
+    let cases = [];
+    let currentSaveStatus = 'draft';
+
+    const fields = {
+      title: 'title',
+      caseNumber: 'case_no',
+      citation: 'citation',
+      petitioner: 'petitioner',
+      respondent: 'respondent',
+      court: 'court',
+      decisionDate: 'decision_date',
+      legalSubject: 'legal_subject',
+      legalTopics: 'legal_topics',
+      legislation: 'legislation',
+      summary: 'summary',
+      keyExtracts: 'key_extracts',
+      analysis: 'analysis',
+      pdfUrl: 'pdf_url',
+      sourceUrl: 'source_url',
+      featured: 'featured'
+    };
+
+    async function apiRequest(path, options = {}) {
+      const response = await fetch(`${API_BASE_URL}${path}`, {
+        ...options,
+        credentials: 'include',
+        headers: {
+          ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+          ...(options.headers || {})
+        }
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || result.success === false) {
+        throw new Error(result.message || `Request failed (${response.status})`);
+      }
+
+      return result;
+    }
+
+    function showNotice(message, type = 'success') {
+      const element = $('pageNotice');
+      element.className = 'notice mb-6';
+      element.style.borderColor =
+        type === 'error' ? '#B85C5C' : 'var(--border)';
+      element.textContent = message;
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
+
+    function normalizeStatus(status) {
+      return ['draft', 'published', 'archived'].includes(status)
+        ? status
+        : 'draft';
+    }
+
+    function getCaseTitle(item) {
+      return item.title || item.case_title || 'Untitled Case';
+    }
+
+    function renderCases() {
+      const search = $('searchInput').value.trim().toLowerCase();
+      const filter = $('statusFilter').value;
+
+      const filtered = cases.filter(item => {
+        const status = normalizeStatus(item.status);
+
+        const matchesStatus = filter === 'all' || status === filter;
+
+        const searchable = [
+          getCaseTitle(item),
+          item.case_no,
+          item.citation,
+          item.court
+        ].join(' ').toLowerCase();
+
+        return matchesStatus && searchable.includes(search);
+      });
+
+      if (!filtered.length) {
+        $('caseList').innerHTML = `
+          <div class="text-center py-12">
+            <p class="font-serif text-xl mb-2">No case reviews found</p>
+            <p class="muted text-sm">Create a case review or change your filters.</p>
+          </div>
+        `;
+        return;
+      }
+
+      $('caseList').innerHTML = filtered.map(item => {
+        const status = normalizeStatus(item.status);
+
+        return `
+          <article class="table-row py-5 first:pt-0 last:pb-0">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
+
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-3 mb-2">
+                  <span class="status status-${status}">${status}</span>
+                  ${item.featured ? '<span class="text-xs accent">Featured</span>' : ''}
+                </div>
+
+                <h3 class="font-serif text-xl break-words">
+                  ${escapeHTML(getCaseTitle(item))}
+                </h3>
+
+                <p class="muted text-xs mt-2">
+                  ${escapeHTML(item.citation || item.case_no || 'No citation provided')}
+                  ${item.court ? ' · ' + escapeHTML(item.court) : ''}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-2 shrink-0">
+                <button
+                  class="button-secondary"
+                  data-action="edit"
+                  data-id="${escapeHTML(item.id)}"
+                >Edit</button>
+
+                ${
+                  status === 'published'
+                    ? `<button class="button-secondary" data-action="draft" data-id="${escapeHTML(item.id)}">Unpublish</button>
+                       <button class="button-secondary" data-action="archive" data-id="${escapeHTML(item.id)}">Archive</button>`
+                    : status === 'archived'
+                      ? `<button class="button-secondary" data-action="draft" data-id="${escapeHTML(item.id)}">Restore</button>`
+                      : `<button class="button-primary" data-action="publish" data-id="${escapeHTML(item.id)}">Publish</button>`
+                }
+              </div>
+
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateStatistics() {
+      $('totalCount').textContent = cases.length;
+      $('publishedCount').textContent =
+        cases.filter(item => item.status === 'published').length;
+      $('draftCount').textContent =
+        cases.filter(item => item.status === 'draft').length;
+    }
+
+    async function loadCases() {
+      $('caseList').innerHTML =
+        '<p class="muted text-sm">Loading case reviews...</p>';
+
+      try {
+        const result = await apiRequest('/cases/admin/all');
+
+        const items = result.cases || result.caseReviews || result.items;
+
+        if (!Array.isArray(items)) {
+          throw new Error('The Case Reviews API returned an unexpected response.');
+        }
+
+        cases = items;
+        updateStatistics();
+        renderCases();
+
+      } catch (error) {
+        console.error(error);
+        $('caseList').innerHTML = `
+          <div class="notice notice-error">
+            Unable to load case reviews: ${escapeHTML(error.message)}
+          </div>
+        `;
+      }
+    }
+
+    function openEditor(item = null) {
+      $('caseForm').reset();
+      $('caseId').value = item?.id || '';
+      $('editorTitle').textContent =
+        item ? 'Edit Case Review' : 'Create Case Review';
+
+      Object.entries(fields).forEach(([elementId, property]) => {
+        const element = $(elementId);
+        if (!element) return;
+
+        if (element.type === 'checkbox') {
+          element.checked = Boolean(item?.[property]);
+        } else {
+          element.value = item?.[property] ?? '';
+        }
+      });
+
+      $('editorPanel').hidden = false;
+      $('editorPanel').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+
+    function closeEditor() {
+      $('editorPanel').hidden = true;
+      $('caseForm').reset();
+    }
+
+    function readFormData() {
+      const data = {};
+
+      Object.entries(fields).forEach(([elementId, property]) => {
+        const element = $(elementId);
+
+        data[property] = element.type === 'checkbox'
+          ? element.checked
+          : element.value.trim();
+      });
+
+      return data;
+    }
+
+    function validOptionalUrl(value) {
+      if (!value) return true;
+
+      try {
+        const url = new URL(value);
+        return url.protocol === 'http:' || url.protocol === 'https:';
+      } catch {
+        return false;
+      }
+    }
+
+    async function saveCase(status) {
+      const data = readFormData();
+      const id = $('caseId').value;
+
+      if (!data.title) {
+        showNotice('Case title is required.', 'error');
+        $('title').focus();
+        return;
+      }
+
+      if (!validOptionalUrl(data.pdf_url) || !validOptionalUrl(data.source_url)) {
+        showNotice('PDF and Source URLs must be valid HTTP or HTTPS links.', 'error');
+        return;
+      }
+
+      currentSaveStatus = status;
+
+      $('saveDraftButton').disabled = true;
+      $('publishButton').disabled = true;
+      $('saveDraftButton').textContent = 'Saving...';
+
+      try {
+        const result = id
+          ? await apiRequest(`/cases/${encodeURIComponent(id)}`, {
+              method: 'PATCH',
+              body: JSON.stringify(data)
+            })
+          : await apiRequest('/cases', {
+              method: 'POST',
+              body: JSON.stringify(data)
+            });
+
+        const savedItem = result.case || result.caseReview || result.item;
+        const savedId = id || savedItem?.id;
+
+        if (!savedId) {
+          throw new Error('The API did not return the saved case ID.');
+        }
+
+        await apiRequest(`/cases/${encodeURIComponent(savedId)}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify({ status })
+        });
+
+        closeEditor();
+        showNotice(
+          status === 'published'
+            ? 'Case review saved and published.'
+            : 'Case review saved as draft.'
+        );
+
+        await loadCases();
+
+      } catch (error) {
+        console.error(error);
+        showNotice(error.message || 'Unable to save case review.', 'error');
+      } finally {
+        $('saveDraftButton').disabled = false;
+        $('publishButton').disabled = false;
+        $('saveDraftButton').textContent = 'Save Draft';
+      }
+    }
+
+    async function changeStatus(id, status) {
+      const item = cases.find(entry => String(entry.id) === String(id));
+      if (!item) return;
+
+      const actionLabels = {
+        published: 'publish',
+        draft: status === 'draft' && item.status === 'archived'
+          ? 'restore'
+          : 'unpublish',
+        archived: 'archive'
+      };
+
+      const action = actionLabels[status];
+
+      if (!confirm(`Are you sure you want to ${action} this case review?`)) {
+        return;
+      }
+
+      try {
+        await apiRequest(`/cases/${encodeURIComponent(id)}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify({ status })
+        });
+
+        showNotice(`Case review ${action}d successfully.`);
+        await loadCases();
+
+      } catch (error) {
+        console.error(error);
+        showNotice(error.message, 'error');
+      }
+    }
+
+    $('caseList').addEventListener('click', event => {
+      const button = event.target.closest('[data-action]');
+      if (!button) return;
+
+      const { action, id } = button.dataset;
+      const item = cases.find(entry => String(entry.id) === String(id));
+
+      if (action === 'edit' && item) {
+        openEditor(item);
+      }
+
+      if (action === 'publish') changeStatus(id, 'published');
+      if (action === 'draft') changeStatus(id, 'draft');
+      if (action === 'archive') changeStatus(id, 'archived');
+    });
+
+    $('caseForm').addEventListener('submit', event => {
+      event.preventDefault();
+      saveCase('draft');
+    });
+
+    $('publishButton').addEventListener('click', () => {
+      saveCase('published');
+    });
+
+    $('newCaseButton').addEventListener('click', () => openEditor());
+    $('closeEditorButton').addEventListener('click', closeEditor);
+    $('cancelEditorButton').addEventListener('click', closeEditor);
+
+    $('searchInput').addEventListener('input', renderCases);
+    $('statusFilter').addEventListener('change', renderCases);
+
+    // Theme
+    function updateThemeLabel() {
+      $('themeLabel').textContent =
+        document.documentElement.classList.contains('dark')
+          ? 'Light mode'
+          : 'Dark mode';
+    }
+
+    $('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('lex-portfolio-theme', isDark ? 'dark' : 'light');
+      updateThemeLabel();
+    });
+
+    $('logoutButton').addEventListener('click', async () => {
+      try {
+        await apiRequest('/auth/logout', { method: 'POST' });
+      } catch (error) {
+        console.error('Logout error:', error);
+      }
+
+      window.location.href = 'login.html';
+    });
+
+    updateThemeLabel();
+    loadCases();
+  </script>
+
+  <script src="../assets/js/admin-session.js"></script>
+</body>
+</html>
