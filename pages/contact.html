@@ -1,530 +1,553 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F8F7F3">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8F7F3" />
 
-  <title>Contact | MD. Abu Sufian Talukdar</title>
-  <meta name="description" content="Contact MD. Abu Sufian Talukdar regarding legal research, academic discussions and writing.">
+    <title>Contact | MD. Abu Sufian Talukdar</title>
+    <meta
+      name="description"
+      content="Contact MD. Abu Sufian Talukdar regarding legal research, academic discussions and writing."
+    />
 
-  <script>
-    window.PORTFOLIO_API_BASE_URL = 'http://localhost:5000/api';
-  </script>
+    <script>
+      window.PORTFOLIO_API_BASE_URL =
+        "https://law-portfolio-sufian.onrender.com/api";
+    </script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['DM Sans', 'sans-serif'],
-            serif: ['Playfair Display', 'serif']
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["DM Sans", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+            colors: {
+              paper: "#F8F7F3",
+              ink: "#292929",
+              muted: "#77736F",
+              accent: "#783D45",
+              line: "#E8E4DE",
+            },
           },
-          colors: {
-            paper: '#F8F7F3',
-            ink: '#292929',
-            muted: '#77736F',
-            accent: '#783D45',
-            line: '#E8E4DE'
-          }
+        },
+      };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        color-scheme: light;
+        --background: #f8f7f3;
+        --surface: #ffffff;
+        --text: #292929;
+        --muted: #77736f;
+        --accent: #783d45;
+        --border: #e8e4de;
+      }
+
+      html.dark {
+        color-scheme: dark;
+        --background: #171717;
+        --surface: #222222;
+        --text: #f1eee9;
+        --muted: #aaa49d;
+        --accent: #c18a91;
+        --border: #373331;
+      }
+
+      body {
+        background: var(--background);
+        color: var(--text);
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .surface {
+        background: var(--surface);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .border-custom {
+        border-color: var(--border);
+      }
+      .accent {
+        color: var(--accent);
+      }
+
+      .field {
+        width: 100%;
+        background: var(--background);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        padding: 13px 15px;
+        outline: none;
+        transition: border-color 0.2s ease;
+      }
+
+      .field:focus {
+        border-color: var(--accent);
+      }
+
+      .field::placeholder {
+        color: var(--muted);
+        opacity: 0.8;
+      }
+
+      .primary-button {
+        background: var(--accent);
+        color: #fff;
+        transition: opacity 0.2s ease;
+      }
+
+      .primary-button:hover:not(:disabled) {
+        opacity: 0.88;
+      }
+
+      .primary-button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .notice {
+        padding: 14px 16px;
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        font-size: 14px;
+      }
+
+      .notice-success {
+        background: rgba(34, 139, 90, 0.08);
+        border-color: rgba(34, 139, 90, 0.35);
+      }
+
+      .notice-error {
+        background: rgba(190, 60, 60, 0.08);
+        border-color: rgba(190, 60, 60, 0.35);
+      }
+
+      .theme-button {
+        border: 1px solid var(--border);
+        padding: 8px 12px;
+        border-radius: 3px;
+        font-size: 13px;
+      }
+    </style>
+
+    <script>
+      (() => {
+        const savedTheme = localStorage.getItem("lex-portfolio-theme");
+        if (savedTheme === "dark") {
+          document.documentElement.classList.add("dark");
         }
-      }
-    };
-  </script>
+      })();
+    </script>
+  </head>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <body class="font-sans min-h-screen" data-content-section="contact">
+    <!-- Navigation -->
+    <header class="border-b border-custom">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="min-h-[82px] flex items-center justify-between gap-6">
+          <a href="../index.html" class="block">
+            <span class="font-serif text-xl font-semibold tracking-tight">
+              MD. Abu Sufian Talukdar
+            </span>
+            <span class="block text-[10px] tracking-[0.2em] muted mt-1">
+              LAW · RESEARCH · WRITING
+            </span>
+          </a>
 
-  <style>
-    :root {
-      color-scheme: light;
-      --background: #F8F7F3;
-      --surface: #FFFFFF;
-      --text: #292929;
-      --muted: #77736F;
-      --accent: #783D45;
-      --border: #E8E4DE;
-    }
+          <nav class="hidden lg:flex items-center gap-7 text-sm muted">
+            <a href="../index.html" class="hover:text-current">Home</a>
+            <a href="about.html" class="hover:text-current">About</a>
+            <a href="research.html" class="hover:text-current">Research</a>
+            <a href="case-reviews.html" class="hover:text-current"
+              >Case Reviews</a
+            >
+            <a href="publications.html" class="hover:text-current"
+              >Publications</a
+            >
+            <a href="writing.html" class="hover:text-current">Writing</a>
+            <a href="contact.html" class="accent font-semibold">Contact</a>
+          </nav>
 
-    html.dark {
-      color-scheme: dark;
-      --background: #171717;
-      --surface: #222222;
-      --text: #F1EEE9;
-      --muted: #AAA49D;
-      --accent: #C18A91;
-      --border: #373331;
-    }
-
-    body {
-      background: var(--background);
-      color: var(--text);
-      transition: background .2s ease, color .2s ease;
-    }
-
-    .surface { background: var(--surface); }
-    .muted { color: var(--muted); }
-    .border-custom { border-color: var(--border); }
-    .accent { color: var(--accent); }
-
-    .field {
-      width: 100%;
-      background: var(--background);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 13px 15px;
-      outline: none;
-      transition: border-color .2s ease;
-    }
-
-    .field:focus {
-      border-color: var(--accent);
-    }
-
-    .field::placeholder {
-      color: var(--muted);
-      opacity: .8;
-    }
-
-    .primary-button {
-      background: var(--accent);
-      color: #fff;
-      transition: opacity .2s ease;
-    }
-
-    .primary-button:hover:not(:disabled) {
-      opacity: .88;
-    }
-
-    .primary-button:disabled {
-      opacity: .55;
-      cursor: not-allowed;
-    }
-
-    .notice {
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      font-size: 14px;
-    }
-
-    .notice-success {
-      background: rgba(34, 139, 90, .08);
-      border-color: rgba(34, 139, 90, .35);
-    }
-
-    .notice-error {
-      background: rgba(190, 60, 60, .08);
-      border-color: rgba(190, 60, 60, .35);
-    }
-
-    .theme-button {
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 3px;
-      font-size: 13px;
-    }
-  </style>
-
-  <script>
-    (() => {
-      const savedTheme = localStorage.getItem('lex-portfolio-theme');
-      if (savedTheme === 'dark') {
-        document.documentElement.classList.add('dark');
-      }
-    })();
-  </script>
-</head>
-
-<body class="font-sans min-h-screen" data-content-section="contact">
-
-  <!-- Navigation -->
-  <header class="border-b border-custom">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="min-h-[82px] flex items-center justify-between gap-6">
-
-        <a href="../index.html" class="block">
-          <span class="font-serif text-xl font-semibold tracking-tight">
-            MD. Abu Sufian Talukdar
-          </span>
-          <span class="block text-[10px] tracking-[0.2em] muted mt-1">
-            LAW · RESEARCH · WRITING
-          </span>
-        </a>
-
-        <nav class="hidden lg:flex items-center gap-7 text-sm muted">
-          <a href="../index.html" class="hover:text-current">Home</a>
-          <a href="about.html" class="hover:text-current">About</a>
-          <a href="research.html" class="hover:text-current">Research</a>
-          <a href="case-reviews.html" class="hover:text-current">Case Reviews</a>
-          <a href="publications.html" class="hover:text-current">Publications</a>
-          <a href="writing.html" class="hover:text-current">Writing</a>
-          <a href="contact.html" class="accent font-semibold">Contact</a>
-        </nav>
-
-        <button
-          type="button"
-          id="themeToggle"
-          class="theme-button"
-          aria-label="Toggle dark theme"
-        >
-          <span id="themeLabel">Dark mode</span>
-        </button>
-
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
-
-    <!-- Page Heading -->
-    <section class="max-w-3xl mb-16">
-      <p class="accent text-xs font-semibold tracking-[0.22em] uppercase mb-5">
-        Get in touch
-      </p>
-
-      <h1 class="font-serif text-5xl md:text-6xl leading-tight mb-7">
-        Contact
-      </h1>
-
-      <p class="muted text-base md:text-lg leading-8 max-w-2xl">
-        For academic discussions, legal research inquiries, writing-related
-        correspondence or other professional communication, you are welcome
-        to get in touch.
-      </p>
-    </section>
-
-    <div class="grid lg:grid-cols-12 gap-12 lg:gap-20">
-
-      <!-- Contact Information -->
-      <aside class="lg:col-span-4">
-        <div class="border-t border-custom pt-7">
-          <h2 class="font-serif text-2xl mb-5">
-            Correspondence
-          </h2>
-
-          <p class="muted text-sm leading-7 mb-9">
-            Please provide a clear subject and sufficient context in your
-            message. I will review your correspondence and respond when
-            possible.
-          </p>
-
-          <div class="border-t border-custom pt-6">
-            <p class="text-xs tracking-[0.16em] uppercase muted mb-3">
-              Areas of correspondence
-            </p>
-
-            <ul class="space-y-3 text-sm">
-              <li>Legal research discussions</li>
-              <li>Academic collaboration</li>
-              <li>Case analysis and legal writing</li>
-              <li>Editorial and publication inquiries</li>
-              <li>General professional communication</li>
-            </ul>
-          </div>
-
-          <div class="border-t border-custom mt-8 pt-6">
-            <p class="text-xs tracking-[0.16em] uppercase muted mb-3">
-              Privacy
-            </p>
-
-            <p class="muted text-sm leading-7">
-              Information submitted through this form is used to respond
-              to your message. Please review the
-              <a href="privacy.html" class="accent underline underline-offset-4">
-                Privacy Policy
-              </a>
-              before submitting.
-            </p>
-          </div>
+          <button
+            type="button"
+            id="themeToggle"
+            class="theme-button"
+            aria-label="Toggle dark theme"
+          >
+            <span id="themeLabel">Dark mode</span>
+          </button>
         </div>
-      </aside>
+      </div>
+    </header>
 
-      <!-- Contact Form -->
-      <section class="lg:col-span-8">
-        <div class="surface border border-custom p-7 md:p-10">
+    <main class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+      <!-- Page Heading -->
+      <section class="max-w-3xl mb-16">
+        <p
+          class="accent text-xs font-semibold tracking-[0.22em] uppercase mb-5"
+        >
+          Get in touch
+        </p>
 
-          <div class="mb-8">
-            <h2 class="font-serif text-3xl mb-3">
-              Send a message
-            </h2>
-            <p class="muted text-sm leading-6">
-              Fields marked with an asterisk are required.
+        <h1 class="font-serif text-5xl md:text-6xl leading-tight mb-7">
+          Contact
+        </h1>
+
+        <p class="muted text-base md:text-lg leading-8 max-w-2xl">
+          For academic discussions, legal research inquiries, writing-related
+          correspondence or other professional communication, you are welcome to
+          get in touch.
+        </p>
+      </section>
+
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-20">
+        <!-- Contact Information -->
+        <aside class="lg:col-span-4">
+          <div class="border-t border-custom pt-7">
+            <h2 class="font-serif text-2xl mb-5">Correspondence</h2>
+
+            <p class="muted text-sm leading-7 mb-9">
+              Please provide a clear subject and sufficient context in your
+              message. I will review your correspondence and respond when
+              possible.
             </p>
+
+            <div class="border-t border-custom pt-6">
+              <p class="text-xs tracking-[0.16em] uppercase muted mb-3">
+                Areas of correspondence
+              </p>
+
+              <ul class="space-y-3 text-sm">
+                <li>Legal research discussions</li>
+                <li>Academic collaboration</li>
+                <li>Case analysis and legal writing</li>
+                <li>Editorial and publication inquiries</li>
+                <li>General professional communication</li>
+              </ul>
+            </div>
+
+            <div class="border-t border-custom mt-8 pt-6">
+              <p class="text-xs tracking-[0.16em] uppercase muted mb-3">
+                Privacy
+              </p>
+
+              <p class="muted text-sm leading-7">
+                Information submitted through this form is used to respond to
+                your message. Please review the
+                <a
+                  href="privacy.html"
+                  class="accent underline underline-offset-4"
+                >
+                  Privacy Policy
+                </a>
+                before submitting.
+              </p>
+            </div>
           </div>
+        </aside>
 
-          <div id="formNotice" class="hidden notice mb-7" role="status" aria-live="polite"></div>
+        <!-- Contact Form -->
+        <section class="lg:col-span-8">
+          <div class="surface border border-custom p-7 md:p-10">
+            <div class="mb-8">
+              <h2 class="font-serif text-3xl mb-3">Send a message</h2>
+              <p class="muted text-sm leading-6">
+                Fields marked with an asterisk are required.
+              </p>
+            </div>
 
-          <form id="contactForm" novalidate>
+            <div
+              id="formNotice"
+              class="hidden notice mb-7"
+              role="status"
+              aria-live="polite"
+            ></div>
 
-            <div class="grid md:grid-cols-2 gap-6 mb-6">
+            <form id="contactForm" novalidate>
+              <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div>
+                  <label for="name" class="block text-sm font-semibold mb-2">
+                    Full name <span class="accent">*</span>
+                  </label>
+                  <input
+                    class="field"
+                    type="text"
+                    id="name"
+                    name="name"
+                    maxlength="120"
+                    autocomplete="name"
+                    placeholder="Your full name"
+                    required
+                  />
+                </div>
 
-              <div>
-                <label for="name" class="block text-sm font-semibold mb-2">
-                  Full name <span class="accent">*</span>
+                <div>
+                  <label for="email" class="block text-sm font-semibold mb-2">
+                    Email address <span class="accent">*</span>
+                  </label>
+                  <input
+                    class="field"
+                    type="email"
+                    id="email"
+                    name="email"
+                    maxlength="254"
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="mb-6">
+                <label for="subject" class="block text-sm font-semibold mb-2">
+                  Subject
                 </label>
                 <input
                   class="field"
                   type="text"
-                  id="name"
-                  name="name"
-                  maxlength="120"
-                  autocomplete="name"
-                  placeholder="Your full name"
-                  required
-                >
+                  id="subject"
+                  name="subject"
+                  maxlength="180"
+                  placeholder="What is your message about?"
+                />
               </div>
 
-              <div>
-                <label for="email" class="block text-sm font-semibold mb-2">
-                  Email address <span class="accent">*</span>
+              <div class="mb-7">
+                <label for="message" class="block text-sm font-semibold mb-2">
+                  Message <span class="accent">*</span>
                 </label>
-                <input
-                  class="field"
-                  type="email"
-                  id="email"
-                  name="email"
-                  maxlength="254"
-                  autocomplete="email"
-                  placeholder="you@example.com"
+                <textarea
+                  class="field resize-y min-h-[180px]"
+                  id="message"
+                  name="message"
+                  maxlength="5000"
+                  minlength="10"
+                  placeholder="Write your message here..."
                   required
-                >
+                ></textarea>
+                <div class="flex justify-between gap-4 mt-2">
+                  <span class="muted text-xs">Minimum 10 characters.</span>
+                  <span id="messageCounter" class="muted text-xs"
+                    >0 / 5000</span
+                  >
+                </div>
               </div>
 
-            </div>
-
-            <div class="mb-6">
-              <label for="subject" class="block text-sm font-semibold mb-2">
-                Subject
+              <label class="flex items-start gap-3 mb-8 cursor-pointer">
+                <input
+                  type="checkbox"
+                  id="privacyConsent"
+                  required
+                  class="mt-1 accent"
+                />
+                <span class="muted text-sm leading-6">
+                  I have read the
+                  <a
+                    href="privacy.html"
+                    class="accent underline underline-offset-4"
+                  >
+                    Privacy Policy
+                  </a>
+                  and understand how my submitted information will be used.
+                  <span class="accent">*</span>
+                </span>
               </label>
-              <input
-                class="field"
-                type="text"
-                id="subject"
-                name="subject"
-                maxlength="180"
-                placeholder="What is your message about?"
+
+              <button
+                type="submit"
+                id="submitButton"
+                class="primary-button px-7 py-4 text-sm font-semibold min-w-[180px]"
               >
-            </div>
+                <span id="submitLabel">Send message</span>
+              </button>
 
-            <div class="mb-7">
-              <label for="message" class="block text-sm font-semibold mb-2">
-                Message <span class="accent">*</span>
-              </label>
-              <textarea
-                class="field resize-y min-h-[180px]"
-                id="message"
-                name="message"
-                maxlength="5000"
-                minlength="10"
-                placeholder="Write your message here..."
-                required
-              ></textarea>
-              <div class="flex justify-between gap-4 mt-2">
-                <span class="muted text-xs">Minimum 10 characters.</span>
-                <span id="messageCounter" class="muted text-xs">0 / 5000</span>
-              </div>
-            </div>
+              <p class="muted text-xs leading-6 mt-5">
+                Please do not include passwords, financial information or
+                confidential personal information in this form.
+              </p>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
 
-            <label class="flex items-start gap-3 mb-8 cursor-pointer">
-              <input
-                type="checkbox"
-                id="privacyConsent"
-                required
-                class="mt-1 accent"
-              >
-              <span class="muted text-sm leading-6">
-                I have read the
-                <a href="privacy.html" class="accent underline underline-offset-4">
-                  Privacy Policy
-                </a>
-                and understand how my submitted information will be used.
-                <span class="accent">*</span>
-              </span>
-            </label>
+    <!-- Footer -->
+    <footer class="border-t border-custom">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8">
+        <div class="flex flex-col md:flex-row justify-between gap-4">
+          <p class="muted text-xs">
+            © <span id="currentYear"></span> MD. Abu Sufian Talukdar.
+          </p>
 
-            <button
-              type="submit"
-              id="submitButton"
-              class="primary-button px-7 py-4 text-sm font-semibold min-w-[180px]"
-            >
-              <span id="submitLabel">Send message</span>
-            </button>
-
-            <p class="muted text-xs leading-6 mt-5">
-              Please do not include passwords, financial information or
-              confidential personal information in this form.
-            </p>
-
-          </form>
-        </div>
-      </section>
-
-    </div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="border-t border-custom">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8">
-      <div class="flex flex-col md:flex-row justify-between gap-4">
-        <p class="muted text-xs">
-          © <span id="currentYear"></span> MD. Abu Sufian Talukdar.
-        </p>
-
-        <div class="flex gap-6 text-xs muted">
-          <a href="privacy.html" class="hover:text-current">Privacy Policy</a>
-          <a href="../index.html" class="hover:text-current">Home</a>
+          <div class="flex gap-6 text-xs muted">
+            <a href="privacy.html" class="hover:text-current">Privacy Policy</a>
+            <a href="../index.html" class="hover:text-current">Home</a>
+          </div>
         </div>
       </div>
-    </div>
-  </footer>
+    </footer>
 
-  <script>
-    const API_BASE_URL =
-      window.PORTFOLIO_API_BASE_URL || 'http://localhost:5000/api';
+    <script>
+      const API_BASE_URL =
+        window.PORTFOLIO_API_BASE_URL ||
+        "https://law-portfolio-sufian.onrender.com/api";
 
-    const form = document.getElementById('contactForm');
-    const notice = document.getElementById('formNotice');
-    const submitButton = document.getElementById('submitButton');
-    const submitLabel = document.getElementById('submitLabel');
-    const messageInput = document.getElementById('message');
-    const messageCounter = document.getElementById('messageCounter');
+      const form = document.getElementById("contactForm");
+      const notice = document.getElementById("formNotice");
+      const submitButton = document.getElementById("submitButton");
+      const submitLabel = document.getElementById("submitLabel");
+      const messageInput = document.getElementById("message");
+      const messageCounter = document.getElementById("messageCounter");
 
-    document.getElementById('currentYear').textContent =
-      new Date().getFullYear();
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
 
-    // Theme
-    const themeToggle = document.getElementById('themeToggle');
-    const themeLabel = document.getElementById('themeLabel');
+      // Theme
+      const themeToggle = document.getElementById("themeToggle");
+      const themeLabel = document.getElementById("themeLabel");
 
-    function updateThemeLabel() {
-      const isDark = document.documentElement.classList.contains('dark');
-      themeLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
-    }
+      function updateThemeLabel() {
+        const isDark = document.documentElement.classList.contains("dark");
+        themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
+      }
 
-    themeToggle.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
+      themeToggle.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
 
-      localStorage.setItem(
-        'lex-portfolio-theme',
-        isDark ? 'dark' : 'light'
-      );
+        localStorage.setItem("lex-portfolio-theme", isDark ? "dark" : "light");
+
+        updateThemeLabel();
+      });
 
       updateThemeLabel();
-    });
 
-    updateThemeLabel();
+      // Message character counter
+      messageInput.addEventListener("input", () => {
+        messageCounter.textContent = `${messageInput.value.length} / 5000`;
+      });
 
-    // Message character counter
-    messageInput.addEventListener('input', () => {
-      messageCounter.textContent =
-        `${messageInput.value.length} / 5000`;
-    });
+      function showNotice(message, type) {
+        notice.className = `notice mb-7 ${type === "success" ? "notice-success" : "notice-error"}`;
 
-    function showNotice(message, type) {
-      notice.className =
-        `notice mb-7 ${type === 'success' ? 'notice-success' : 'notice-error'}`;
-
-      notice.textContent = message;
-      notice.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    function setLoading(loading) {
-      submitButton.disabled = loading;
-      submitLabel.textContent = loading
-        ? 'Sending...'
-        : 'Send message';
-    }
-
-    function validEmail(email) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    }
-
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-
-      notice.className = 'hidden notice mb-7';
-      notice.textContent = '';
-
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const subject = document.getElementById('subject').value.trim();
-      const message = messageInput.value.trim();
-      const consent = document.getElementById('privacyConsent').checked;
-
-      if (!name || name.length > 120) {
-        showNotice('Please enter a valid name (maximum 120 characters).', 'error');
-        return;
+        notice.textContent = message;
+        notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
 
-      if (!email || email.length > 254 || !validEmail(email)) {
-        showNotice('Please enter a valid email address.', 'error');
-        return;
+      function setLoading(loading) {
+        submitButton.disabled = loading;
+        submitLabel.textContent = loading ? "Sending..." : "Send message";
       }
 
-      if (subject.length > 180) {
-        showNotice('Subject must be 180 characters or fewer.', 'error');
-        return;
+      function validEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       }
 
-      if (message.length < 10 || message.length > 5000) {
-        showNotice('Your message must contain between 10 and 5000 characters.', 'error');
-        return;
-      }
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
 
-      if (!consent) {
-        showNotice('Please read and accept the Privacy Policy before submitting.', 'error');
-        return;
-      }
+        notice.className = "hidden notice mb-7";
+        notice.textContent = "";
 
-      setLoading(true);
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value.trim();
+        const message = messageInput.value.trim();
+        const consent = document.getElementById("privacyConsent").checked;
 
-      try {
-        const response = await fetch(`${API_BASE_URL}/contact`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            name,
-            email,
-            subject,
-            message
-          })
-        });
-
-        const result = await response.json().catch(() => ({}));
-
-        if (!response.ok || result.success !== true) {
-          throw new Error(
-            result.message || 'Your message could not be sent. Please try again later.'
+        if (!name || name.length > 120) {
+          showNotice(
+            "Please enter a valid name (maximum 120 characters).",
+            "error",
           );
+          return;
         }
 
-        form.reset();
-        messageCounter.textContent = '0 / 5000';
+        if (!email || email.length > 254 || !validEmail(email)) {
+          showNotice("Please enter a valid email address.", "error");
+          return;
+        }
 
-        showNotice(
-          'Your message has been submitted successfully. Thank you for getting in touch.',
-          'success'
-        );
+        if (subject.length > 180) {
+          showNotice("Subject must be 180 characters or fewer.", "error");
+          return;
+        }
 
-      } catch (error) {
-        console.error('Contact form error:', error);
+        if (message.length < 10 || message.length > 5000) {
+          showNotice(
+            "Your message must contain between 10 and 5000 characters.",
+            "error",
+          );
+          return;
+        }
 
-        showNotice(
-          error.message || 'Unable to connect to the server. Please try again later.',
-          'error'
-        );
-      } finally {
-        setLoading(false);
-      }
-    });
-  </script>
+        if (!consent) {
+          showNotice(
+            "Please read and accept the Privacy Policy before submitting.",
+            "error",
+          );
+          return;
+        }
 
-</body>
+        setLoading(true);
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/contact`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              subject,
+              message,
+            }),
+          });
+
+          const result = await response.json().catch(() => ({}));
+
+          if (!response.ok || result.success !== true) {
+            throw new Error(
+              result.message ||
+                "Your message could not be sent. Please try again later.",
+            );
+          }
+
+          form.reset();
+          messageCounter.textContent = "0 / 5000";
+
+          showNotice(
+            "Your message has been submitted successfully. Thank you for getting in touch.",
+            "success",
+          );
+        } catch (error) {
+          console.error("Contact form error:", error);
+
+          showNotice(
+            error.message ||
+              "Unable to connect to the server. Please try again later.",
+            "error",
+          );
+        } finally {
+          setLoading(false);
+        }
+      });
+    </script>
+  </body>
 </html>

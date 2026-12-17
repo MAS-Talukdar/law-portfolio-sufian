@@ -1,756 +1,839 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F8F7F3">
-  <title>Dashboard | Legal Portfolio Admin</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8F7F3" />
+    <title>Dashboard | Legal Portfolio Admin</title>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            heading: ['Playfair Display', 'serif'],
-            body: ['DM Sans', 'sans-serif']
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              heading: ["Playfair Display", "serif"],
+              body: ["DM Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (() => {
+        try {
+          if (localStorage.getItem("lex-portfolio-theme") === "dark") {
+            document.documentElement.classList.add("dark");
           }
+        } catch {}
+      })();
+    </script>
+
+    <style>
+      :root {
+        color-scheme: light;
+        --background: #f8f7f3;
+        --surface: #ffffff;
+        --text: #292929;
+        --muted: #77736f;
+        --accent: #783d45;
+        --border: #e8e4de;
+      }
+
+      html.dark {
+        color-scheme: dark;
+        --background: #171717;
+        --surface: #222222;
+        --text: #f1eee9;
+        --muted: #aaa49d;
+        --accent: #c18a91;
+        --border: #373331;
+      }
+
+      body {
+        background: var(--background);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .surface {
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+      .accent {
+        color: var(--accent);
+      }
+
+      .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 13px;
+        border-radius: 7px;
+        color: var(--muted);
+        font-size: 13px;
+        transition: 0.2s;
+      }
+
+      .sidebar-link:hover {
+        background: var(--background);
+        color: var(--text);
+      }
+
+      .sidebar-link.active {
+        background: var(--background);
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 22px;
+      }
+
+      .stat-number {
+        font-family: "Playfair Display", serif;
+        font-size: 34px;
+        line-height: 1.2;
+        font-weight: 600;
+      }
+
+      .small-button {
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 9px 13px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .small-button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .status {
+        display: inline-block;
+        border-radius: 30px;
+        padding: 4px 9px;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        background: var(--background);
+        color: var(--muted);
+      }
+
+      .status.published {
+        color: #347447;
+        background: rgba(65, 140, 85, 0.1);
+      }
+
+      .status.draft {
+        color: #95651d;
+        background: rgba(180, 130, 40, 0.12);
+      }
+
+      .status.archived {
+        color: var(--muted);
+      }
+
+      .table-row {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .table-row:last-child {
+        border-bottom: 0;
+      }
+
+      .mobile-overlay {
+        display: none;
+      }
+
+      @media (max-width: 767px) {
+        .sidebar {
+          position: fixed;
+          z-index: 50;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          width: 260px;
+          transform: translateX(-100%);
+          transition: transform 0.25s;
+        }
+
+        .sidebar.open {
+          transform: translateX(0);
+        }
+
+        .mobile-overlay.show {
+          display: block;
+          position: fixed;
+          inset: 0;
+          z-index: 40;
+          background: rgba(0, 0, 0, 0.4);
         }
       }
-    };
-  </script>
+    </style>
+    <script>
+      window.PORTFOLIO_API_BASE_URL =
+        "https://law-portfolio-sufian.onrender.com/api";
+    </script>
+  </head>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <body class="min-h-screen">
+    <div id="mobileOverlay" class="mobile-overlay"></div>
 
-  <script>
-    (() => {
-      try {
-        if (localStorage.getItem('lex-portfolio-theme') === 'dark') {
-          document.documentElement.classList.add('dark');
-        }
-      } catch {}
-    })();
-  </script>
-
-  <style>
-    :root {
-      color-scheme: light;
-      --background: #F8F7F3;
-      --surface: #FFFFFF;
-      --text: #292929;
-      --muted: #77736F;
-      --accent: #783D45;
-      --border: #E8E4DE;
-    }
-
-    html.dark {
-      color-scheme: dark;
-      --background: #171717;
-      --surface: #222222;
-      --text: #F1EEE9;
-      --muted: #AAA49D;
-      --accent: #C18A91;
-      --border: #373331;
-    }
-
-    body {
-      background: var(--background);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-    }
-
-    .surface {
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    .muted { color: var(--muted); }
-    .accent { color: var(--accent); }
-
-    .sidebar-link {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 13px;
-      border-radius: 7px;
-      color: var(--muted);
-      font-size: 13px;
-      transition: .2s;
-    }
-
-    .sidebar-link:hover {
-      background: var(--background);
-      color: var(--text);
-    }
-
-    .sidebar-link.active {
-      background: var(--background);
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px;
-    }
-
-    .stat-number {
-      font-family: 'Playfair Display', serif;
-      font-size: 34px;
-      line-height: 1.2;
-      font-weight: 600;
-    }
-
-    .small-button {
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 9px 13px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .small-button:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .status {
-      display: inline-block;
-      border-radius: 30px;
-      padding: 4px 9px;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      background: var(--background);
-      color: var(--muted);
-    }
-
-    .status.published {
-      color: #347447;
-      background: rgba(65, 140, 85, .10);
-    }
-
-    .status.draft {
-      color: #95651D;
-      background: rgba(180, 130, 40, .12);
-    }
-
-    .status.archived {
-      color: var(--muted);
-    }
-
-    .table-row {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .table-row:last-child {
-      border-bottom: 0;
-    }
-
-    .mobile-overlay {
-      display: none;
-    }
-
-    @media (max-width: 767px) {
-      .sidebar {
-        position: fixed;
-        z-index: 50;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: 260px;
-        transform: translateX(-100%);
-        transition: transform .25s;
-      }
-
-      .sidebar.open {
-        transform: translateX(0);
-      }
-
-      .mobile-overlay.show {
-        display: block;
-        position: fixed;
-        inset: 0;
-        z-index: 40;
-        background: rgba(0,0,0,.4);
-      }
-    }
-  </style>
-  <script>
-  window.PORTFOLIO_API_BASE_URL =
-    'http://localhost:5000/api';
-</script>
-</head>
-
-<body class="min-h-screen">
-
-  <div id="mobileOverlay" class="mobile-overlay"></div>
-
-  <div class="min-h-screen flex">
-
-    <!-- Sidebar -->
-    <aside id="sidebar" class="sidebar surface w-64 shrink-0 min-h-screen flex flex-col">
-
-      <div class="px-6 py-7 border-b" style="border-color:var(--border)">
-        <a href="../index.html" class="font-heading text-xl font-semibold">
-          Legal Portfolio<span class="accent">.</span>
-        </a>
-        <p class="muted text-[10px] uppercase tracking-[.18em] mt-2">
-          Administration
-        </p>
-      </div>
-
-      <nav class="p-4 flex-1">
-        <p class="muted text-[10px] font-bold uppercase tracking-[.16em] px-3 mb-3">
-          Workspace
-        </p>
-
-        <div class="space-y-1">
-          <a href="dashboard.html" class="sidebar-link active">
-            <span>▦</span> Overview
+    <div class="min-h-screen flex">
+      <!-- Sidebar -->
+      <aside
+        id="sidebar"
+        class="sidebar surface w-64 shrink-0 min-h-screen flex flex-col"
+      >
+        <div class="px-6 py-7 border-b" style="border-color: var(--border)">
+          <a href="../index.html" class="font-heading text-xl font-semibold">
+            Legal Portfolio<span class="accent">.</span>
           </a>
-
-          <a href="content.html" class="sidebar-link">
-            <span>▤</span> Website Content
-          </a>
-
-          <a href="cases.html" class="sidebar-link">
-            <span>§</span> Case Reviews
-          </a>
-
-          <a href="publications.html" class="sidebar-link">
-            <span>▧</span> Publications
-          </a>
-
-          <a href="writing.html" class="sidebar-link">
-            <span>✎</span> Writing
-          </a>
-
-          <a href="messages.html" class="sidebar-link">
-            <span>✉</span> Messages
-            <span id="messageBadge" class="ml-auto hidden text-[10px] rounded-full px-2 py-1" style="background:var(--accent);color:white">0</span>
-          </a>
+          <p class="muted text-[10px] uppercase tracking-[.18em] mt-2">
+            Administration
+          </p>
         </div>
 
-        <p class="muted text-[10px] font-bold uppercase tracking-[.16em] px-3 mt-8 mb-3">
-          Insights
-        </p>
+        <nav class="p-4 flex-1">
+          <p
+            class="muted text-[10px] font-bold uppercase tracking-[.16em] px-3 mb-3"
+          >
+            Workspace
+          </p>
 
-        <a href="analytics.html" class="sidebar-link">
-          <span>▥</span> Analytics
-        </a>
-      </nav>
+          <div class="space-y-1">
+            <a href="dashboard.html" class="sidebar-link active">
+              <span>▦</span> Overview
+            </a>
 
-      <div class="p-4 border-t" style="border-color:var(--border)">
-        <a href="../index.html" target="_blank" rel="noopener noreferrer" class="sidebar-link">
-          <span>↗</span> View Website
-        </a>
+            <a href="content.html" class="sidebar-link">
+              <span>▤</span> Website Content
+            </a>
 
-        <button
-          type="button"
-          data-admin-logout
-          class="sidebar-link w-full text-left"
-        >
-          <span>⇥</span> Sign Out
-        </button>
-      </div>
-    </aside>
+            <a href="cases.html" class="sidebar-link">
+              <span>§</span> Case Reviews
+            </a>
 
-    <!-- Main -->
-    <main class="min-w-0 flex-1">
+            <a href="publications.html" class="sidebar-link">
+              <span>▧</span> Publications
+            </a>
 
-      <header class="surface border-t-0 border-x-0 px-5 md:px-9 py-5 flex justify-between items-center gap-4">
-        <div class="flex items-center gap-3">
+            <a href="writing.html" class="sidebar-link">
+              <span>✎</span> Writing
+            </a>
+
+            <a href="messages.html" class="sidebar-link">
+              <span>✉</span> Messages
+              <span
+                id="messageBadge"
+                class="ml-auto hidden text-[10px] rounded-full px-2 py-1"
+                style="background: var(--accent); color: white"
+                >0</span
+              >
+            </a>
+          </div>
+
+          <p
+            class="muted text-[10px] font-bold uppercase tracking-[.16em] px-3 mt-8 mb-3"
+          >
+            Insights
+          </p>
+
+          <a href="analytics.html" class="sidebar-link">
+            <span>▥</span> Analytics
+          </a>
+        </nav>
+
+        <div class="p-4 border-t" style="border-color: var(--border)">
+          <a
+            href="../index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sidebar-link"
+          >
+            <span>↗</span> View Website
+          </a>
+
           <button
-            id="menuButton"
             type="button"
-            class="small-button md:hidden"
-            aria-label="Open navigation"
-          >☰</button>
-
-          <div>
-            <p class="muted text-xs">Administration / Overview</p>
-            <h1 class="font-heading text-2xl font-semibold mt-1">
-              Dashboard
-            </h1>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <button id="themeToggle" type="button" class="small-button">
-            <span id="themeLabel">Dark mode</span>
+            data-admin-logout
+            class="sidebar-link w-full text-left"
+          >
+            <span>⇥</span> Sign Out
           </button>
-
-          <div class="hidden sm:block text-right">
-            <p id="adminEmail" class="text-xs font-semibold">Administrator</p>
-            <p class="muted text-[10px]">Private account</p>
-          </div>
         </div>
-      </header>
+      </aside>
 
-      <div class="p-5 md:p-9 max-w-7xl mx-auto">
-
-        <section class="mb-8">
-          <p class="accent text-xs font-bold uppercase tracking-[.18em] mb-2">
-            Portfolio Management
-          </p>
-
-          <h2 class="font-heading text-3xl md:text-4xl font-semibold">
-            Welcome back.
-          </h2>
-
-          <p class="muted text-sm mt-2">
-            Manage your legal research, publications and portfolio content.
-          </p>
-        </section>
-
-        <!-- API error notice -->
-        <div id="dashboardNotice" class="hidden surface rounded-lg p-4 mb-6 text-sm" role="status"></div>
-
-        <!-- Statistics -->
-        <section class="mb-10">
-          <div class="flex justify-between items-center mb-4">
-            <h2 class="font-heading text-xl font-semibold">Content Overview</h2>
-
-            <button id="refreshButton" type="button" class="small-button">
-              ↻ Refresh
+      <!-- Main -->
+      <main class="min-w-0 flex-1">
+        <header
+          class="surface border-t-0 border-x-0 px-5 md:px-9 py-5 flex justify-between items-center gap-4"
+        >
+          <div class="flex items-center gap-3">
+            <button
+              id="menuButton"
+              type="button"
+              class="small-button md:hidden"
+              aria-label="Open navigation"
+            >
+              ☰
             </button>
-          </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-
-            <article class="stat-card">
-              <p class="muted text-xs font-semibold uppercase tracking-wider">
-                Total Case Reviews
-              </p>
-              <p id="totalCases" class="stat-number mt-3">—</p>
-              <p id="publishedCases" class="muted text-xs mt-2">
-                Published: —
-              </p>
-            </article>
-
-            <article class="stat-card">
-              <p class="muted text-xs font-semibold uppercase tracking-wider">
-                Publications
-              </p>
-              <p id="totalPublications" class="stat-number mt-3">—</p>
-              <p id="publishedPublications" class="muted text-xs mt-2">
-                Published: —
-              </p>
-            </article>
-
-            <article class="stat-card">
-              <p class="muted text-xs font-semibold uppercase tracking-wider">
-                Writing Articles
-              </p>
-              <p id="totalWriting" class="stat-number mt-3">—</p>
-              <p id="publishedWriting" class="muted text-xs mt-2">
-                Published: —
-              </p>
-            </article>
-
-            <article class="stat-card">
-              <p class="muted text-xs font-semibold uppercase tracking-wider">
-                Unread Messages
-              </p>
-              <p id="unreadMessages" class="stat-number mt-3">—</p>
-              <a href="messages.html" class="accent text-xs font-semibold mt-2 inline-block">
-                Open inbox →
-              </a>
-            </article>
-
-            <article class="stat-card">
-              <p class="muted text-xs font-semibold uppercase tracking-wider">
-                Website Sections
-              </p>
-              <p id="totalSections" class="stat-number mt-3">—</p>
-              <a href="content.html" class="accent text-xs font-semibold mt-2 inline-block">
-                Manage content →
-              </a>
-            </article>
-
-            <article class="stat-card">
-              <p class="muted text-xs font-semibold uppercase tracking-wider">
-                Admin Account
-              </p>
-              <p class="text-lg font-semibold mt-4">Protected</p>
-              <p class="muted text-xs mt-2">Authenticated session</p>
-            </article>
-
-          </div>
-        </section>
-
-        <!-- Quick actions -->
-        <section class="mb-10">
-          <h2 class="font-heading text-xl font-semibold mb-4">
-            Quick Actions
-          </h2>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-
-            <a href="cases.html" class="surface rounded-lg p-5 hover:border-current transition">
-              <p class="accent text-xl mb-3">§</p>
-              <h3 class="font-semibold text-sm">Manage Case Reviews</h3>
-              <p class="muted text-xs mt-2">Create, edit and publish case analysis.</p>
-            </a>
-
-            <a href="publications.html" class="surface rounded-lg p-5 hover:border-current transition">
-              <p class="accent text-xl mb-3">▧</p>
-              <h3 class="font-semibold text-sm">Manage Publications</h3>
-              <p class="muted text-xs mt-2">Organise academic publications.</p>
-            </a>
-
-            <a href="writing.html" class="surface rounded-lg p-5 hover:border-current transition">
-              <p class="accent text-xl mb-3">✎</p>
-              <h3 class="font-semibold text-sm">Write an Article</h3>
-              <p class="muted text-xs mt-2">Create and manage written work.</p>
-            </a>
-
-            <a href="messages.html" class="surface rounded-lg p-5 hover:border-current transition">
-              <p class="accent text-xl mb-3">✉</p>
-              <h3 class="font-semibold text-sm">View Messages</h3>
-              <p class="muted text-xs mt-2">Read and manage visitor messages.</p>
-            </a>
-
-          </div>
-        </section>
-
-        <!-- Recent content -->
-        <section class="surface rounded-xl overflow-hidden">
-          <div class="px-5 md:px-6 py-5 border-b flex justify-between items-center gap-3" style="border-color:var(--border)">
             <div>
-              <h2 class="font-heading text-xl font-semibold">Recent Content</h2>
-              <p class="muted text-xs mt-1">Latest items returned by the content APIs.</p>
+              <p class="muted text-xs">Administration / Overview</p>
+              <h1 class="font-heading text-2xl font-semibold mt-1">
+                Dashboard
+              </h1>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="themeToggle" type="button" class="small-button">
+              <span id="themeLabel">Dark mode</span>
+            </button>
+
+            <div class="hidden sm:block text-right">
+              <p id="adminEmail" class="text-xs font-semibold">Administrator</p>
+              <p class="muted text-[10px]">Private account</p>
+            </div>
+          </div>
+        </header>
+
+        <div class="p-5 md:p-9 max-w-7xl mx-auto">
+          <section class="mb-8">
+            <p class="accent text-xs font-bold uppercase tracking-[.18em] mb-2">
+              Portfolio Management
+            </p>
+
+            <h2 class="font-heading text-3xl md:text-4xl font-semibold">
+              Welcome back.
+            </h2>
+
+            <p class="muted text-sm mt-2">
+              Manage your legal research, publications and portfolio content.
+            </p>
+          </section>
+
+          <!-- API error notice -->
+          <div
+            id="dashboardNotice"
+            class="hidden surface rounded-lg p-4 mb-6 text-sm"
+            role="status"
+          ></div>
+
+          <!-- Statistics -->
+          <section class="mb-10">
+            <div class="flex justify-between items-center mb-4">
+              <h2 class="font-heading text-xl font-semibold">
+                Content Overview
+              </h2>
+
+              <button id="refreshButton" type="button" class="small-button">
+                ↻ Refresh
+              </button>
             </div>
 
-            <a href="cases.html" class="accent text-xs font-semibold">
-              Manage content →
-            </a>
-          </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+              <article class="stat-card">
+                <p class="muted text-xs font-semibold uppercase tracking-wider">
+                  Total Case Reviews
+                </p>
+                <p id="totalCases" class="stat-number mt-3">—</p>
+                <p id="publishedCases" class="muted text-xs mt-2">
+                  Published: —
+                </p>
+              </article>
 
-          <div class="overflow-x-auto">
-            <table class="w-full text-left min-w-[500px]">
-              <thead>
-                <tr class="muted text-[10px] uppercase tracking-wider">
-                  <th class="px-5 md:px-6 py-4 font-semibold">Title</th>
-                  <th class="px-5 md:px-6 py-4 font-semibold">Category</th>
-                  <th class="px-5 md:px-6 py-4 font-semibold">Status</th>
-                </tr>
-              </thead>
+              <article class="stat-card">
+                <p class="muted text-xs font-semibold uppercase tracking-wider">
+                  Publications
+                </p>
+                <p id="totalPublications" class="stat-number mt-3">—</p>
+                <p id="publishedPublications" class="muted text-xs mt-2">
+                  Published: —
+                </p>
+              </article>
 
-              <tbody id="recentContent">
-                <tr>
-                  <td colspan="3" class="px-5 md:px-6 py-8 text-center muted text-sm">
-                    Loading content...
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+              <article class="stat-card">
+                <p class="muted text-xs font-semibold uppercase tracking-wider">
+                  Writing Articles
+                </p>
+                <p id="totalWriting" class="stat-number mt-3">—</p>
+                <p id="publishedWriting" class="muted text-xs mt-2">
+                  Published: —
+                </p>
+              </article>
 
-        <footer class="muted text-xs text-center mt-10">
-          Legal Portfolio Administration
-        </footer>
+              <article class="stat-card">
+                <p class="muted text-xs font-semibold uppercase tracking-wider">
+                  Unread Messages
+                </p>
+                <p id="unreadMessages" class="stat-number mt-3">—</p>
+                <a
+                  href="messages.html"
+                  class="accent text-xs font-semibold mt-2 inline-block"
+                >
+                  Open inbox →
+                </a>
+              </article>
 
-      </div>
-    </main>
-  </div>
+              <article class="stat-card">
+                <p class="muted text-xs font-semibold uppercase tracking-wider">
+                  Website Sections
+                </p>
+                <p id="totalSections" class="stat-number mt-3">—</p>
+                <a
+                  href="content.html"
+                  class="accent text-xs font-semibold mt-2 inline-block"
+                >
+                  Manage content →
+                </a>
+              </article>
 
-  <script>
-    const API_BASE_URL =
-      window.PORTFOLIO_API_BASE_URL || 'http://localhost:5000/api';
+              <article class="stat-card">
+                <p class="muted text-xs font-semibold uppercase tracking-wider">
+                  Admin Account
+                </p>
+                <p class="text-lg font-semibold mt-4">Protected</p>
+                <p class="muted text-xs mt-2">Authenticated session</p>
+              </article>
+            </div>
+          </section>
 
-    const $ = id => document.getElementById(id);
+          <!-- Quick actions -->
+          <section class="mb-10">
+            <h2 class="font-heading text-xl font-semibold mb-4">
+              Quick Actions
+            </h2>
 
-    const endpoints = {
-      cases: '/cases/admin/all',
-      publications: '/publications/admin/all',
-      writing: '/writing/admin/all',
-      messages: '/contact/admin/unread-count',
-      sections: '/content/admin/all'
-    };
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+              <a
+                href="cases.html"
+                class="surface rounded-lg p-5 hover:border-current transition"
+              >
+                <p class="accent text-xl mb-3">§</p>
+                <h3 class="font-semibold text-sm">Manage Case Reviews</h3>
+                <p class="muted text-xs mt-2">
+                  Create, edit and publish case analysis.
+                </p>
+              </a>
 
-    function showNotice(message) {
-      const notice = $('dashboardNotice');
-      notice.textContent = message;
-      notice.classList.remove('hidden');
-    }
+              <a
+                href="publications.html"
+                class="surface rounded-lg p-5 hover:border-current transition"
+              >
+                <p class="accent text-xl mb-3">▧</p>
+                <h3 class="font-semibold text-sm">Manage Publications</h3>
+                <p class="muted text-xs mt-2">
+                  Organise academic publications.
+                </p>
+              </a>
 
-    function setValue(id, value) {
-      $(id).textContent = value;
-    }
+              <a
+                href="writing.html"
+                class="surface rounded-lg p-5 hover:border-current transition"
+              >
+                <p class="accent text-xl mb-3">✎</p>
+                <h3 class="font-semibold text-sm">Write an Article</h3>
+                <p class="muted text-xs mt-2">
+                  Create and manage written work.
+                </p>
+              </a>
 
-    async function apiGet(path) {
-      const response = await fetch(`${API_BASE_URL}${path}`, {
-        method: 'GET',
-        credentials: 'include',
-        headers: { Accept: 'application/json' },
-        cache: 'no-store'
-      });
+              <a
+                href="messages.html"
+                class="surface rounded-lg p-5 hover:border-current transition"
+              >
+                <p class="accent text-xl mb-3">✉</p>
+                <h3 class="font-semibold text-sm">View Messages</h3>
+                <p class="muted text-xs mt-2">
+                  Read and manage visitor messages.
+                </p>
+              </a>
+            </div>
+          </section>
 
-      if (!response.ok) {
-        throw new Error(`API request failed: ${path} (${response.status})`);
+          <!-- Recent content -->
+          <section class="surface rounded-xl overflow-hidden">
+            <div
+              class="px-5 md:px-6 py-5 border-b flex justify-between items-center gap-3"
+              style="border-color: var(--border)"
+            >
+              <div>
+                <h2 class="font-heading text-xl font-semibold">
+                  Recent Content
+                </h2>
+                <p class="muted text-xs mt-1">
+                  Latest items returned by the content APIs.
+                </p>
+              </div>
+
+              <a href="cases.html" class="accent text-xs font-semibold">
+                Manage content →
+              </a>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left min-w-[500px]">
+                <thead>
+                  <tr class="muted text-[10px] uppercase tracking-wider">
+                    <th class="px-5 md:px-6 py-4 font-semibold">Title</th>
+                    <th class="px-5 md:px-6 py-4 font-semibold">Category</th>
+                    <th class="px-5 md:px-6 py-4 font-semibold">Status</th>
+                  </tr>
+                </thead>
+
+                <tbody id="recentContent">
+                  <tr>
+                    <td
+                      colspan="3"
+                      class="px-5 md:px-6 py-8 text-center muted text-sm"
+                    >
+                      Loading content...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <footer class="muted text-xs text-center mt-10">
+            Legal Portfolio Administration
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      const API_BASE_URL =
+        window.PORTFOLIO_API_BASE_URL ||
+        "https://law-portfolio-sufian.onrender.com/api";
+
+      const $ = (id) => document.getElementById(id);
+
+      const endpoints = {
+        cases: "/cases/admin/all",
+        publications: "/publications/admin/all",
+        writing: "/writing/admin/all",
+        messages: "/contact/admin/unread-count",
+        sections: "/content/admin/all",
+      };
+
+      function showNotice(message) {
+        const notice = $("dashboardNotice");
+        notice.textContent = message;
+        notice.classList.remove("hidden");
       }
 
-      const result = await response.json();
-
-      if (result.success === false) {
-        throw new Error(result.message || 'API request failed.');
+      function setValue(id, value) {
+        $(id).textContent = value;
       }
 
-      return result;
-    }
+      async function apiGet(path) {
+        const response = await fetch(`${API_BASE_URL}${path}`, {
+          method: "GET",
+          credentials: "include",
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+        });
 
-    function findArray(result, possibleKeys) {
-      for (const key of possibleKeys) {
-        if (Array.isArray(result[key])) return result[key];
+        if (!response.ok) {
+          throw new Error(`API request failed: ${path} (${response.status})`);
+        }
+
+        const result = await response.json();
+
+        if (result.success === false) {
+          throw new Error(result.message || "API request failed.");
+        }
+
+        return result;
       }
 
-      if (Array.isArray(result.data)) return result.data;
+      function findArray(result, possibleKeys) {
+        for (const key of possibleKeys) {
+          if (Array.isArray(result[key])) return result[key];
+        }
 
-      return null;
-    }
+        if (Array.isArray(result.data)) return result.data;
 
-    function countPublished(items) {
-      return items.filter(item =>
-        String(item.status || '').toLowerCase() === 'published'
-      ).length;
-    }
+        return null;
+      }
 
-    function renderRecentContent(collections) {
-      const rows = [];
+      function countPublished(items) {
+        return items.filter(
+          (item) => String(item.status || "").toLowerCase() === "published",
+        ).length;
+      }
 
-      collections.forEach(collection => {
-        collection.items.forEach(item => {
-          rows.push({
-            title: item.title || 'Untitled',
-            category: collection.label,
-            status: item.status || 'unknown',
-            date: item.updated_at || item.created_at || ''
+      function renderRecentContent(collections) {
+        const rows = [];
+
+        collections.forEach((collection) => {
+          collection.items.forEach((item) => {
+            rows.push({
+              title: item.title || "Untitled",
+              category: collection.label,
+              status: item.status || "unknown",
+              date: item.updated_at || item.created_at || "",
+            });
           });
         });
-      });
 
-      rows.sort((a, b) => {
-        const dateA = Date.parse(a.date) || 0;
-        const dateB = Date.parse(b.date) || 0;
-        return dateB - dateA;
-      });
+        rows.sort((a, b) => {
+          const dateA = Date.parse(a.date) || 0;
+          const dateB = Date.parse(b.date) || 0;
+          return dateB - dateA;
+        });
 
-      const tbody = $('recentContent');
-      tbody.replaceChildren();
+        const tbody = $("recentContent");
+        tbody.replaceChildren();
 
-      if (!rows.length) {
-        const tr = document.createElement('tr');
-        const td = document.createElement('td');
+        if (!rows.length) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
 
-        td.colSpan = 3;
-        td.className = 'px-5 md:px-6 py-8 text-center muted text-sm';
-        td.textContent = 'No content records are available yet.';
+          td.colSpan = 3;
+          td.className = "px-5 md:px-6 py-8 text-center muted text-sm";
+          td.textContent = "No content records are available yet.";
 
-        tr.appendChild(td);
-        tbody.appendChild(tr);
-        return;
-      }
-
-      rows.slice(0, 8).forEach(item => {
-        const tr = document.createElement('tr');
-        tr.className = 'table-row';
-
-        const title = document.createElement('td');
-        title.className = 'px-5 md:px-6 py-4 text-sm font-semibold';
-        title.textContent = item.title;
-
-        const category = document.createElement('td');
-        category.className = 'px-5 md:px-6 py-4 text-xs muted';
-        category.textContent = item.category;
-
-        const statusCell = document.createElement('td');
-        statusCell.className = 'px-5 md:px-6 py-4';
-
-        const badge = document.createElement('span');
-        const status = String(item.status).toLowerCase();
-
-        badge.className = `status ${status}`;
-        badge.textContent = item.status;
-
-        statusCell.appendChild(badge);
-
-        tr.append(title, category, statusCell);
-        tbody.appendChild(tr);
-      });
-    }
-
-    async function loadDashboard() {
-      $('refreshButton').disabled = true;
-      $('refreshButton').textContent = 'Loading...';
-      $('dashboardNotice').classList.add('hidden');
-
-      const results = await Promise.allSettled([
-        apiGet(endpoints.cases),
-        apiGet(endpoints.publications),
-        apiGet(endpoints.writing),
-        apiGet(endpoints.messages),
-        apiGet(endpoints.sections)
-      ]);
-
-      const [casesResult, publicationsResult, writingResult, messagesResult, sectionsResult] = results;
-
-      const recentCollections = [];
-
-      if (casesResult.status === 'fulfilled') {
-        const items = findArray(casesResult.value, ['cases', 'caseReviews', 'items']);
-
-        if (items) {
-          setValue('totalCases', items.length);
-          setValue('publishedCases', `Published: ${countPublished(items)}`);
-          recentCollections.push({ label: 'Case Review', items });
-        } else {
-          setValue('totalCases', '—');
-          setValue('publishedCases', 'Published: —');
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
         }
-      } else {
-        setValue('totalCases', '—');
-        setValue('publishedCases', 'Published: —');
+
+        rows.slice(0, 8).forEach((item) => {
+          const tr = document.createElement("tr");
+          tr.className = "table-row";
+
+          const title = document.createElement("td");
+          title.className = "px-5 md:px-6 py-4 text-sm font-semibold";
+          title.textContent = item.title;
+
+          const category = document.createElement("td");
+          category.className = "px-5 md:px-6 py-4 text-xs muted";
+          category.textContent = item.category;
+
+          const statusCell = document.createElement("td");
+          statusCell.className = "px-5 md:px-6 py-4";
+
+          const badge = document.createElement("span");
+          const status = String(item.status).toLowerCase();
+
+          badge.className = `status ${status}`;
+          badge.textContent = item.status;
+
+          statusCell.appendChild(badge);
+
+          tr.append(title, category, statusCell);
+          tbody.appendChild(tr);
+        });
       }
 
-      if (publicationsResult.status === 'fulfilled') {
-        const items = findArray(publicationsResult.value, ['publications', 'items']);
+      async function loadDashboard() {
+        $("refreshButton").disabled = true;
+        $("refreshButton").textContent = "Loading...";
+        $("dashboardNotice").classList.add("hidden");
 
-        if (items) {
-          setValue('totalPublications', items.length);
-          setValue('publishedPublications', `Published: ${countPublished(items)}`);
-          recentCollections.push({ label: 'Publication', items });
-        } else {
-          setValue('totalPublications', '—');
-          setValue('publishedPublications', 'Published: —');
-        }
-      } else {
-        setValue('totalPublications', '—');
-        setValue('publishedPublications', 'Published: —');
-      }
+        const results = await Promise.allSettled([
+          apiGet(endpoints.cases),
+          apiGet(endpoints.publications),
+          apiGet(endpoints.writing),
+          apiGet(endpoints.messages),
+          apiGet(endpoints.sections),
+        ]);
 
-      if (writingResult.status === 'fulfilled') {
-        const items = findArray(writingResult.value, ['articles', 'writing', 'items']);
+        const [
+          casesResult,
+          publicationsResult,
+          writingResult,
+          messagesResult,
+          sectionsResult,
+        ] = results;
 
-        if (items) {
-          setValue('totalWriting', items.length);
-          setValue('publishedWriting', `Published: ${countPublished(items)}`);
-          recentCollections.push({ label: 'Writing', items });
-        } else {
-          setValue('totalWriting', '—');
-          setValue('publishedWriting', 'Published: —');
-        }
-      } else {
-        setValue('totalWriting', '—');
-        setValue('publishedWriting', 'Published: —');
-      }
+        const recentCollections = [];
 
-      if (messagesResult.status === 'fulfilled') {
-        const value =
-          messagesResult.value.unread_count ??
-          messagesResult.value.unreadCount ??
-          messagesResult.value.count;
+        if (casesResult.status === "fulfilled") {
+          const items = findArray(casesResult.value, [
+            "cases",
+            "caseReviews",
+            "items",
+          ]);
 
-        if (Number.isFinite(Number(value))) {
-          setValue('unreadMessages', Number(value));
-
-          if (Number(value) > 0) {
-            $('messageBadge').textContent = Number(value);
-            $('messageBadge').classList.remove('hidden');
+          if (items) {
+            setValue("totalCases", items.length);
+            setValue("publishedCases", `Published: ${countPublished(items)}`);
+            recentCollections.push({ label: "Case Review", items });
           } else {
-            $('messageBadge').classList.add('hidden');
+            setValue("totalCases", "—");
+            setValue("publishedCases", "Published: —");
           }
         } else {
-          setValue('unreadMessages', '—');
+          setValue("totalCases", "—");
+          setValue("publishedCases", "Published: —");
         }
-      } else {
-        setValue('unreadMessages', '—');
-        $('messageBadge').classList.add('hidden');
-      }
 
-      if (sectionsResult.status === 'fulfilled') {
-        const sections = findArray(sectionsResult.value, ['sections', 'items']);
+        if (publicationsResult.status === "fulfilled") {
+          const items = findArray(publicationsResult.value, [
+            "publications",
+            "items",
+          ]);
 
-        setValue('totalSections', sections ? sections.length : '—');
-      } else {
-        setValue('totalSections', '—');
-      }
-
-      renderRecentContent(recentCollections);
-
-      const failedCount = results.filter(
-        result => result.status === 'rejected'
-      ).length;
-
-      if (failedCount > 0) {
-        showNotice(
-          `${failedCount} dashboard data request(s) could not be completed. Available information is still displayed.`
-        );
-      }
-
-      $('refreshButton').disabled = false;
-      $('refreshButton').textContent = '↻ Refresh';
-    }
-
-    async function loadAdminIdentity() {
-      try {
-        const result = await apiGet('/auth/me');
-
-        if (result.admin?.email) {
-          $('adminEmail').textContent = result.admin.email;
+          if (items) {
+            setValue("totalPublications", items.length);
+            setValue(
+              "publishedPublications",
+              `Published: ${countPublished(items)}`,
+            );
+            recentCollections.push({ label: "Publication", items });
+          } else {
+            setValue("totalPublications", "—");
+            setValue("publishedPublications", "Published: —");
+          }
+        } else {
+          setValue("totalPublications", "—");
+          setValue("publishedPublications", "Published: —");
         }
-      } catch (error) {
-        console.error('Unable to load admin identity:', error);
+
+        if (writingResult.status === "fulfilled") {
+          const items = findArray(writingResult.value, [
+            "articles",
+            "writing",
+            "items",
+          ]);
+
+          if (items) {
+            setValue("totalWriting", items.length);
+            setValue("publishedWriting", `Published: ${countPublished(items)}`);
+            recentCollections.push({ label: "Writing", items });
+          } else {
+            setValue("totalWriting", "—");
+            setValue("publishedWriting", "Published: —");
+          }
+        } else {
+          setValue("totalWriting", "—");
+          setValue("publishedWriting", "Published: —");
+        }
+
+        if (messagesResult.status === "fulfilled") {
+          const value =
+            messagesResult.value.unread_count ??
+            messagesResult.value.unreadCount ??
+            messagesResult.value.count;
+
+          if (Number.isFinite(Number(value))) {
+            setValue("unreadMessages", Number(value));
+
+            if (Number(value) > 0) {
+              $("messageBadge").textContent = Number(value);
+              $("messageBadge").classList.remove("hidden");
+            } else {
+              $("messageBadge").classList.add("hidden");
+            }
+          } else {
+            setValue("unreadMessages", "—");
+          }
+        } else {
+          setValue("unreadMessages", "—");
+          $("messageBadge").classList.add("hidden");
+        }
+
+        if (sectionsResult.status === "fulfilled") {
+          const sections = findArray(sectionsResult.value, [
+            "sections",
+            "items",
+          ]);
+
+          setValue("totalSections", sections ? sections.length : "—");
+        } else {
+          setValue("totalSections", "—");
+        }
+
+        renderRecentContent(recentCollections);
+
+        const failedCount = results.filter(
+          (result) => result.status === "rejected",
+        ).length;
+
+        if (failedCount > 0) {
+          showNotice(
+            `${failedCount} dashboard data request(s) could not be completed. Available information is still displayed.`,
+          );
+        }
+
+        $("refreshButton").disabled = false;
+        $("refreshButton").textContent = "↻ Refresh";
       }
-    }
 
-    $('refreshButton').addEventListener('click', loadDashboard);
+      async function loadAdminIdentity() {
+        try {
+          const result = await apiGet("/auth/me");
 
-    $('themeToggle').addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
+          if (result.admin?.email) {
+            $("adminEmail").textContent = result.admin.email;
+          }
+        } catch (error) {
+          console.error("Unable to load admin identity:", error);
+        }
+      }
 
-      try {
-        localStorage.setItem(
-          'lex-portfolio-theme',
-          isDark ? 'dark' : 'light'
-        );
-      } catch {}
+      $("refreshButton").addEventListener("click", loadDashboard);
 
-      $('themeLabel').textContent = isDark ? 'Light mode' : 'Dark mode';
-    });
+      $("themeToggle").addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
 
-    $('themeLabel').textContent =
-      document.documentElement.classList.contains('dark')
-        ? 'Light mode'
-        : 'Dark mode';
+        try {
+          localStorage.setItem(
+            "lex-portfolio-theme",
+            isDark ? "dark" : "light",
+          );
+        } catch {}
 
-    const sidebar = $('sidebar');
-    const overlay = $('mobileOverlay');
+        $("themeLabel").textContent = isDark ? "Light mode" : "Dark mode";
+      });
 
-    $('menuButton').addEventListener('click', () => {
-      sidebar.classList.add('open');
-      overlay.classList.add('show');
-    });
+      $("themeLabel").textContent = document.documentElement.classList.contains(
+        "dark",
+      )
+        ? "Light mode"
+        : "Dark mode";
 
-    overlay.addEventListener('click', () => {
-      sidebar.classList.remove('open');
-      overlay.classList.remove('show');
-    });
+      const sidebar = $("sidebar");
+      const overlay = $("mobileOverlay");
 
-    loadAdminIdentity();
-    loadDashboard();
-  </script>
+      $("menuButton").addEventListener("click", () => {
+        sidebar.classList.add("open");
+        overlay.classList.add("show");
+      });
 
-  <script src="../assets/js/admin-session.js"></script>
+      overlay.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+      });
 
-</body>
+      loadAdminIdentity();
+      loadDashboard();
+    </script>
+
+    <script src="../assets/js/admin-session.js"></script>
+  </body>
 </html>

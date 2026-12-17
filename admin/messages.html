@@ -1,807 +1,901 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F8F7F3">
-  <title>Messages | Legal Portfolio Admin</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8F7F3" />
+    <title>Messages | Legal Portfolio Admin</title>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            heading: ['Playfair Display', 'serif'],
-            body: ['DM Sans', 'sans-serif']
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              heading: ["Playfair Display", "serif"],
+              body: ["DM Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (() => {
+        try {
+          if (localStorage.getItem("lex-portfolio-theme") === "dark") {
+            document.documentElement.classList.add("dark");
           }
+        } catch {}
+      })();
+    </script>
+
+    <script>
+      window.PORTFOLIO_API_BASE_URL =
+        "https://law-portfolio-sufian.onrender.com/api";
+    </script>
+
+    <style>
+      :root {
+        color-scheme: light;
+        --background: #f8f7f3;
+        --surface: #ffffff;
+        --text: #292929;
+        --muted: #77736f;
+        --accent: #783d45;
+        --border: #e8e4de;
+      }
+
+      html.dark {
+        color-scheme: dark;
+        --background: #171717;
+        --surface: #222222;
+        --text: #f1eee9;
+        --muted: #aaa49d;
+        --accent: #c18a91;
+        --border: #373331;
+      }
+
+      body {
+        background: var(--background);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .surface {
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+      .accent {
+        color: var(--accent);
+      }
+
+      .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 13px;
+        border-radius: 7px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .sidebar-link:hover,
+      .sidebar-link.active {
+        background: var(--background);
+        color: var(--accent);
+      }
+
+      .sidebar-link.active {
+        font-weight: 700;
+      }
+
+      .small-button {
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 9px 13px;
+        font-size: 12px;
+        font-weight: 600;
+        transition: 0.2s;
+      }
+
+      .small-button:hover:not(:disabled) {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .small-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .danger-button {
+        color: #a43f3f;
+        border: 1px solid rgba(164, 63, 63, 0.3);
+        border-radius: 7px;
+        padding: 9px 13px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .danger-button:hover {
+        background: rgba(164, 63, 63, 0.08);
+      }
+
+      .field {
+        width: 100%;
+        background: var(--background);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 10px 12px;
+        outline: none;
+      }
+
+      .field:focus {
+        border-color: var(--accent);
+      }
+
+      .filter-button {
+        padding: 8px 13px;
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .filter-button.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: white;
+      }
+
+      .message-item {
+        width: 100%;
+        text-align: left;
+        padding: 17px;
+        border-bottom: 1px solid var(--border);
+        transition: background 0.15s;
+      }
+
+      .message-item:hover {
+        background: var(--background);
+      }
+
+      .message-item.selected {
+        background: var(--background);
+        box-shadow: inset 3px 0 var(--accent);
+      }
+
+      .message-item.unread .message-name {
+        font-weight: 700;
+      }
+
+      .message-dot {
+        width: 7px;
+        height: 7px;
+        background: var(--accent);
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .notice {
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        font-size: 13px;
+      }
+
+      .notice.error {
+        color: #a43f3f;
+        border-color: rgba(164, 63, 63, 0.35);
+      }
+
+      .mobile-overlay {
+        display: none;
+      }
+
+      @media (max-width: 767px) {
+        .sidebar {
+          position: fixed;
+          z-index: 50;
+          inset: 0 auto 0 0;
+          width: 260px;
+          transform: translateX(-100%);
+          transition: transform 0.25s;
+        }
+
+        .sidebar.open {
+          transform: translateX(0);
+        }
+
+        .mobile-overlay.show {
+          display: block;
+          position: fixed;
+          inset: 0;
+          z-index: 40;
+          background: rgba(0, 0, 0, 0.4);
         }
       }
-    };
-  </script>
+    </style>
+  </head>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <body class="min-h-screen">
+    <div id="mobileOverlay" class="mobile-overlay"></div>
 
-  <script>
-    (() => {
-      try {
-        if (localStorage.getItem('lex-portfolio-theme') === 'dark') {
-          document.documentElement.classList.add('dark');
-        }
-      } catch {}
-    })();
-  </script>
-
-  <script>
-    window.PORTFOLIO_API_BASE_URL = 'http://localhost:5000/api';
-  </script>
-
-  <style>
-    :root {
-      color-scheme: light;
-      --background: #F8F7F3;
-      --surface: #FFFFFF;
-      --text: #292929;
-      --muted: #77736F;
-      --accent: #783D45;
-      --border: #E8E4DE;
-    }
-
-    html.dark {
-      color-scheme: dark;
-      --background: #171717;
-      --surface: #222222;
-      --text: #F1EEE9;
-      --muted: #AAA49D;
-      --accent: #C18A91;
-      --border: #373331;
-    }
-
-    body {
-      background: var(--background);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-    }
-
-    .surface {
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    .muted { color: var(--muted); }
-    .accent { color: var(--accent); }
-
-    .sidebar-link {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 13px;
-      border-radius: 7px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .sidebar-link:hover,
-    .sidebar-link.active {
-      background: var(--background);
-      color: var(--accent);
-    }
-
-    .sidebar-link.active {
-      font-weight: 700;
-    }
-
-    .small-button {
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 9px 13px;
-      font-size: 12px;
-      font-weight: 600;
-      transition: .2s;
-    }
-
-    .small-button:hover:not(:disabled) {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .small-button:disabled {
-      opacity: .5;
-      cursor: not-allowed;
-    }
-
-    .danger-button {
-      color: #A43F3F;
-      border: 1px solid rgba(164,63,63,.3);
-      border-radius: 7px;
-      padding: 9px 13px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .danger-button:hover {
-      background: rgba(164,63,63,.08);
-    }
-
-    .field {
-      width: 100%;
-      background: var(--background);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 10px 12px;
-      outline: none;
-    }
-
-    .field:focus {
-      border-color: var(--accent);
-    }
-
-    .filter-button {
-      padding: 8px 13px;
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .filter-button.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: white;
-    }
-
-    .message-item {
-      width: 100%;
-      text-align: left;
-      padding: 17px;
-      border-bottom: 1px solid var(--border);
-      transition: background .15s;
-    }
-
-    .message-item:hover {
-      background: var(--background);
-    }
-
-    .message-item.selected {
-      background: var(--background);
-      box-shadow: inset 3px 0 var(--accent);
-    }
-
-    .message-item.unread .message-name {
-      font-weight: 700;
-    }
-
-    .message-dot {
-      width: 7px;
-      height: 7px;
-      background: var(--accent);
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .notice {
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-size: 13px;
-    }
-
-    .notice.error {
-      color: #A43F3F;
-      border-color: rgba(164,63,63,.35);
-    }
-
-    .mobile-overlay {
-      display: none;
-    }
-
-    @media(max-width: 767px) {
-      .sidebar {
-        position: fixed;
-        z-index: 50;
-        inset: 0 auto 0 0;
-        width: 260px;
-        transform: translateX(-100%);
-        transition: transform .25s;
-      }
-
-      .sidebar.open {
-        transform: translateX(0);
-      }
-
-      .mobile-overlay.show {
-        display: block;
-        position: fixed;
-        inset: 0;
-        z-index: 40;
-        background: rgba(0,0,0,.4);
-      }
-    }
-  </style>
-</head>
-
-<body class="min-h-screen">
-
-  <div id="mobileOverlay" class="mobile-overlay"></div>
-
-  <div class="min-h-screen flex">
-
-    <!-- Sidebar -->
-    <aside id="sidebar" class="sidebar surface w-64 shrink-0 min-h-screen flex flex-col">
-
-      <div class="px-6 py-7 border-b" style="border-color:var(--border)">
-        <a href="../index.html" class="font-heading text-xl font-semibold">
-          Legal Portfolio<span class="accent">.</span>
-        </a>
-        <p class="muted text-[10px] uppercase tracking-[.18em] mt-2">
-          Administration
-        </p>
-      </div>
-
-      <nav class="p-4 flex-1">
-        <p class="muted text-[10px] font-bold uppercase tracking-[.16em] px-3 mb-3">
-          Workspace
-        </p>
-
-        <div class="space-y-1">
-          <a href="dashboard.html" class="sidebar-link">▦ Overview</a>
-          <a href="content.html" class="sidebar-link">▤ Website Content</a>
-          <a href="cases.html" class="sidebar-link">§ Case Reviews</a>
-          <a href="publications.html" class="sidebar-link">▧ Publications</a>
-          <a href="writing.html" class="sidebar-link">✎ Writing</a>
-          <a href="messages.html" class="sidebar-link active">✉ Messages</a>
+    <div class="min-h-screen flex">
+      <!-- Sidebar -->
+      <aside
+        id="sidebar"
+        class="sidebar surface w-64 shrink-0 min-h-screen flex flex-col"
+      >
+        <div class="px-6 py-7 border-b" style="border-color: var(--border)">
+          <a href="../index.html" class="font-heading text-xl font-semibold">
+            Legal Portfolio<span class="accent">.</span>
+          </a>
+          <p class="muted text-[10px] uppercase tracking-[.18em] mt-2">
+            Administration
+          </p>
         </div>
 
-        <p class="muted text-[10px] font-bold uppercase tracking-[.16em] px-3 mt-8 mb-3">
-          Insights
-        </p>
+        <nav class="p-4 flex-1">
+          <p
+            class="muted text-[10px] font-bold uppercase tracking-[.16em] px-3 mb-3"
+          >
+            Workspace
+          </p>
 
-        <a href="analytics.html" class="sidebar-link">▥ Analytics</a>
-      </nav>
+          <div class="space-y-1">
+            <a href="dashboard.html" class="sidebar-link">▦ Overview</a>
+            <a href="content.html" class="sidebar-link">▤ Website Content</a>
+            <a href="cases.html" class="sidebar-link">§ Case Reviews</a>
+            <a href="publications.html" class="sidebar-link">▧ Publications</a>
+            <a href="writing.html" class="sidebar-link">✎ Writing</a>
+            <a href="messages.html" class="sidebar-link active">✉ Messages</a>
+          </div>
 
-      <div class="p-4 border-t" style="border-color:var(--border)">
-        <a href="../index.html" target="_blank" rel="noopener noreferrer" class="sidebar-link">
-          ↗ View Website
-        </a>
+          <p
+            class="muted text-[10px] font-bold uppercase tracking-[.16em] px-3 mt-8 mb-3"
+          >
+            Insights
+          </p>
 
-        <button type="button" data-admin-logout class="sidebar-link w-full text-left">
-          ⇥ Sign Out
-        </button>
-      </div>
-    </aside>
+          <a href="analytics.html" class="sidebar-link">▥ Analytics</a>
+        </nav>
 
-    <!-- Main -->
-    <main class="min-w-0 flex-1">
+        <div class="p-4 border-t" style="border-color: var(--border)">
+          <a
+            href="../index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sidebar-link"
+          >
+            ↗ View Website
+          </a>
 
-      <header class="surface border-t-0 border-x-0 px-5 md:px-9 py-5 flex justify-between items-center gap-4">
-        <div class="flex items-center gap-3">
-          <button id="menuButton" type="button" class="small-button md:hidden" aria-label="Open navigation">
-            ☰
+          <button
+            type="button"
+            data-admin-logout
+            class="sidebar-link w-full text-left"
+          >
+            ⇥ Sign Out
           </button>
-
-          <div>
-            <p class="muted text-xs">Administration / Messages</p>
-            <h1 class="font-heading text-2xl font-semibold mt-1">Contact Inbox</h1>
-          </div>
         </div>
+      </aside>
 
-        <button id="themeToggle" type="button" class="small-button">
-          <span id="themeLabel">Dark mode</span>
-        </button>
-      </header>
+      <!-- Main -->
+      <main class="min-w-0 flex-1">
+        <header
+          class="surface border-t-0 border-x-0 px-5 md:px-9 py-5 flex justify-between items-center gap-4"
+        >
+          <div class="flex items-center gap-3">
+            <button
+              id="menuButton"
+              type="button"
+              class="small-button md:hidden"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
 
-      <div class="p-5 md:p-9 max-w-7xl mx-auto">
-
-        <section class="mb-7 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-          <div>
-            <p class="accent text-xs font-bold uppercase tracking-[.18em] mb-2">
-              Visitor Communication
-            </p>
-            <h2 class="font-heading text-3xl font-semibold">
-              Messages
-            </h2>
-            <p class="muted text-sm mt-2">
-              Review and manage messages submitted through your contact form.
-            </p>
+            <div>
+              <p class="muted text-xs">Administration / Messages</p>
+              <h1 class="font-heading text-2xl font-semibold mt-1">
+                Contact Inbox
+              </h1>
+            </div>
           </div>
 
-          <div class="surface rounded-lg px-5 py-3">
-            <p class="muted text-[10px] uppercase tracking-wider font-bold">
-              Unread Messages
-            </p>
-            <p id="unreadCount" class="font-heading text-3xl font-semibold mt-1">—</p>
-          </div>
-        </section>
+          <button id="themeToggle" type="button" class="small-button">
+            <span id="themeLabel">Dark mode</span>
+          </button>
+        </header>
 
-        <div id="pageNotice" class="hidden notice mb-5" role="status" aria-live="polite"></div>
-
-        <section class="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] gap-5">
-
-          <!-- Inbox list -->
-          <div class="surface rounded-xl overflow-hidden">
-
-            <div class="p-4 border-b space-y-4" style="border-color:var(--border)">
-              <div class="flex justify-between items-center gap-2">
-                <h3 class="font-semibold text-sm">Inbox</h3>
-                <button id="refreshButton" type="button" class="small-button">
-                  ↻ Refresh
-                </button>
-              </div>
-
-              <input
-                id="searchInput"
-                type="search"
-                class="field text-sm"
-                placeholder="Search name, email or subject..."
+        <div class="p-5 md:p-9 max-w-7xl mx-auto">
+          <section
+            class="mb-7 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4"
+          >
+            <div>
+              <p
+                class="accent text-xs font-bold uppercase tracking-[.18em] mb-2"
               >
-
-              <div class="flex flex-wrap gap-2">
-                <button class="filter-button active" data-filter="all" type="button">All</button>
-                <button class="filter-button" data-filter="unread" type="button">Unread</button>
-                <button class="filter-button" data-filter="read" type="button">Read</button>
-              </div>
-            </div>
-
-            <div id="messageList" class="max-h-[650px] overflow-y-auto">
-              <div class="p-8 text-center muted text-sm">Loading messages...</div>
-            </div>
-
-            <div id="listFooter" class="px-4 py-3 border-t muted text-xs" style="border-color:var(--border)">
-              Messages
-            </div>
-
-          </div>
-
-          <!-- Message details -->
-          <div class="surface rounded-xl overflow-hidden min-h-[440px]">
-
-            <div id="emptyState" class="h-full min-h-[440px] flex flex-col items-center justify-center text-center p-8">
-              <div class="text-3xl muted mb-4">✉</div>
-              <h3 class="font-heading text-xl font-semibold">Select a message</h3>
-              <p class="muted text-sm mt-2 max-w-sm">
-                Choose a message from your inbox to read its full details.
+                Visitor Communication
+              </p>
+              <h2 class="font-heading text-3xl font-semibold">Messages</h2>
+              <p class="muted text-sm mt-2">
+                Review and manage messages submitted through your contact form.
               </p>
             </div>
 
-            <div id="messageDetails" class="hidden">
+            <div class="surface rounded-lg px-5 py-3">
+              <p class="muted text-[10px] uppercase tracking-wider font-bold">
+                Unread Messages
+              </p>
+              <p
+                id="unreadCount"
+                class="font-heading text-3xl font-semibold mt-1"
+              >
+                —
+              </p>
+            </div>
+          </section>
 
-              <div class="p-5 md:p-7 border-b" style="border-color:var(--border)">
-                <div class="flex flex-col sm:flex-row sm:justify-between gap-4">
-                  <div class="min-w-0">
-                    <p id="detailDate" class="muted text-xs mb-3"></p>
-                    <h2 id="detailSubject" class="font-heading text-2xl font-semibold break-words"></h2>
-                    <p id="detailSender" class="muted text-sm mt-3 break-words"></p>
-                  </div>
+          <div
+            id="pageNotice"
+            class="hidden notice mb-5"
+            role="status"
+            aria-live="polite"
+          ></div>
 
-                  <span id="detailStatus" class="self-start text-xs rounded-full px-3 py-1"></span>
+          <section
+            class="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] gap-5"
+          >
+            <!-- Inbox list -->
+            <div class="surface rounded-xl overflow-hidden">
+              <div
+                class="p-4 border-b space-y-4"
+                style="border-color: var(--border)"
+              >
+                <div class="flex justify-between items-center gap-2">
+                  <h3 class="font-semibold text-sm">Inbox</h3>
+                  <button id="refreshButton" type="button" class="small-button">
+                    ↻ Refresh
+                  </button>
+                </div>
+
+                <input
+                  id="searchInput"
+                  type="search"
+                  class="field text-sm"
+                  placeholder="Search name, email or subject..."
+                />
+
+                <div class="flex flex-wrap gap-2">
+                  <button
+                    class="filter-button active"
+                    data-filter="all"
+                    type="button"
+                  >
+                    All
+                  </button>
+                  <button
+                    class="filter-button"
+                    data-filter="unread"
+                    type="button"
+                  >
+                    Unread
+                  </button>
+                  <button
+                    class="filter-button"
+                    data-filter="read"
+                    type="button"
+                  >
+                    Read
+                  </button>
                 </div>
               </div>
 
-              <div class="p-5 md:p-7">
-                <div class="mb-7">
-                  <p class="muted text-[10px] uppercase tracking-wider font-bold mb-2">
-                    Message
-                  </p>
-                  <p id="detailMessage" class="text-sm leading-7 whitespace-pre-wrap break-words"></p>
-                </div>
-
-                <div class="flex flex-wrap gap-3">
-                  <a id="replyLink" href="#" class="small-button inline-flex items-center">
-                    Reply by Email
-                  </a>
-
-                  <button id="toggleReadButton" type="button" class="small-button">
-                    Mark as Read
-                  </button>
-
-                  <button id="deleteButton" type="button" class="danger-button">
-                    Delete Message
-                  </button>
+              <div id="messageList" class="max-h-[650px] overflow-y-auto">
+                <div class="p-8 text-center muted text-sm">
+                  Loading messages...
                 </div>
               </div>
 
+              <div
+                id="listFooter"
+                class="px-4 py-3 border-t muted text-xs"
+                style="border-color: var(--border)"
+              >
+                Messages
+              </div>
             </div>
 
-          </div>
+            <!-- Message details -->
+            <div class="surface rounded-xl overflow-hidden min-h-[440px]">
+              <div
+                id="emptyState"
+                class="h-full min-h-[440px] flex flex-col items-center justify-center text-center p-8"
+              >
+                <div class="text-3xl muted mb-4">✉</div>
+                <h3 class="font-heading text-xl font-semibold">
+                  Select a message
+                </h3>
+                <p class="muted text-sm mt-2 max-w-sm">
+                  Choose a message from your inbox to read its full details.
+                </p>
+              </div>
 
-        </section>
+              <div id="messageDetails" class="hidden">
+                <div
+                  class="p-5 md:p-7 border-b"
+                  style="border-color: var(--border)"
+                >
+                  <div
+                    class="flex flex-col sm:flex-row sm:justify-between gap-4"
+                  >
+                    <div class="min-w-0">
+                      <p id="detailDate" class="muted text-xs mb-3"></p>
+                      <h2
+                        id="detailSubject"
+                        class="font-heading text-2xl font-semibold break-words"
+                      ></h2>
+                      <p
+                        id="detailSender"
+                        class="muted text-sm mt-3 break-words"
+                      ></p>
+                    </div>
 
-        <footer class="muted text-xs text-center mt-10">
-          Legal Portfolio Administration
-        </footer>
+                    <span
+                      id="detailStatus"
+                      class="self-start text-xs rounded-full px-3 py-1"
+                    ></span>
+                  </div>
+                </div>
 
-      </div>
-    </main>
-  </div>
+                <div class="p-5 md:p-7">
+                  <div class="mb-7">
+                    <p
+                      class="muted text-[10px] uppercase tracking-wider font-bold mb-2"
+                    >
+                      Message
+                    </p>
+                    <p
+                      id="detailMessage"
+                      class="text-sm leading-7 whitespace-pre-wrap break-words"
+                    ></p>
+                  </div>
 
-  <script>
-    const API_BASE_URL = window.PORTFOLIO_API_BASE_URL;
-    const $ = id => document.getElementById(id);
+                  <div class="flex flex-wrap gap-3">
+                    <a
+                      id="replyLink"
+                      href="#"
+                      class="small-button inline-flex items-center"
+                    >
+                      Reply by Email
+                    </a>
 
-    let messages = [];
-    let selectedMessageId = null;
-    let currentFilter = 'all';
+                    <button
+                      id="toggleReadButton"
+                      type="button"
+                      class="small-button"
+                    >
+                      Mark as Read
+                    </button>
 
-    function showNotice(message, isError = false) {
-      const element = $('pageNotice');
+                    <button
+                      id="deleteButton"
+                      type="button"
+                      class="danger-button"
+                    >
+                      Delete Message
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
 
-      element.textContent = message;
-      element.className = `notice mb-5${isError ? ' error' : ''}`;
-    }
+          <footer class="muted text-xs text-center mt-10">
+            Legal Portfolio Administration
+          </footer>
+        </div>
+      </main>
+    </div>
 
-    function hideNotice() {
-      $('pageNotice').classList.add('hidden');
-    }
+    <script>
+      const API_BASE_URL = window.PORTFOLIO_API_BASE_URL;
+      const $ = (id) => document.getElementById(id);
 
-    async function apiRequest(path, options = {}) {
-      const response = await fetch(`${API_BASE_URL}${path}`, {
-        ...options,
-        credentials: 'include',
-        headers: {
-          Accept: 'application/json',
-          ...(options.body ? { 'Content-Type': 'application/json' } : {}),
-          ...options.headers
-        },
-        cache: 'no-store'
-      });
+      let messages = [];
+      let selectedMessageId = null;
+      let currentFilter = "all";
 
-      const result = await response.json().catch(() => ({}));
+      function showNotice(message, isError = false) {
+        const element = $("pageNotice");
 
-      if (!response.ok || result.success === false) {
-        throw new Error(result.message || `Request failed (${response.status}).`);
+        element.textContent = message;
+        element.className = `notice mb-5${isError ? " error" : ""}`;
       }
 
-      return result;
-    }
-
-    function getMessageId(message) {
-      return String(message.id);
-    }
-
-    function formatDate(value) {
-      if (!value) return 'Date unavailable';
-
-      const date = new Date(value);
-
-      if (Number.isNaN(date.getTime())) return 'Date unavailable';
-
-      return date.toLocaleString(undefined, {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit'
-      });
-    }
-
-    function isRead(message) {
-      return message.is_read === true;
-    }
-
-    function getFilteredMessages() {
-      const query = $('searchInput').value.trim().toLowerCase();
-
-      return messages.filter(message => {
-        if (currentFilter === 'unread' && isRead(message)) return false;
-        if (currentFilter === 'read' && !isRead(message)) return false;
-
-        const searchable = [
-          message.name,
-          message.email,
-          message.subject,
-          message.message
-        ].join(' ').toLowerCase();
-
-        return !query || searchable.includes(query);
-      });
-    }
-
-    function updateUnreadCount() {
-      const count = messages.filter(message => !isRead(message)).length;
-      $('unreadCount').textContent = count;
-    }
-
-    function renderMessageList() {
-      const container = $('messageList');
-      const filtered = getFilteredMessages();
-
-      container.replaceChildren();
-
-      if (!filtered.length) {
-        const empty = document.createElement('div');
-        empty.className = 'p-8 text-center muted text-sm';
-        empty.textContent = messages.length
-          ? 'No messages match this filter.'
-          : 'No messages have been received yet.';
-
-        container.appendChild(empty);
-        $('listFooter').textContent = '0 messages';
-        return;
+      function hideNotice() {
+        $("pageNotice").classList.add("hidden");
       }
 
-      filtered.forEach(message => {
-        const button = document.createElement('button');
-
-        button.type = 'button';
-        button.className = 'message-item w-full';
-
-        if (!isRead(message)) button.classList.add('unread');
-
-        if (String(message.id) === String(selectedMessageId)) {
-          button.classList.add('selected');
-        }
-
-        const top = document.createElement('div');
-        top.className = 'flex justify-between items-center gap-2';
-
-        const name = document.createElement('span');
-        name.className = 'message-name text-sm truncate';
-        name.textContent = message.name || 'Unknown sender';
-
-        const date = document.createElement('span');
-        date.className = 'muted text-[10px] shrink-0';
-        date.textContent = formatDate(message.created_at);
-
-        top.append(name, date);
-
-        const subject = document.createElement('p');
-        subject.className = 'text-xs font-semibold mt-2 truncate';
-        subject.textContent = message.subject || 'No subject';
-
-        const preview = document.createElement('p');
-        preview.className = 'muted text-xs mt-2 line-clamp-2';
-        preview.textContent = message.message || '';
-
-        button.append(top, subject, preview);
-
-        if (!isRead(message)) {
-          const dot = document.createElement('span');
-          dot.className = 'message-dot mt-3';
-          dot.setAttribute('aria-label', 'Unread');
-          button.appendChild(dot);
-        }
-
-        button.addEventListener('click', () => {
-          selectMessage(message.id);
+      async function apiRequest(path, options = {}) {
+        const response = await fetch(`${API_BASE_URL}${path}`, {
+          ...options,
+          credentials: "include",
+          headers: {
+            Accept: "application/json",
+            ...(options.body ? { "Content-Type": "application/json" } : {}),
+            ...options.headers,
+          },
+          cache: "no-store",
         });
 
-        container.appendChild(button);
-      });
+        const result = await response.json().catch(() => ({}));
 
-      $('listFooter').textContent =
-        `${filtered.length} of ${messages.length} messages`;
-    }
-
-    function selectMessage(id) {
-      const message = messages.find(
-        item => String(item.id) === String(id)
-      );
-
-      if (!message) return;
-
-      selectedMessageId = message.id;
-
-      $('emptyState').classList.add('hidden');
-      $('messageDetails').classList.remove('hidden');
-
-      $('detailDate').textContent = formatDate(message.created_at);
-      $('detailSubject').textContent = message.subject || 'No subject';
-
-      $('detailSender').textContent =
-        `${message.name || 'Unknown sender'} · ${message.email || 'No email'}`;
-
-      $('detailMessage').textContent = message.message || '';
-
-      $('detailStatus').textContent = isRead(message) ? 'Read' : 'Unread';
-
-      $('detailStatus').style.background = isRead(message)
-        ? 'var(--background)'
-        : 'rgba(120,61,69,.12)';
-
-      $('detailStatus').style.color = 'var(--accent)';
-
-      $('toggleReadButton').textContent = isRead(message)
-        ? 'Mark as Unread'
-        : 'Mark as Read';
-
-      const email = typeof message.email === 'string'
-        ? message.email.trim()
-        : '';
-
-      const replyLink = $('replyLink');
-
-      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        replyLink.href = `mailto:${email}`;
-        replyLink.classList.remove('opacity-50', 'pointer-events-none');
-      } else {
-        replyLink.href = '#';
-        replyLink.classList.add('opacity-50', 'pointer-events-none');
-      }
-
-      $('toggleReadButton').disabled = false;
-      $('deleteButton').disabled = false;
-
-      renderMessageList();
-    }
-
-    async function loadMessages() {
-      hideNotice();
-      $('refreshButton').disabled = true;
-      $('refreshButton').textContent = 'Loading...';
-
-      try {
-        const result = await apiRequest('/contact/admin/all');
-
-        if (!Array.isArray(result.messages)) {
-          throw new Error('Unexpected messages API response.');
+        if (!response.ok || result.success === false) {
+          throw new Error(
+            result.message || `Request failed (${response.status}).`,
+          );
         }
 
-        messages = result.messages;
+        return result;
+      }
 
-        updateUnreadCount();
+      function getMessageId(message) {
+        return String(message.id);
+      }
+
+      function formatDate(value) {
+        if (!value) return "Date unavailable";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return "Date unavailable";
+
+        return date.toLocaleString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+        });
+      }
+
+      function isRead(message) {
+        return message.is_read === true;
+      }
+
+      function getFilteredMessages() {
+        const query = $("searchInput").value.trim().toLowerCase();
+
+        return messages.filter((message) => {
+          if (currentFilter === "unread" && isRead(message)) return false;
+          if (currentFilter === "read" && !isRead(message)) return false;
+
+          const searchable = [
+            message.name,
+            message.email,
+            message.subject,
+            message.message,
+          ]
+            .join(" ")
+            .toLowerCase();
+
+          return !query || searchable.includes(query);
+        });
+      }
+
+      function updateUnreadCount() {
+        const count = messages.filter((message) => !isRead(message)).length;
+        $("unreadCount").textContent = count;
+      }
+
+      function renderMessageList() {
+        const container = $("messageList");
+        const filtered = getFilteredMessages();
+
+        container.replaceChildren();
+
+        if (!filtered.length) {
+          const empty = document.createElement("div");
+          empty.className = "p-8 text-center muted text-sm";
+          empty.textContent = messages.length
+            ? "No messages match this filter."
+            : "No messages have been received yet.";
+
+          container.appendChild(empty);
+          $("listFooter").textContent = "0 messages";
+          return;
+        }
+
+        filtered.forEach((message) => {
+          const button = document.createElement("button");
+
+          button.type = "button";
+          button.className = "message-item w-full";
+
+          if (!isRead(message)) button.classList.add("unread");
+
+          if (String(message.id) === String(selectedMessageId)) {
+            button.classList.add("selected");
+          }
+
+          const top = document.createElement("div");
+          top.className = "flex justify-between items-center gap-2";
+
+          const name = document.createElement("span");
+          name.className = "message-name text-sm truncate";
+          name.textContent = message.name || "Unknown sender";
+
+          const date = document.createElement("span");
+          date.className = "muted text-[10px] shrink-0";
+          date.textContent = formatDate(message.created_at);
+
+          top.append(name, date);
+
+          const subject = document.createElement("p");
+          subject.className = "text-xs font-semibold mt-2 truncate";
+          subject.textContent = message.subject || "No subject";
+
+          const preview = document.createElement("p");
+          preview.className = "muted text-xs mt-2 line-clamp-2";
+          preview.textContent = message.message || "";
+
+          button.append(top, subject, preview);
+
+          if (!isRead(message)) {
+            const dot = document.createElement("span");
+            dot.className = "message-dot mt-3";
+            dot.setAttribute("aria-label", "Unread");
+            button.appendChild(dot);
+          }
+
+          button.addEventListener("click", () => {
+            selectMessage(message.id);
+          });
+
+          container.appendChild(button);
+        });
+
+        $("listFooter").textContent =
+          `${filtered.length} of ${messages.length} messages`;
+      }
+
+      function selectMessage(id) {
+        const message = messages.find((item) => String(item.id) === String(id));
+
+        if (!message) return;
+
+        selectedMessageId = message.id;
+
+        $("emptyState").classList.add("hidden");
+        $("messageDetails").classList.remove("hidden");
+
+        $("detailDate").textContent = formatDate(message.created_at);
+        $("detailSubject").textContent = message.subject || "No subject";
+
+        $("detailSender").textContent =
+          `${message.name || "Unknown sender"} · ${message.email || "No email"}`;
+
+        $("detailMessage").textContent = message.message || "";
+
+        $("detailStatus").textContent = isRead(message) ? "Read" : "Unread";
+
+        $("detailStatus").style.background = isRead(message)
+          ? "var(--background)"
+          : "rgba(120,61,69,.12)";
+
+        $("detailStatus").style.color = "var(--accent)";
+
+        $("toggleReadButton").textContent = isRead(message)
+          ? "Mark as Unread"
+          : "Mark as Read";
+
+        const email =
+          typeof message.email === "string" ? message.email.trim() : "";
+
+        const replyLink = $("replyLink");
+
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          replyLink.href = `mailto:${email}`;
+          replyLink.classList.remove("opacity-50", "pointer-events-none");
+        } else {
+          replyLink.href = "#";
+          replyLink.classList.add("opacity-50", "pointer-events-none");
+        }
+
+        $("toggleReadButton").disabled = false;
+        $("deleteButton").disabled = false;
+
         renderMessageList();
+      }
 
-        if (selectedMessageId !== null) {
-          const stillExists = messages.some(
-            item => String(item.id) === String(selectedMessageId)
+      async function loadMessages() {
+        hideNotice();
+        $("refreshButton").disabled = true;
+        $("refreshButton").textContent = "Loading...";
+
+        try {
+          const result = await apiRequest("/contact/admin/all");
+
+          if (!Array.isArray(result.messages)) {
+            throw new Error("Unexpected messages API response.");
+          }
+
+          messages = result.messages;
+
+          updateUnreadCount();
+          renderMessageList();
+
+          if (selectedMessageId !== null) {
+            const stillExists = messages.some(
+              (item) => String(item.id) === String(selectedMessageId),
+            );
+
+            if (stillExists) {
+              selectMessage(selectedMessageId);
+            } else {
+              selectedMessageId = null;
+              $("messageDetails").classList.add("hidden");
+              $("emptyState").classList.remove("hidden");
+            }
+          }
+        } catch (error) {
+          console.error("Loading messages failed:", error);
+          showNotice(error.message || "Unable to load messages.", true);
+        } finally {
+          $("refreshButton").disabled = false;
+          $("refreshButton").textContent = "↻ Refresh";
+        }
+      }
+
+      async function toggleReadStatus() {
+        const message = messages.find(
+          (item) => String(item.id) === String(selectedMessageId),
+        );
+
+        if (!message) return;
+
+        const nextStatus = !isRead(message);
+
+        $("toggleReadButton").disabled = true;
+
+        try {
+          await apiRequest(
+            `/contact/admin/${encodeURIComponent(message.id)}/read`,
+            {
+              method: "PATCH",
+              body: JSON.stringify({ is_read: nextStatus }),
+            },
           );
 
-          if (stillExists) {
-            selectMessage(selectedMessageId);
-          } else {
-            selectedMessageId = null;
-            $('messageDetails').classList.add('hidden');
-            $('emptyState').classList.remove('hidden');
-          }
+          message.is_read = nextStatus;
+
+          updateUnreadCount();
+          renderMessageList();
+          selectMessage(message.id);
+
+          showNotice(
+            nextStatus
+              ? "Message marked as read."
+              : "Message marked as unread.",
+          );
+        } catch (error) {
+          showNotice(error.message || "Unable to update message.", true);
+        } finally {
+          $("toggleReadButton").disabled = false;
         }
-
-      } catch (error) {
-        console.error('Loading messages failed:', error);
-        showNotice(error.message || 'Unable to load messages.', true);
-      } finally {
-        $('refreshButton').disabled = false;
-        $('refreshButton').textContent = '↻ Refresh';
       }
-    }
 
-    async function toggleReadStatus() {
-      const message = messages.find(
-        item => String(item.id) === String(selectedMessageId)
-      );
-
-      if (!message) return;
-
-      const nextStatus = !isRead(message);
-
-      $('toggleReadButton').disabled = true;
-
-      try {
-        await apiRequest(
-          `/contact/admin/${encodeURIComponent(message.id)}/read`,
-          {
-            method: 'PATCH',
-            body: JSON.stringify({ is_read: nextStatus })
-          }
+      async function deleteMessage() {
+        const message = messages.find(
+          (item) => String(item.id) === String(selectedMessageId),
         );
 
-        message.is_read = nextStatus;
+        if (!message) return;
 
-        updateUnreadCount();
-        renderMessageList();
-        selectMessage(message.id);
-
-        showNotice(
-          nextStatus ? 'Message marked as read.' : 'Message marked as unread.'
+        const confirmed = window.confirm(
+          "Are you sure you want to permanently delete this message?",
         );
 
-      } catch (error) {
-        showNotice(error.message || 'Unable to update message.', true);
-      } finally {
-        $('toggleReadButton').disabled = false;
+        if (!confirmed) return;
+
+        $("deleteButton").disabled = true;
+
+        try {
+          await apiRequest(`/contact/admin/${encodeURIComponent(message.id)}`, {
+            method: "DELETE",
+          });
+
+          messages = messages.filter(
+            (item) => String(item.id) !== String(message.id),
+          );
+
+          selectedMessageId = null;
+
+          $("messageDetails").classList.add("hidden");
+          $("emptyState").classList.remove("hidden");
+
+          updateUnreadCount();
+          renderMessageList();
+
+          showNotice("Message deleted successfully.");
+        } catch (error) {
+          showNotice(error.message || "Unable to delete message.", true);
+        } finally {
+          $("deleteButton").disabled = false;
+        }
       }
-    }
 
-    async function deleteMessage() {
-      const message = messages.find(
-        item => String(item.id) === String(selectedMessageId)
-      );
+      $("toggleReadButton").addEventListener("click", toggleReadStatus);
+      $("deleteButton").addEventListener("click", deleteMessage);
+      $("refreshButton").addEventListener("click", loadMessages);
 
-      if (!message) return;
+      $("searchInput").addEventListener("input", renderMessageList);
 
-      const confirmed = window.confirm(
-        'Are you sure you want to permanently delete this message?'
-      );
+      document.querySelectorAll("[data-filter]").forEach((button) => {
+        button.addEventListener("click", () => {
+          currentFilter = button.dataset.filter;
 
-      if (!confirmed) return;
+          document.querySelectorAll("[data-filter]").forEach((item) => {
+            item.classList.toggle("active", item === button);
+          });
 
-      $('deleteButton').disabled = true;
-
-      try {
-        await apiRequest(
-          `/contact/admin/${encodeURIComponent(message.id)}`,
-          { method: 'DELETE' }
-        );
-
-        messages = messages.filter(
-          item => String(item.id) !== String(message.id)
-        );
-
-        selectedMessageId = null;
-
-        $('messageDetails').classList.add('hidden');
-        $('emptyState').classList.remove('hidden');
-
-        updateUnreadCount();
-        renderMessageList();
-
-        showNotice('Message deleted successfully.');
-
-      } catch (error) {
-        showNotice(error.message || 'Unable to delete message.', true);
-      } finally {
-        $('deleteButton').disabled = false;
-      }
-    }
-
-    $('toggleReadButton').addEventListener('click', toggleReadStatus);
-    $('deleteButton').addEventListener('click', deleteMessage);
-    $('refreshButton').addEventListener('click', loadMessages);
-
-    $('searchInput').addEventListener('input', renderMessageList);
-
-    document.querySelectorAll('[data-filter]').forEach(button => {
-      button.addEventListener('click', () => {
-        currentFilter = button.dataset.filter;
-
-        document.querySelectorAll('[data-filter]').forEach(item => {
-          item.classList.toggle('active', item === button);
+          renderMessageList();
         });
-
-        renderMessageList();
       });
-    });
 
-    $('themeToggle').addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
+      $("themeToggle").addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
 
-      try {
-        localStorage.setItem(
-          'lex-portfolio-theme',
-          isDark ? 'dark' : 'light'
-        );
-      } catch {}
+        try {
+          localStorage.setItem(
+            "lex-portfolio-theme",
+            isDark ? "dark" : "light",
+          );
+        } catch {}
 
-      $('themeLabel').textContent = isDark ? 'Light mode' : 'Dark mode';
-    });
+        $("themeLabel").textContent = isDark ? "Light mode" : "Dark mode";
+      });
 
-    $('themeLabel').textContent =
-      document.documentElement.classList.contains('dark')
-        ? 'Light mode'
-        : 'Dark mode';
+      $("themeLabel").textContent = document.documentElement.classList.contains(
+        "dark",
+      )
+        ? "Light mode"
+        : "Dark mode";
 
-    const sidebar = $('sidebar');
-    const overlay = $('mobileOverlay');
+      const sidebar = $("sidebar");
+      const overlay = $("mobileOverlay");
 
-    $('menuButton').addEventListener('click', () => {
-      sidebar.classList.add('open');
-      overlay.classList.add('show');
-    });
+      $("menuButton").addEventListener("click", () => {
+        sidebar.classList.add("open");
+        overlay.classList.add("show");
+      });
 
-    overlay.addEventListener('click', () => {
-      sidebar.classList.remove('open');
-      overlay.classList.remove('show');
-    });
+      overlay.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+      });
 
-    loadMessages();
-  </script>
+      loadMessages();
+    </script>
 
-  <script src="../assets/js/admin-session.js"></script>
-
-</body>
+    <script src="../assets/js/admin-session.js"></script>
+  </body>
 </html>

@@ -14,7 +14,7 @@
   'use strict';
 
   // Replace with your Render backend URL before deployment.
-  const API_BASE_URL = 'http://localhost:5000/api';
+  const API_BASE_URL = 'https://law-portfolio-sufian.onrender.com/api';
 
   const SECTION_NAMES = [
     'home',
