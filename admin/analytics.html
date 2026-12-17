@@ -651,41 +651,44 @@
               </h3>
 
               <p class="mt-2 text-xs leading-6 text-muted">
-                The planned analytics system will collect IP addresses and
-                technical information to understand website traffic and protect
-                the service. IP addresses will be retained for a maximum of 180
-                days, then deleted through the backend's retention-cleanup
-                process. Approximate geolocation may be derived from IP
-                addresses and should not be treated as an exact physical
-                location.
+                The website's analytics system records visitor IP addresses,
+                session-based visitor identifiers, visited pages, referral
+                information, browser details, device type and operating system.
+                This information is used for website traffic analysis, security
+                and service improvement. Country and city data are not currently
+                collected. No automatic 180-day IP deletion process is currently
+                implemented.
               </p>
 
               <div class="mt-4 grid gap-3 sm:grid-cols-3">
                 <div class="rounded-lg soft-bg p-3">
                   <p class="text-[10px] uppercase tracking-wider text-muted">
-                    IP Retention
+                    IP Collection
                   </p>
-                  <p class="mt-1 text-sm font-semibold">180 Days</p>
+                  <p class="mt-1 text-sm font-semibold">Enabled</p>
                 </div>
+
                 <div class="rounded-lg soft-bg p-3">
                   <p class="text-[10px] uppercase tracking-wider text-muted">
-                    Access
+                    Dashboard Access
                   </p>
                   <p class="mt-1 text-sm font-semibold">Administrator Only</p>
                 </div>
+
                 <div class="rounded-lg soft-bg p-3">
                   <p class="text-[10px] uppercase tracking-wider text-muted">
-                    Location
+                    Geolocation
                   </p>
-                  <p class="mt-1 text-sm font-semibold">Approximate</p>
+                  <p class="mt-1 text-sm font-semibold">Not Collected</p>
                 </div>
               </div>
 
               <p class="mt-4 text-[10px] leading-5 text-muted">
-                Actual collection, retention and deletion behaviour will depend
-                on the implemented backend and hosting availability. The public
-                Privacy Policy must explain these practices before tracking is
-                enabled.
+                Visitor identifiers are stored in session storage in the
+                visitor's browser. IP addresses and other analytics records
+                remain subject to the database and hosting provider's retention
+                practices. No automatic deletion schedule is currently
+                configured.
               </p>
             </div>
           </div>
