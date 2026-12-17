@@ -1,802 +1,413 @@
 <!doctype html>
-<html lang="en" data-theme="light" class="scroll-smooth scroll-pt-24">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <meta
       name="description"
-      content="Academic portfolio of a Legal Researcher and Writer. Explore legal research, case reviews, publications and academic interests."
+      content="The personal legal portfolio of MD. Abu Sufian Talukdar — Legal Researcher, Law Student and Writer."
     />
-    <meta name="author" content="Md. Abu Sufian Talukdar" />
-    <link rel="shortcut icon" href="./assets/fevicon.png" type="image/x-icon">
-    <link rel="stylesheet" href="./Styles/style.css">
+    <meta name="author" content="MD. Abu Sufian Talukdar" />
+    <meta name="theme-color" content="#101c2c" />
 
-    <title>Abu Sufian | Legal Researcher & Writer</title>
+    <title>MD. Abu Sufian Talukdar | Legal Portfolio</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inconsolata:wght@500;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Tailwind CSS v4 Browser CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-    <!-- Custom Theme Tokens mapped to Tailwind v4 -->
-    <style type="text/tailwindcss">
-      @theme {
-        --color-bg: var(--bg);
-        --color-surface: var(--surface);
-        --color-text: var(--text);
-        --color-muted: var(--muted);
-        --color-accent: var(--accent);
-        --color-border: var(--border);
-        --color-navy: var(--navy);
-
-        --font-heading: "Playfair Display", Georgia, serif;
-        --font-body: "DM Sans", Arial, sans-serif;
-        --font-console: "Inconsolata", monospace;
-      }
-
-      :root {
-        color-scheme: light;
-        --bg: #f7f5ef;
-        --surface: #ffffff;
-        --text: #172538;
-        --muted: #687383;
-        --accent: #a88b55;
-        --border: #e5e0d5;
-        --navy: #101c2c;
-      }
-
-      [data-theme="dark"] {
-        color-scheme: dark;
-        --bg: #101c2c;
-        --surface: #19283a;
-        --text: #f5f1e8;
-        --muted: #b0bac7;
-        --accent: #c5a56b;
-        --border: #304052;
-        --navy: #f5f1e8;
-      }
-
-      @keyframes form-spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      .spinner {
-        display: inline-block;
-        width: 14px;
-        height: 14px;
-        border: 2px solid currentColor;
-        border-right-color: transparent;
-        border-radius: 50%;
-        animation: form-spin 0.7s linear infinite;
-        vertical-align: middle;
-        margin-right: 8px;
-      }
-    </style>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script src="assets/js/main.js" defer></script>
   </head>
 
-  <body
-    class="bg-bg text-text font-body leading-[1.7] transition-colors duration-200 antialiased selection:bg-accent selection:text-white"
-  >
-    <!-- NAVIGATION HEADER -->
-    <header
-      class="sticky top-0 z-50 bg-bg/95 backdrop-blur-sm border-b border-border transition-colors duration-200"
-    >
-      <nav
-        class="w-[90%] max-w-[1120px] mx-auto min-h-[72px] md:min-h-[82px] flex flex-wrap items-center justify-between py-2"
-      >
-        <!-- Brand / Logo -->
-        <a
-          href="#home"
-          class="flex items-center gap-2.5 no-underline font-bold"
-        >
-          <span
-            class="font-console text-accent text-xl sm:text-2xl md:text-[28px] tracking-tight"
-          >
-            MD. ABU SUFIAN TALUKDAR
-          </span>
-        </a>
-
-        <!-- Action Controls (Theme Toggle + Mobile Menu Toggle) -->
-        <div class="flex items-center gap-3 md:order-3">
-          <button
-            id="theme-toggle"
-            class="w-[42px] h-[42px] border border-border rounded-full bg-surface text-text flex items-center justify-center cursor-pointer hover:border-accent transition-colors"
-            aria-label="Switch to dark mode"
-          >
-            ☾
-          </button>
+  <body>
+    <div class="site-shell">
+      <!-- Navigation -->
+      <header class="site-header">
+        <div class="container nav-container">
+          <a href="index.html" class="brand" aria-label="Homepage">
+            <span class="brand-mark">ST.</span>
+            <span class="brand-text">
+              <strong>ABU SUFIAN TALUKDAR</strong>
+              <small>LEGAL PORTFOLIO</small>
+            </span>
+          </a>
 
           <button
-            id="menu-toggle"
-            class="w-[42px] h-[42px] border border-border rounded-full bg-surface text-text flex md:hidden items-center justify-center cursor-pointer hover:border-accent transition-colors"
-            aria-label="Toggle navigation"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation"
             aria-expanded="false"
           >
-            ☰
+            <span></span>
+            <span></span>
+          </button>
+
+          <nav class="main-nav" id="mainNav">
+            <a class="nav-link active" href="index.html">Home</a>
+            <a class="nav-link" href="pages/about.html">About</a>
+            <a class="nav-link" href="pages/research.html">Research</a>
+            <a class="nav-link" href="pages/case-reviews.html">Case Reviews</a>
+            <a class="nav-link" href="pages/publications.html">Publications</a>
+            <a class="nav-link" href="pages/contact.html">Contact</a>
+
+            <a href="pages/contact.html" class="nav-cta"
+              >Get in touch <span>↗</span></a
+            >
+          </nav>
+
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle colour theme"
+          >
+            <span class="theme-icon">☾</span>
           </button>
         </div>
+      </header>
 
-        <!-- Navigation Links -->
-        <div
-          id="nav-links"
-          class="hidden w-full md:w-auto md:flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-[23px] pt-4 pb-2 md:py-0 border-t md:border-t-0 border-border mt-3 md:mt-0 md:order-2"
-        >
-          <a
-            href="#home"
-            class="font-console nav-item text-sm md:text-[13px] text-muted hover:text-accent transition-colors"
-            >Home</a
-          >
-          <a
-            href="#about"
-            class="font-console nav-item text-sm md:text-[13px] text-muted hover:text-accent transition-colors"
-            >About</a
-          >
-          <a
-            href="#research"
-            class="font-console nav-item text-sm md:text-[13px] text-muted hover:text-accent transition-colors"
-            >Research</a
-          >
-          <a
-            href="#cases"
-            class="font-console nav-item text-sm md:text-[13px] text-muted hover:text-accent transition-colors"
-            >Case Reviews</a
-          >
-          <a
-            href="#publications"
-            class="font-console nav-item text-sm md:text-[13px] text-muted hover:text-accent transition-colors"
-            >Writing</a
-          >
-          <a
-            href="#contact"
-            class="font-console nav-item text-sm md:text-[13px] text-muted hover:text-accent transition-colors"
-            >Contact</a
-          >
-        </div>
-      </nav>
-    </header>
+      <main>
+        <!-- Hero -->
+        <section class="hero">
+          <div class="container hero-grid">
+            <div class="hero-content">
+              <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                PERSONAL LEGAL PORTFOLIO
+              </div>
 
-    <main>
-      <!-- HERO SECTION -->
-      <section
-        id="home"
-        class="w-[90%] max-w-[1120px] mx-auto md:min-h-[620px] grid grid-cols-1 md:grid-cols-[1.7fr_0.8fr] items-center gap-10 md:gap-[70px] py-16 md:py-[100px]"
-      >
-        <div class="hero-content">
-          <span
-            class="font-console inline-block text-accent text-[11px] font-bold tracking-[2px] mb-[22px] uppercase"
-          >
-            LAW STUDENT · LEGAL RESEARCHER · WRITER
-          </span>
+              <h1>
+                Exploring Law.<br />
+                <span>Questioning Ideas.</span><br />
+                Understanding Justice.
+              </h1>
 
-          <h1
-            class="font-heading text-[clamp(38px,6vw,68px)] font-medium leading-[1.17] tracking-[-1.5px]"
-          >
-            Exploring Law.
-            <span class="text-accent">Questioning Ideas.</span>
-            Understanding Justice.
-          </h1>
+              <p class="hero-description">
+                I am MD. Abu Sufian Talukdar — a law student, legal researcher
+                and writer interested in the relationship between law, society,
+                constitutional values and justice.
+              </p>
 
-          <p class="font-console text-muted max-w-[600px] mt-[26px] text-base">
-            I am a law student from Bangladesh with a keen interest in legal
-            research, judicial reasoning, constitutional development and the
-            evolving relationship between law and society.
-          </p>
+              <div class="hero-actions">
+                <a href="pages/about.html" class="button button-primary">
+                  Discover my work <span>↗</span>
+                </a>
 
-          <div class="flex flex-wrap gap-[14px] mt-[30px]">
-            <a
-              href="#research"
-              class="font-console inline-block no-underline px-[22px] py-[12px] border border-accent bg-accent text-white text-[13px] font-semibold transition-opacity hover:opacity-85"
-            >
-              Explore My Research
-            </a>
+                <a href="pages/research.html" class="button button-secondary">
+                  Explore research
+                </a>
+              </div>
 
-            <a
-              href="#about"
-              class="font-console inline-block no-underline px-[22px] py-[12px] border border-accent text-text text-[13px] font-semibold transition-colors hover:bg-surface"
-            >
-              About Me
-            </a>
-          </div>
+              <div class="hero-meta">
+                <span>LEGAL RESEARCHER</span>
+                <span class="meta-dot"></span>
+                <span>LAW STUDENT</span>
+                <span class="meta-dot"></span>
+                <span>WRITER</span>
+              </div>
+            </div>
 
-          <div class="flex flex-wrap gap-6 mt-10">
-            <a
-              href="https://www.linkedin.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-console text-xs no-underline text-muted hover:text-accent transition-colors"
-            >
-              LinkedIn ↗
-            </a>
+            <div class="hero-visual">
+              <div class="portrait-frame">
+                <div class="portrait-placeholder">
+                  <span class="portrait-initials">ST.</span>
+                  <span class="portrait-caption">PORTRAIT IMAGE</span>
+                </div>
+                <div class="portrait-outline"></div>
+              </div>
 
-            <a
-              href="https://github.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-console text-xs no-underline text-muted hover:text-accent transition-colors"
-            >
-              GitHub ↗
-            </a>
+              <div class="visual-note">
+                <span class="note-number">01 / 04</span>
+                <span class="note-text"
+                  >A continuing journey through law and ideas.</span
+                >
+              </div>
 
-            <a
-              href="mailto:mdabusufiantalukdar8@gmail.com"
-              class="font-console text-xs no-underline text-muted hover:text-accent transition-colors"
-            >
-              Email ↗
-            </a>
-            <a
-              href="https://www.facebook.com/md.abu.sufian.talukdar.0"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-console text-xs no-underline text-muted hover:text-accent transition-colors"
-            >
-              Facebook ↗
-            </a>
-          </div>
-        </div>
-
-        <!-- Profile Image / Placeholder -->
-        <div class="text-center mt-4 md:mt-0">
-          <div
-            class="w-[190px] sm:w-[230px] aspect-[4/5] mx-auto bg-surface border border-border flex flex-col items-center justify-center text-accent font-heading tracking-[4px] text-xl overflow-hidden relative"
-          >
-            <img
-              src="./assets/Image 2025-09-06 at 13.19.58_4f408ec7.jpg"
-              alt="Md. Abu Sufian Talukdar"
-              class="w-full h-full object-cover"
-              onerror="
-                this.style.display = 'none';
-                this.nextElementSibling.style.display = 'flex';
-              "
-            />
-            <div
-              class="hidden flex-col items-center justify-center w-full h-full p-4 text-center"
-            >
-              <span>ABU</span>
-              <span>SUFIAN</span>
+              <div class="gold-decoration"></div>
             </div>
           </div>
 
-          <p class="font-console text-xs text-muted mt-3">
-            Based in Bangladesh
-          </p>
-          <p class="font-console text-xs text-muted mt-1">
-            Interested in global legal sector
-          </p>
-        </div>
-      </section>
-
-      <!-- 01 / ABOUT SECTION -->
-      <section
-        id="about"
-        class="w-[90%] max-w-[1120px] mx-auto py-16 md:py-[95px] border-t border-border"
-      >
-        <div class="mb-[45px]">
-          <span
-            class="font-console inline-block text-accent text-[11px] font-bold tracking-[2px] mb-[14px] uppercase"
-          >
-            01 / INTRODUCTION
-          </span>
-          <h2
-            class="font-heading text-[clamp(32px,5vw,44px)] font-medium leading-[1.2]"
-          >
-            About Me
-          </h2>
-        </div>
-
-        <div class="font-console max-w-[780px] space-y-5 text-muted">
-          <p>
-            I am an undergraduate law student in Bangladesh, developing my
-            academic interests in legal research, statutory interpretation,
-            judicial reasoning and comparative legal studies.
-          </p>
-
-          <p>
-            I believe that understanding law requires more than reading
-            statutory provisions. It requires critical thinking, careful
-            analysis of judicial decisions and an appreciation of the social
-            context in which law operates.
-          </p>
-
-          <p>
-            Through this platform, I document my research, legal observations,
-            case reviews and academic writing.
-          </p>
-        </div>
-      </section>
-
-      <!-- 02 / RESEARCH INTERESTS -->
-      <section
-        id="research"
-        class="w-[90%] max-w-[1120px] mx-auto py-16 md:py-[95px] border-t border-border"
-      >
-        <div class="mb-[45px]">
-          <span
-            class="inline-block text-accent text-[11px] font-bold tracking-[2px] mb-[14px] uppercase"
-          >
-            02 / ACADEMIC INTERESTS
-          </span>
-          <h2
-            class="font-console font-heading text-[clamp(32px,5vw,44px)] font-medium leading-[1.2]"
-          >
-            Research Interests
-          </h2>
-          <p class="text-muted mt-3 text-sm">
-            Areas of law I study and explore.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <article
-            class="p-[30px] bg-surface border border-border transition-all duration-200 hover:-translate-y-1 hover:border-accent"
-          >
-            <span
-              class="block text-accent text-[11px] tracking-[1.5px] font-bold mb-5"
-              >01</span
-            >
-            <h3 class="font-console font-heading text-[21px] font-medium mb-3">
-              Constitutional Law
-            </h3>
-            <p class="text-muted text-[13px]">
-              Constitutional interpretation, fundamental rights and judicial
-              review.
-            </p>
-          </article>
-
-          <article
-            class="p-[30px] bg-surface border border-border transition-all duration-200 hover:-translate-y-1 hover:border-accent"
-          >
-            <span
-              class="block text-accent text-[11px] tracking-[1.5px] font-bold mb-5"
-              >02</span
-            >
-            <h3 class="font-console font-heading text-[21px] font-medium mb-3">
-              Criminal Law
-            </h3>
-            <p class="text-muted text-[13px]">
-              Criminal liability, statutory interpretation and principles of
-              criminal justice.
-            </p>
-          </article>
-
-          <article
-            class="p-[30px] bg-surface border border-border transition-all duration-200 hover:-translate-y-1 hover:border-accent"
-          >
-            <span
-              class="block text-accent text-[11px] tracking-[1.5px] font-bold mb-5"
-              >03</span
-            >
-            <h3 class="font-console font-heading text-[21px] font-medium mb-3">
-              Civil &amp; Property Law
-            </h3>
-            <p class="text-muted text-[13px]">
-              Civil procedure, property rights, land disputes and registration
-              law.
-            </p>
-          </article>
-
-          <article
-            class="p-[30px] bg-surface border border-border transition-all duration-200 hover:-translate-y-1 hover:border-accent"
-          >
-            <span
-              class="block text-accent text-[11px] tracking-[1.5px] font-bold mb-5"
-              >04</span
-            >
-            <h3 class="font-console font-heading text-[21px] font-medium mb-3">
-              Jurisprudence
-            </h3>
-            <p class="text-muted text-[13px]">
-              Legal philosophy, theories of justice and the nature of law.
-            </p>
-          </article>
-
-          <article
-            class="p-[30px] bg-surface border border-border transition-all duration-200 hover:-translate-y-1 hover:border-accent"
-          >
-            <span
-              class="block text-accent text-[11px] tracking-[1.5px] font-bold mb-5"
-              >05</span
-            >
-            <h3 class="font-console font-heading text-[21px] font-medium mb-3">
-              International Law
-            </h3>
-            <p class="text-muted text-[13px]">
-              International legal principles, treaties and comparative legal
-              systems.
-            </p>
-          </article>
-
-          <article
-            class="p-[30px] bg-surface border border-border transition-all duration-200 hover:-translate-y-1 hover:border-accent"
-          >
-            <span
-              class="block text-accent text-[11px] tracking-[1.5px] font-bold mb-5"
-              >06</span
-            >
-            <h3 class="font-console font-heading text-[21px] font-medium mb-3">
-              Legal Technology
-            </h3>
-            <p class="text-muted text-[13px]">
-              Legal research tools, artificial intelligence and access to
-              justice.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- 03 / CASE REVIEWS -->
-      <section
-        id="cases"
-        class="w-[90%] max-w-[1120px] mx-auto py-16 md:py-[95px] border-t border-border"
-      >
-        <div class="mb-[45px]">
-          <span
-            class="inline-block text-accent text-[11px] font-bold tracking-[2px] mb-[14px] uppercase"
-          >
-            03 / JUDICIAL ANALYSIS
-          </span>
-          <h2
-            class="font-heading text-[clamp(32px,5vw,44px)] font-medium leading-[1.2]"
-          >
-            Case Reviews
-          </h2>
-          <p class="text-muted mt-3 text-sm">
-            Selected judicial decisions and legal analysis.
-          </p>
-        </div>
-
-        <div
-          class="max-w-[800px] p-[30px] bg-surface border border-border transition-all duration-200 hover:-translate-y-1 hover:border-accent"
-        >
-          <span
-            class="block text-accent text-[11px] tracking-[1.5px] font-bold mb-5"
-            >FEATURED CASE</span
-          >
-          <h3 class="font-console font-heading text-[21px] font-medium mb-3">
-            Judicial Decisions &amp; Legal Principles
-          </h3>
-          <p class="font-console text-muted text-[13px]">
-            Explore my analysis of landmark judgments, legal reasoning, ratio
-            decidendi and their implications for the development of law.
-          </p>
-          <a
-            href="mailto:mdabusufiantalukdar8@gmail.com"
-            class="font-console inline-block mt-5 text-accent no-underline text-[13px] font-semibold hover:opacity-80 transition-opacity"
-          >
-            Explore case analysis ↗
-          </a>
-        </div>
-      </section>
-
-      <!-- 04 / PUBLICATIONS -->
-      <section
-        id="publications"
-        class="w-[90%] max-w-[1120px] mx-auto py-16 md:py-[95px] border-t border-border"
-      >
-        <div class="mb-[45px]">
-          <span
-            class="inline-block text-accent text-[11px] font-bold tracking-[2px] mb-[14px] uppercase"
-          >
-            04 / LEGAL WRITING
-          </span>
-          <h2
-            class="font-console font-heading text-[clamp(32px,5vw,44px)] font-medium leading-[1.2]"
-          >
-            Research &amp; Publications
-          </h2>
-          <p class="font-console text-muted mt-3 text-sm">
-            Articles, essays and academic contributions.
-          </p>
-        </div>
-
-        <div
-          class="p-[30px] bg-surface border border-border transition-all duration-200 hover:-translate-y-1 hover:border-accent"
-        >
-          <span
-            class="block text-accent text-[11px] tracking-[1.5px] font-bold mb-5"
-            >WRITING PORTFOLIO</span
-          >
-          <h3 class="font-console font-heading text-[21px] font-medium mb-3">
-            Legal Research &amp; Academic Writing
-          </h3>
-          <p class="font-console text-muted text-[13px]">
-            This section will feature my published articles, research papers,
-            case comments and academic essays.
-          </p>
-          <p class="font-console text-muted text-[13px] mt-3">
-            Publications will be added as they become available.
-          </p>
-        </div>
-      </section>
-
-      <!-- 05 / EDUCATION -->
-      <section
-        id="education"
-        class="w-[90%] max-w-[1120px] mx-auto py-16 md:py-[95px] border-t border-border"
-      >
-        <div class="mb-[45px]">
-          <span
-            class="inline-block text-accent text-[11px] font-bold tracking-[2px] mb-[14px] uppercase"
-          >
-            05 / ACADEMIC BACKGROUND
-          </span>
-          <h2
-            class="font-console font-heading text-[clamp(32px,5vw,44px)] font-medium leading-[1.2]"
-          >
-            Education
-          </h2>
-        </div>
-
-        <div class="flex gap-5 p-[25px] border-l-2 border-accent bg-surface">
-          <span
-            class="w-2.5 h-2.5 rounded-full bg-accent shrink-0 mt-[9px]"
-          ></span>
-          <div>
-            <h3 class="font-console font-heading font-medium text-lg">
-              Undergraduate Law Student
-            </h3>
-            <p class="font-console text-sm mt-1">
-              Eastern University · Bangladesh
-            </p>
-            <p class="font-console text-muted text-[13px] mt-1">
-              LL.B || 14 July 2024 - Present.
-            </p>
+          <div class="hero-bottom container">
+            <span>BASED IN BANGLADESH</span>
+            <span>SCROLL TO EXPLORE ↓</span>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 06 / SKILLS & COMPETENCIES -->
-      <section
-        id="skills"
-        class="w-[90%] max-w-[1120px] mx-auto py-16 md:py-[95px] border-t border-border"
-      >
-        <div class="mb-[45px]">
-          <span
-            class="inline-block text-accent text-[11px] font-bold tracking-[2px] mb-[14px] uppercase"
-          >
-            06 / CAPABILITIES
-          </span>
-          <h2
-            class="font-console font-heading text-[clamp(32px,5vw,44px)] font-medium leading-[1.2]"
-          >
-            Skills &amp; Competencies
-          </h2>
-        </div>
+        <!-- Introduction -->
+        <section class="section introduction">
+          <div class="container intro-grid">
+            <div class="section-label">
+              <span>01</span>
+              <span>INTRODUCTION</span>
+            </div>
 
-        <div class="flex flex-wrap gap-3">
-          <span
-            class="font-console px-[17px] py-[10px] bg-surface border border-border text-[13px] text-muted hover:border-accent transition-colors"
-          >
-            Legal Research
-          </span>
-          <span
-            class="font-console px-[17px] py-[10px] bg-surface border border-border text-[13px] text-muted hover:border-accent transition-colors"
-          >
-            Case Analysis
-          </span>
-          <span
-            class="font-console px-[17px] py-[10px] bg-surface border border-border text-[13px] text-muted hover:border-accent transition-colors"
-          >
-            Legal Writing
-          </span>
-          <span
-            class="font-console px-[17px] py-[10px] bg-surface border border-border text-[13px] text-muted hover:border-accent transition-colors"
-          >
-            Statutory Interpretation
-          </span>
-          <span
-            class="font-console px-[17px] py-[10px] bg-surface border border-border text-[13px] text-muted hover:border-accent transition-colors"
-          >
-            Critical Thinking
-          </span>
-          <span
-            class="font-console px-[17px] py-[10px] bg-surface border border-border text-[13px] text-muted hover:border-accent transition-colors"
-          >
-            Legal Drafting
-          </span>
-          <span
-            class="font-console px-[17px] py-[10px] bg-surface border border-border text-[13px] text-muted hover:border-accent transition-colors"
-          >
-            Comparative Legal Research
-          </span>
-          <span
-            class="font-console px-[17px] py-[10px] bg-surface border border-border text-[13px] text-muted hover:border-accent transition-colors"
-          >
-            Legal Technology
-          </span>
-        </div>
-      </section>
+            <div class="intro-content">
+              <p class="large-statement">
+                Law is not merely a collection of rules. It is a reflection of
+                <em>society, reason, human dignity and justice.</em>
+              </p>
 
-      <!-- 07 / CONTACT SECTION -->
-      <section
-        id="contact"
-        class="w-[90%] max-w-[1120px] mx-auto py-16 md:py-[95px] border-t border-border"
-      >
-        <div class="mb-[45px]">
-          <span
-            class="font-console inline-block text-accent text-[11px] font-bold tracking-[2px] mb-[14px] uppercase"
-          >
-            07 / GET IN TOUCH
-          </span>
-          <h2
-            class="font-console font-heading text-[clamp(32px,5vw,44px)] font-medium leading-[1.2]"
-          >
-            Contact
-          </h2>
-        </div>
+              <div class="intro-bottom">
+                <p>
+                  My academic interests centre on understanding legal
+                  principles, examining judicial decisions and developing
+                  independent, evidence-based legal thought.
+                </p>
 
-        <div
-          class="grid grid-cols-1 md:grid-cols-[0.8fr_1.2fr] gap-9 md:gap-[60px] items-start"
-        >
-          <!-- Contact Details -->
-          <div>
-            <h3
-              class="font-console font-heading text-[25px] font-medium mb-[15px]"
-            >
-              Academic &amp; Research Inquiries
-            </h3>
-            <p class="font-console text-muted text-sm mb-[35px]">
-              Feel free to reach out for academic discussions, research
-              collaborations, or feedback on my legal writing.
-            </p>
+                <a href="pages/about.html" class="text-link">
+                  More about me <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
 
-            <div class="mb-6">
-              <span
-                class="font-console block text-[11px] uppercase tracking-[1px] text-accent mb-[5px]"
-              >
-                Email
-              </span>
-              <a
-                href="mailto:mdabusufiantalukdar8@gmail.com"
-                class="text-text text-sm no-underline hover:text-accent transition-colors break-all"
-              >
-                mdabusufiantalukdar8@gmail.com
+        <!-- Research Interests -->
+        <section class="section research-section">
+          <div class="container">
+            <div class="section-heading">
+              <div>
+                <div class="section-label">
+                  <span>02</span>
+                  <span>AREAS OF INTEREST</span>
+                </div>
+                <h2>Fields of <em>inquiry.</em></h2>
+              </div>
+
+              <a href="pages/research.html" class="text-link">
+                All research interests <span>↗</span>
               </a>
             </div>
 
-            <div class="mb-6">
-              <span
-                class="font-console block text-[11px] uppercase tracking-[1px] text-accent mb-[5px]"
+            <div class="interest-grid">
+              <article class="interest-card">
+                <span class="card-index">01</span>
+                <div class="interest-icon">§</div>
+                <h3>Constitutional Law</h3>
+                <p>
+                  Constitutional interpretation, fundamental rights, judicial
+                  review and constitutional development.
+                </p>
+                <a
+                  href="pages/research.html"
+                  aria-label="Explore constitutional law research"
+                  >↗</a
+                >
+              </article>
+
+              <article class="interest-card">
+                <span class="card-index">02</span>
+                <div class="interest-icon">⚖</div>
+                <h3>Criminal Law</h3>
+                <p>
+                  Principles of criminal liability, criminal justice, evidence
+                  and procedural safeguards.
+                </p>
+                <a
+                  href="pages/research.html"
+                  aria-label="Explore criminal law research"
+                  >↗</a
+                >
+              </article>
+
+              <article class="interest-card">
+                <span class="card-index">03</span>
+                <div class="interest-icon">¶</div>
+                <h3>Jurisprudence</h3>
+                <p>
+                  Legal philosophy, theories of justice, legal reasoning and the
+                  nature of law.
+                </p>
+                <a
+                  href="pages/research.html"
+                  aria-label="Explore jurisprudence research"
+                  >↗</a
+                >
+              </article>
+
+              <article class="interest-card">
+                <span class="card-index">04</span>
+                <div class="interest-icon">◇</div>
+                <h3>Human Rights</h3>
+                <p>
+                  Human dignity, equality, civil liberties and the protection of
+                  fundamental rights.
+                </p>
+                <a
+                  href="pages/research.html"
+                  aria-label="Explore human rights research"
+                  >↗</a
+                >
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Case Reviews -->
+        <section class="section cases-section">
+          <div class="container">
+            <div class="section-heading">
+              <div>
+                <div class="section-label">
+                  <span>03</span>
+                  <span>JUDICIAL ANALYSIS</span>
+                </div>
+                <h2>Selected case <em>reviews.</em></h2>
+              </div>
+
+              <a href="pages/case-reviews.html" class="text-link">
+                View all case reviews <span>↗</span>
+              </a>
+            </div>
+
+            <article class="featured-case">
+              <div class="case-number">CASE STUDY / 001</div>
+
+              <div class="case-content">
+                <div class="case-category">CONSTITUTIONAL LAW</div>
+                <h3>
+                  Judicial decisions, constitutional principles and the
+                  development of law.
+                </h3>
+                <p>
+                  A collection of case analyses examining judicial reasoning,
+                  legal principles, constitutional interpretation and their
+                  wider implications.
+                </p>
+                <a href="pages/case-reviews.html" class="button button-dark">
+                  Explore case reviews <span>↗</span>
+                </a>
+              </div>
+
+              <div class="case-symbol">§</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Publications -->
+        <section class="section publications-section">
+          <div class="container">
+            <div class="section-heading">
+              <div>
+                <div class="section-label">
+                  <span>04</span>
+                  <span>WRITTEN WORK</span>
+                </div>
+                <h2>Research & <em>publications.</em></h2>
+              </div>
+
+              <a href="pages/publications.html" class="text-link">
+                Explore publications <span>↗</span>
+              </a>
+            </div>
+
+            <div class="publication-placeholder">
+              <div class="publication-icon">✳</div>
+              <div>
+                <h3>Ideas deserve careful examination.</h3>
+                <p>
+                  Research papers, legal essays, academic writing and
+                  publications will be presented here.
+                </p>
+              </div>
+              <a
+                href="pages/publications.html"
+                class="round-link"
+                aria-label="View publications"
+                >↗</a
               >
-                Location
+            </div>
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section class="section education-section">
+          <div class="container education-grid">
+            <div>
+              <div class="section-label">
+                <span>05</span>
+                <span>ACADEMIC JOURNEY</span>
+              </div>
+              <h2>Learning with <em>purpose.</em></h2>
+              <p class="education-description">
+                Academic development is a continuous process of reading,
+                questioning, research and disciplined study.
+              </p>
+              <a href="pages/education.html" class="text-link">
+                Education & achievements <span>↗</span>
+              </a>
+            </div>
+
+            <div class="education-quote">
+              <span class="quote-mark">“</span>
+              <blockquote>
+                The life of the law has not been logic: it has been experience.
+              </blockquote>
+              <span class="quote-author">OLIVER WENDELL HOLMES JR.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact CTA -->
+        <section class="contact-cta">
+          <div class="container contact-cta-inner">
+            <div class="section-label">
+              <span>06</span>
+              <span>CONNECT</span>
+            </div>
+
+            <h2>Let's engage in a<br /><em>meaningful conversation.</em></h2>
+
+            <div class="cta-bottom">
+              <p>
+                For academic discussions, research collaboration or professional
+                correspondence.
+              </p>
+
+              <a href="pages/contact.html" class="button button-light">
+                Get in touch <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-main">
+            <a href="index.html" class="brand footer-brand">
+              <span class="brand-mark">ST.</span>
+              <span class="brand-text">
+                <strong>ABU SUFIAN TALUKDAR</strong>
+                <small>LEGAL PORTFOLIO</small>
               </span>
-              <p class="font-console text-text text-sm">Bangladesh</p>
+            </a>
+
+            <p>Exploring Law. Questioning Ideas. Understanding Justice.</p>
+
+            <div class="footer-links">
+              <a href="pages/about.html">About</a>
+              <a href="pages/research.html">Research</a>
+              <a href="pages/writing.html">Writing</a>
+              <a href="pages/contact.html">Contact</a>
+              <a href="pages/privacy.html">Privacy</a>
             </div>
           </div>
 
-          <!-- Contact Form -->
-          <form
-            id="contact-form"
-            class="font-console p-6 sm:p-[35px] bg-surface border border-border"
-          >
-            <div class="mb-[22px]">
-              <label
-                for="from_name"
-                class="block text-[13px] font-semibold mb-[9px]"
-              >
-                Full Name
-              </label>
-              <input
-                type="text"
-                id="from_name"
-                name="from_name"
-                placeholder="Your full name"
-                required
-                class="w-full px-[15px] py-[13px] bg-bg text-text border border-border font-body text-[13px] outline-none rounded-[3px] focus:border-accent placeholder:text-muted/70 transition-colors"
-              />
-            </div>
-
-            <div class="mb-[22px]">
-              <label
-                for="from_email"
-                class="block text-[13px] font-semibold mb-[9px]"
-              >
-                Email Address
-              </label>
-              <input
-                type="email"
-                id="from_email"
-                name="from_email"
-                placeholder="your@email.com"
-                required
-                class="w-full px-[15px] py-[13px] bg-bg text-text border border-border font-body text-[13px] outline-none rounded-[3px] focus:border-accent placeholder:text-muted/70 transition-colors"
-              />
-            </div>
-
-            <div class="mb-[22px]">
-              <label
-                for="subject"
-                class="block text-[13px] font-semibold mb-[9px]"
-              >
-                Subject
-              </label>
-              <input
-                type="text"
-                id="subject"
-                name="subject"
-                placeholder="What would you like to discuss?"
-                required
-                class="w-full px-[15px] py-[13px] bg-bg text-text border border-border font-body text-[13px] outline-none rounded-[3px] focus:border-accent placeholder:text-muted/70 transition-colors"
-              />
-            </div>
-
-            <div class="mb-[22px]">
-              <label
-                for="message"
-                class="block text-[13px] font-semibold mb-[9px]"
-              >
-                Your Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows="6"
-                placeholder="Write your message here..."
-                required
-                class="w-full px-[15px] py-[13px] bg-bg text-text border border-border font-body text-[13px] outline-none rounded-[3px] focus:border-accent placeholder:text-muted/70 resize-y min-h-[140px] transition-colors"
-              ></textarea>
-            </div>
-
-            <!-- Honeypot Spam Protection -->
-            <div
-              class="absolute -left-[9999px] w-px h-px overflow-hidden"
-              aria-hidden="true"
+          <div class="footer-bottom">
+            <span
+              >© <span id="currentYear"></span> MD. ABU SUFIAN TALUKDAR</span
             >
-              <label for="website">Leave this field empty</label>
-              <input
-                type="text"
-                id="website"
-                name="website"
-                tabindex="-1"
-                autocomplete="off"
-              />
-            </div>
-
-            <button
-              type="submit"
-              id="submit-btn"
-              class="inline-block px-[22px] py-[12px] border border-accent bg-accent text-white text-[13px] font-semibold cursor-pointer transition-opacity hover:opacity-85 disabled:opacity-70 disabled:cursor-not-allowed"
-            >
-              <span id="button-text">Send Message</span>
-              <span aria-hidden="true">↗</span>
-            </button>
-
-            <p
-              id="form-status"
-              role="status"
-              aria-live="polite"
-              class="hidden mt-[18px] px-4 py-3 rounded-lg text-sm leading-[1.6]"
-            ></p>
-          </form>
+            <span>INDEPENDENT LEGAL & ACADEMIC PORTFOLIO</span>
+            <a href="#top" id="backToTop">BACK TO TOP ↑</a>
+          </div>
         </div>
-      </section>
-    </main>
-
-    <!-- =================================
-         FOOTER
-    ================================= -->
-    <footer class="border-t border-border py-[25px]">
-      <div
-        class="w-[90%] max-w-[1120px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-muted text-xs text-center sm:text-left"
-      >
-        <p class="font-console">
-          © <span id="year"></span> Md. Abu Sufian Talukdar.
-        </p>
-        <p class="font-console">Built with curiosity and a passion for law.</p>
-      </div>
-    </footer>
-
-    <!-- EmailJS Library -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-    <!-- External JS -->
-    <script src="./Scripts/script.js"></script>
+      </footer>
+    </div>
   </body>
 </html>
