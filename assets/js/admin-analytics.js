@@ -97,18 +97,19 @@
 
   function renderMetrics(metrics = {}) {
     const cards = $$(".metric-card");
+
     const values = [
       metrics.total_visitors,
-      metrics.unique_visitors,
+      metrics.distinct_ips,
       metrics.page_views,
       metrics.active_visitors,
     ];
 
     const descriptions = [
-      "Distinct visitor identifiers in this period",
-      "Distinct visitor identifiers in this period",
+      "Distinct session-based visitor identifiers",
+      "Distinct recorded IP addresses",
       "Total recorded page visits",
-      "Visitors active within the last 15 minutes",
+      "Sessions active within the last 15 minutes",
     ];
 
     cards.forEach((card, index) => {
@@ -116,7 +117,10 @@
       const description = $(".mt-2.text-\\[10px\\]", card);
 
       if (value) value.textContent = number(values[index]);
-      if (description) description.textContent = descriptions[index];
+
+      if (description) {
+        description.textContent = descriptions[index];
+      }
     });
   }
 
