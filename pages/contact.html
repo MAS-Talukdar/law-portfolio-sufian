@@ -43,7 +43,22 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="/assets/css/header.css" />
+    <link rel="stylesheet" href="/assets/css/footer.css" />
+    <script>
+      document.documentElement.classList.toggle(
+        "dark",
+        localStorage.getItem("lex-portfolio-theme") === "dark",
+      );
+    </script>
     <style>
       :root {
         color-scheme: light;
@@ -159,43 +174,7 @@
 
   <body class="font-sans min-h-screen" data-content-section="contact">
     <!-- Navigation -->
-    <header class="border-b border-custom">
-      <div class="max-w-7xl mx-auto px-6 lg:px-10">
-        <div class="min-h-[82px] flex items-center justify-between gap-6">
-          <a href="../index.html" class="block">
-            <span class="font-serif text-xl font-semibold tracking-tight">
-              MD. Abu Sufian Talukdar
-            </span>
-            <span class="block text-[10px] tracking-[0.2em] muted mt-1">
-              LAW · RESEARCH · WRITING
-            </span>
-          </a>
-
-          <nav class="hidden lg:flex items-center gap-7 text-sm muted">
-            <a href="../index.html" class="hover:text-current">Home</a>
-            <a href="about.html" class="hover:text-current">About</a>
-            <a href="research.html" class="hover:text-current">Research</a>
-            <a href="case-reviews.html" class="hover:text-current"
-              >Case Reviews</a
-            >
-            <a href="publications.html" class="hover:text-current"
-              >Publications</a
-            >
-            <a href="writing.html" class="hover:text-current">Writing</a>
-            <a href="contact.html" class="accent font-semibold">Contact</a>
-          </nav>
-
-          <button
-            type="button"
-            id="themeToggle"
-            class="theme-button"
-            aria-label="Toggle dark theme"
-          >
-            <span id="themeLabel">Dark mode</span>
-          </button>
-        </div>
-      </div>
-    </header>
+    <div id="site-header"></div>
 
     <main class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
       <!-- Page Heading -->
@@ -389,20 +368,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-custom">
-      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8">
-        <div class="flex flex-col md:flex-row justify-between gap-4">
-          <p class="muted text-xs">
-            © <span id="currentYear"></span> MD. Abu Sufian Talukdar.
-          </p>
-
-          <div class="flex gap-6 text-xs muted">
-            <a href="privacy.html" class="hover:text-current">Privacy Policy</a>
-            <a href="../index.html" class="hover:text-current">Home</a>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <div id="site-footer"></div>
 
     <script>
       const API_BASE_URL =
@@ -550,5 +516,8 @@
         }
       });
     </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/assets/js/header.js" defer></script>
+    <script src="/assets/js/footer.js" defer></script>
   </body>
 </html>

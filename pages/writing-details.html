@@ -33,7 +33,21 @@
     />
 
     <script src="https://unpkg.com/lucide@latest"></script>
-
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="/assets/css/header.css" />
+    <link rel="stylesheet" href="/assets/css/footer.css" />
+    <script>
+      document.documentElement.classList.toggle(
+        "dark",
+        localStorage.getItem("lex-portfolio-theme") === "dark",
+      );
+    </script>
     <style>
       :root {
         --bg: #f8f7f3;
@@ -122,33 +136,7 @@
 
   <body class="min-h-screen">
     <!-- HEADER -->
-    <header class="surface border-b sticky top-0 z-30">
-      <div
-        class="max-w-5xl mx-auto px-5 md:px-8 py-5 flex justify-between items-center"
-      >
-        <a href="../index.html" class="font-heading text-xl font-semibold">
-          Sufian.
-        </a>
-
-        <div class="flex items-center gap-5">
-          <a
-            href="writing.html"
-            class="text-sm muted hover:text-[var(--accent)]"
-          >
-            Writing
-          </a>
-
-          <button
-            onclick="toggleTheme()"
-            class="p-2 border rounded"
-            style="border-color: var(--border)"
-            aria-label="Toggle theme"
-          >
-            <i data-lucide="moon" id="themeIcon" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-    </header>
+    <div id="site-header"></div>
 
     <!-- MAIN -->
     <main class="max-w-5xl mx-auto px-5 md:px-8 py-12 md:py-20">
@@ -270,14 +258,7 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="border-t mt-10" style="border-color: var(--border)">
-      <div class="max-w-5xl mx-auto px-5 md:px-8 py-7">
-        <p class="text-xs muted">
-          © <span id="currentYear"></span> MD. Abu Sufian Talukdar. All rights
-          reserved.
-        </p>
-      </div>
-    </footer>
+    <div id="site-footer"></div>
 
     <script>
       const API_BASE_URL = "https://law-portfolio-sufian.onrender.com/api";
@@ -446,5 +427,8 @@
       applyTheme();
       loadArticle();
     </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/assets/js/header.js" defer></script>
+    <script src="/assets/js/footer.js" defer></script>
   </body>
 </html>

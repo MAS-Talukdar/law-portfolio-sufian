@@ -33,7 +33,21 @@
     />
 
     <script src="https://unpkg.com/lucide@latest"></script>
-
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="/assets/css/header.css" />
+    <link rel="stylesheet" href="/assets/css/footer.css" />
+    <script>
+      document.documentElement.classList.toggle(
+        "dark",
+        localStorage.getItem("lex-portfolio-theme") === "dark",
+      );
+    </script>
     <style>
       :root {
         --bg: #f8f7f3;
@@ -137,37 +151,7 @@
 
   <body class="min-h-screen">
     <!-- NAVIGATION -->
-    <header class="surface border-b sticky top-0 z-40">
-      <div
-        class="max-w-7xl mx-auto px-5 md:px-8 py-5 flex justify-between items-center"
-      >
-        <a href="../index.html" class="font-heading text-xl font-semibold">
-          Sufian.
-        </a>
-
-        <nav class="hidden md:flex items-center gap-7">
-          <a href="../index.html" class="nav-link">Home</a>
-          <a href="about.html" class="nav-link">About</a>
-          <a href="research.html" class="nav-link">Research</a>
-          <a href="case-reviews.html" class="nav-link">Case Reviews</a>
-          <a href="publications.html" class="nav-link">Publications</a>
-          <a href="education.html" class="nav-link">Education</a>
-          <a href="skills.html" class="nav-link">Skills</a>
-          <a href="writing.html" class="nav-link active">Writing</a>
-          <a href="contact.html" class="nav-link">Contact</a>
-        </nav>
-
-        <button
-          onclick="toggleTheme()"
-          class="p-2 border rounded"
-          style="border-color: var(--border)"
-          aria-label="Toggle theme"
-        >
-          <i data-lucide="moon" id="themeIcon" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </header>
-
+    <div id="site-header"></div>
     <main>
       <!-- HERO -->
       <section class="max-w-7xl mx-auto px-5 md:px-8 pt-20 md:pt-28 pb-16">
@@ -361,23 +345,8 @@
         </div>
       </section>
     </main>
-
     <!-- FOOTER -->
-    <footer class="border-t" style="border-color: var(--border)">
-      <div
-        class="max-w-7xl mx-auto px-5 md:px-8 py-8 flex flex-col md:flex-row justify-between gap-4"
-      >
-        <p class="text-xs muted">
-          © <span id="currentYear"></span> MD. Abu Sufian Talukdar. All rights
-          reserved.
-        </p>
-
-        <div class="flex gap-5 text-xs muted">
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="contact.html">Contact</a>
-        </div>
-      </div>
-    </footer>
+    <div id="site-footer"></div>
 
     <script>
       const API_BASE_URL = "https://law-portfolio-sufian.onrender.com/api";
@@ -635,5 +604,8 @@
       applyTheme();
       loadArticles();
     </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/assets/js/header.js" defer></script>
+    <script src="/assets/js/footer.js" defer></script>
   </body>
 </html>

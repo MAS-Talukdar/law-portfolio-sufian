@@ -33,7 +33,21 @@
     />
 
     <script src="https://unpkg.com/lucide@latest"></script>
-
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="/assets/css/header.css" />
+    <link rel="stylesheet" href="/assets/css/footer.css" />
+    <script>
+      document.documentElement.classList.toggle(
+        "dark",
+        localStorage.getItem("lex-portfolio-theme") === "dark",
+      );
+    </script>
     <style>
       :root {
         --bg: #f8f7f3;
@@ -150,71 +164,7 @@
 
   <body data-content-section="education">
     <!-- Navigation -->
-    <header
-      class="sticky top-0 z-50 border-b border-theme"
-      style="background: var(--bg)"
-    >
-      <div class="max-w-7xl mx-auto px-5 md:px-8">
-        <div class="h-20 flex items-center justify-between">
-          <a
-            href="../index.html"
-            class="font-display text-xl md:text-2xl font-semibold"
-          >
-            Sufian<span class="accent">.</span>
-          </a>
-
-          <nav class="hidden lg:flex items-center gap-8 text-sm">
-            <a href="../index.html" class="nav-link">Home</a>
-            <a href="about.html" class="nav-link">About</a>
-            <a href="research.html" class="nav-link">Research</a>
-            <a href="case-reviews.html" class="nav-link">Case Reviews</a>
-            <a href="publications.html" class="nav-link">Publications</a>
-            <a href="education.html" class="accent font-semibold">Education</a>
-            <a href="writing.html" class="nav-link">Writing</a>
-            <a href="contact.html" class="nav-link">Contact</a>
-          </nav>
-
-          <div class="flex items-center gap-3">
-            <button
-              id="theme-toggle"
-              type="button"
-              class="p-2.5 rounded-full border border-theme"
-              aria-label="Toggle dark mode"
-            >
-              <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
-            </button>
-
-            <button
-              id="mobile-menu-button"
-              type="button"
-              class="lg:hidden p-2.5 rounded-full border border-theme"
-              aria-label="Open navigation"
-              aria-expanded="false"
-            >
-              <i data-lucide="menu" class="w-5 h-5"></i>
-            </button>
-          </div>
-        </div>
-
-        <nav
-          id="mobile-menu"
-          class="mobile-menu lg:hidden pb-5 border-t border-theme pt-4"
-        >
-          <div class="grid grid-cols-2 gap-4 text-sm">
-            <a href="../index.html" class="nav-link">Home</a>
-            <a href="about.html" class="nav-link">About</a>
-            <a href="research.html" class="nav-link">Research</a>
-            <a href="case-reviews.html" class="nav-link">Case Reviews</a>
-            <a href="publications.html" class="nav-link">Publications</a>
-            <a href="education.html" class="nav-link">Education</a>
-            <a href="skills.html" class="nav-link">Skills</a>
-            <a href="writing.html" class="nav-link">Writing</a>
-            <a href="contact.html" class="nav-link">Contact</a>
-            <a href="privacy.html" class="nav-link">Privacy</a>
-          </div>
-        </nav>
-      </div>
-    </header>
+    <div id="site-header"></div>
 
     <main>
       <!-- Introduction -->
@@ -472,42 +422,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-theme">
-      <div class="max-w-7xl mx-auto px-5 md:px-8 py-9">
-        <div
-          class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
-        >
-          <div>
-            <a href="../index.html" class="font-display text-xl font-semibold">
-              Sufian<span class="accent">.</span>
-            </a>
-
-            <p class="text-xs muted mt-2">
-              Exploring Law. Questioning Ideas. Understanding Justice.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap gap-x-6 gap-y-3 text-xs muted">
-            <a href="../index.html" class="nav-link">Home</a>
-            <a href="about.html" class="nav-link">About</a>
-            <a href="research.html" class="nav-link">Research</a>
-            <a href="contact.html" class="nav-link">Contact</a>
-            <a href="privacy.html" class="nav-link">Privacy Policy</a>
-          </div>
-        </div>
-
-        <div
-          class="editorial-line mt-8 pt-5 flex flex-col sm:flex-row justify-between gap-3"
-        >
-          <p class="text-xs muted">
-            © <span id="current-year"></span> MD. Abu Sufian Talukdar. All
-            rights reserved.
-          </p>
-
-          <p class="text-xs muted">Personal Academic Portfolio</p>
-        </div>
-      </div>
-    </footer>
+    <div id="site-footer"></div>
 
     <script>
       // Theme
@@ -564,5 +479,8 @@
     </script>
 
     <script src="../assets/js/content-loader.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/assets/js/header.js" defer></script>
+    <script src="/assets/js/footer.js" defer></script>
   </body>
 </html>

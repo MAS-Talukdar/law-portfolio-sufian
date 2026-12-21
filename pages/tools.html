@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8F7F3" />
+    <meta
+      name="description"
+      content="A collection of academic, legal research and productivity tools by MD. Abu Sufian Talukdar."
+    />
+    <meta name="author" content="MD. Abu Sufian Talukdar" />
+    <title>Tools & Resources | MD. Abu Sufian Talukdar</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["DM Sans", "sans-serif"],
+              display: ["Playfair Display", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="/assets/css/header.css" />
+    <link rel="stylesheet" href="/assets/css/footer.css" />
+    <script>
+      document.documentElement.classList.toggle(
+        "dark",
+        localStorage.getItem("lex-portfolio-theme") === "dark",
+      );
+    </script>
+    <script>
+      (() => {
+        try {
+          const theme = localStorage.getItem("lex-portfolio-theme");
+          if (theme === "dark") document.documentElement.classList.add("dark");
+        } catch (error) {
+          console.warn("Theme preference unavailable.");
+        }
+      })();
+    </script>
+    <script src="../assets/js/analytics.js" defer></script>
+
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f8f7f3;
+        --surface: #ffffff;
+        --text: #292929;
+        --muted: #77736f;
+        --accent: #783d45;
+        --border: #e8e4de;
+      }
+
+      html.dark {
+        color-scheme: dark;
+        --bg: #171717;
+        --surface: #222222;
+        --text: #f1eee9;
+        --muted: #aaa49d;
+        --accent: #c18a91;
+        --border: #373331;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+      a {
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+      }
+      .font-display {
+        font-family: "Playfair Display", serif;
+      }
+      .page-container {
+        width: min(1180px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+      .surface {
+        background: var(--surface);
+      }
+      .theme-border {
+        border-color: var(--border);
+      }
+      .theme-text {
+        color: var(--text);
+      }
+      .theme-muted {
+        color: var(--muted);
+      }
+      .theme-accent {
+        color: var(--accent);
+      }
+      .section-label {
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .nav-link {
+        color: var(--muted);
+        font-size: 13px;
+        transition: color 0.2s ease;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--accent);
+      }
+      .primary-button,
+      .outline-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 45px;
+        padding: 11px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.2s ease;
+      }
+      .primary-button {
+        background: var(--accent);
+        color: white;
+        border: 1px solid var(--accent);
+      }
+      .primary-button:hover {
+        opacity: 0.88;
+      }
+      .outline-button {
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .outline-button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .theme-toggle,
+      .menu-toggle {
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text);
+        background: transparent;
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+      .theme-toggle:hover,
+      .menu-toggle:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+      .header-inner {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+      }
+      .mobile-menu {
+        display: none;
+        padding: 20px 0;
+        border-top: 1px solid var(--border);
+      }
+      .mobile-menu.open {
+        display: block;
+      }
+      .mobile-menu a {
+        display: block;
+        padding: 11px 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .mobile-menu a:hover,
+      .mobile-menu a.active {
+        color: var(--accent);
+      }
+      .page-hero {
+        padding: 76px 0 48px;
+      }
+      .page-title {
+        max-width: 780px;
+        font-size: clamp(38px, 5vw, 60px);
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+        font-weight: 500;
+      }
+      .page-description {
+        max-width: 690px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 2;
+      }
+      .editorial-line {
+        border-top: 1px solid var(--border);
+      }
+      .tools-section {
+        padding: 38px 0 90px;
+      }
+      .tools-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 28px;
+      }
+      .search-wrap {
+        position: relative;
+        width: min(100%, 340px);
+      }
+      .search-wrap i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+      }
+      .tool-search {
+        width: 100%;
+        height: 46px;
+        padding: 0 15px 0 43px;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        outline: none;
+        font: inherit;
+        font-size: 13px;
+        transition: border-color 0.2s ease;
+      }
+      .tool-search:focus {
+        border-color: var(--accent);
+      }
+      .tools-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .tool-card {
+        position: relative;
+        min-height: 225px;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        transition:
+          border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+      .tool-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-3px);
+      }
+      .tool-card.is-coming-soon {
+        cursor: default;
+      }
+      .tool-card.is-coming-soon:hover {
+        transform: none;
+        border-color: var(--border);
+      }
+      .tool-card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .tool-icon {
+        width: 46px;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 8%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+      }
+      .tool-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        padding: 5px 8px;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+      }
+      .tool-status.available {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      .tool-card h2 {
+        margin-top: 23px;
+        font-family: "Playfair Display", serif;
+        font-size: 21px;
+        line-height: 1.3;
+      }
+      .tool-card p {
+        margin-top: 9px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+      }
+      .tool-card-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: auto;
+        padding-top: 22px;
+      }
+      .tool-category {
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .tool-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .tool-action.disabled {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .empty-state {
+        display: none;
+        padding: 50px 20px;
+        text-align: center;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+      .site-footer {
+        padding: 35px 0;
+      }
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+      }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 22px;
+      }
+      @media (max-width: 900px) {
+        .desktop-nav {
+          gap: 13px;
+        }
+        .tools-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 700px) {
+        .page-container {
+          width: min(100% - 36px, 560px);
+        }
+        .desktop-nav,
+        .desktop-contact {
+          display: none;
+        }
+        .header-inner {
+          min-height: 68px;
+        }
+        .page-hero {
+          padding: 55px 0 35px;
+        }
+        .page-title {
+          font-size: clamp(37px, 10vw, 52px);
+          letter-spacing: -1px;
+        }
+        .page-description {
+          font-size: 14px;
+          line-height: 1.9;
+        }
+        .tools-section {
+          padding: 28px 0 60px;
+        }
+        .tools-toolbar {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .search-wrap {
+          width: 100%;
+        }
+        .tools-grid {
+          grid-template-columns: 1fr;
+          gap: 13px;
+        }
+        .tool-card {
+          min-height: 210px;
+          padding: 22px;
+        }
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body data-content-section="tools">
+    <div id="site-header"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="page-container">
+          <p class="section-label mb-6">ACADEMIC RESOURCES · DIGITAL TOOLS</p>
+          <h1 class="font-display page-title">
+            Tools for Learning & Research.
+          </h1>
+          <p class="page-description mt-6">
+            A collection of practical tools designed to support academic
+            learning, legal research and everyday productivity. This space will
+            continue to grow as new tools are developed.
+          </p>
+          <div
+            class="editorial-line mt-12 pt-5 flex flex-wrap justify-between gap-3"
+          >
+            <p class="text-xs uppercase tracking-[1.5px] theme-muted">
+              Tools & Resources
+            </p>
+            <p class="text-xs theme-muted">
+              <span id="toolCount">10</span> tools in the collection
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tools-section">
+        <div class="page-container">
+          <div class="tools-toolbar">
+            <div>
+              <p class="section-label mb-2">THE COLLECTION</p>
+              <h2 class="font-display text-2xl sm:text-3xl">
+                Explore available tools.
+              </h2>
+            </div>
+            <!-- <label class="search-wrap">
+              <i data-lucide="search" class="w-4 h-4"></i>
+              <input
+                id="toolSearch"
+                class="tool-search"
+                type="search"
+                placeholder="Search tools..."
+                aria-label="Search tools"
+                autocomplete="off"
+              />
+            </label> -->
+          </div>
+
+          <div class="tools-grid" id="toolsGrid">
+            <a href="../tools/cgpa-calculator/index.html" target="_blank">
+              <article
+                class="tool-card"
+                data-tool-name="CGPA Calculator"
+                data-tool-category="Academic"
+              >
+                <div class="tool-card-top">
+                  <div class="tool-icon">
+                    <i data-lucide="calculator" class="w-5 h-5"></i>
+                  </div>
+                  <span class="tool-status">Beta</span>
+                </div>
+                <h2>CGPA Calculator</h2>
+                <p>
+                  Calculate your semester GPA and cumulative grade point average
+                  using course credits and grade points.
+                </p>
+                <div class="tool-card-bottom">
+                  <span class="tool-category">Academic</span>
+                </div>
+              </article>
+            </a>
+
+            <article
+              class="tool-card is-coming-soon"
+              data-tool-name="GPA Calculator"
+              data-tool-category="Academic"
+            >
+              <div class="tool-card-top">
+                <div class="tool-icon">
+                  <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <span class="tool-status">Coming Soon</span>
+              </div>
+              <h2>GPA Calculator</h2>
+              <p>
+                Work out your grade point average for an individual semester.
+              </p>
+              <div class="tool-card-bottom">
+                <span class="tool-category">Academic</span
+                ><span class="tool-action disabled">In development</span>
+              </div>
+            </article>
+
+            <article
+              class="tool-card is-coming-soon"
+              data-tool-name="Legal Citation Formatter"
+              data-tool-category="Legal Research"
+            >
+              <div class="tool-card-top">
+                <div class="tool-icon">
+                  <i data-lucide="scale" class="w-5 h-5"></i>
+                </div>
+                <span class="tool-status">Coming Soon</span>
+              </div>
+              <h2>Legal Citation Formatter</h2>
+              <p>
+                Format and organise case citations for legal writing and
+                academic work.
+              </p>
+              <div class="tool-card-bottom">
+                <span class="tool-category">Legal Research</span
+                ><span class="tool-action disabled">In development</span>
+              </div>
+            </article>
+
+            <article
+              class="tool-card is-coming-soon"
+              data-tool-name="Percentage Calculator"
+              data-tool-category="Academic"
+            >
+              <div class="tool-card-top">
+                <div class="tool-icon">
+                  <i data-lucide="percent" class="w-5 h-5"></i>
+                </div>
+                <span class="tool-status">Coming Soon</span>
+              </div>
+              <h2>Percentage Calculator</h2>
+              <p>
+                Calculate percentages, percentage changes and proportional
+                values.
+              </p>
+              <div class="tool-card-bottom">
+                <span class="tool-category">Academic</span
+                ><span class="tool-action disabled">In development</span>
+              </div>
+            </article>
+
+            <article
+              class="tool-card is-coming-soon"
+              data-tool-name="Word Counter"
+              data-tool-category="Writing"
+            >
+              <div class="tool-card-top">
+                <div class="tool-icon">
+                  <i data-lucide="file-text" class="w-5 h-5"></i>
+                </div>
+                <span class="tool-status">Coming Soon</span>
+              </div>
+              <h2>Word Counter</h2>
+              <p>
+                Count words, characters and paragraphs for assignments and
+                articles.
+              </p>
+              <div class="tool-card-bottom">
+                <span class="tool-category">Writing</span
+                ><span class="tool-action disabled">In development</span>
+              </div>
+            </article>
+
+            <article
+              class="tool-card is-coming-soon"
+              data-tool-name="Study Planner"
+              data-tool-category="Productivity"
+            >
+              <div class="tool-card-top">
+                <div class="tool-icon">
+                  <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                </div>
+                <span class="tool-status">Coming Soon</span>
+              </div>
+              <h2>Study Planner</h2>
+              <p>
+                Plan subjects, organise study sessions and keep track of
+                learning goals.
+              </p>
+              <div class="tool-card-bottom">
+                <span class="tool-category">Productivity</span
+                ><span class="tool-action disabled">In development</span>
+              </div>
+            </article>
+
+            <article
+              class="tool-card is-coming-soon"
+              data-tool-name="Study Time Calculator"
+              data-tool-category="Productivity"
+            >
+              <div class="tool-card-top">
+                <div class="tool-icon">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <span class="tool-status">Coming Soon</span>
+              </div>
+              <h2>Study Time Calculator</h2>
+              <p>
+                Calculate and organise focused study time across your daily
+                schedule.
+              </p>
+              <div class="tool-card-bottom">
+                <span class="tool-category">Productivity</span
+                ><span class="tool-action disabled">In development</span>
+              </div>
+            </article>
+
+            <article
+              class="tool-card is-coming-soon"
+              data-tool-name="Case Brief Generator"
+              data-tool-category="Legal Research"
+            >
+              <div class="tool-card-top">
+                <div class="tool-icon">
+                  <i data-lucide="book-open" class="w-5 h-5"></i>
+                </div>
+                <span class="tool-status">Coming Soon</span>
+              </div>
+              <h2>Case Brief Generator</h2>
+              <p>
+                Structure case facts, legal issues, reasoning and decisions in a
+                clear format.
+              </p>
+              <div class="tool-card-bottom">
+                <span class="tool-category">Legal Research</span
+                ><span class="tool-action disabled">In development</span>
+              </div>
+            </article>
+
+            <article
+              class="tool-card is-coming-soon"
+              data-tool-name="Legal Research Tracker"
+              data-tool-category="Legal Research"
+            >
+              <div class="tool-card-top">
+                <div class="tool-icon">
+                  <i data-lucide="file-search" class="w-5 h-5"></i>
+                </div>
+                <span class="tool-status">Coming Soon</span>
+              </div>
+              <h2>Legal Research Tracker</h2>
+              <p>
+                Keep track of research questions, authorities and useful legal
+                sources.
+              </p>
+              <div class="tool-card-bottom">
+                <span class="tool-category">Legal Research</span
+                ><span class="tool-action disabled">In development</span>
+              </div>
+            </article>
+
+            <article
+              class="tool-card is-coming-soon"
+              data-tool-name="Note Organizer"
+              data-tool-category="Productivity"
+            >
+              <div class="tool-card-top">
+                <div class="tool-icon">
+                  <i data-lucide="notebook-pen" class="w-5 h-5"></i>
+                </div>
+                <span class="tool-status">Coming Soon</span>
+              </div>
+              <h2>Note Organizer</h2>
+              <p>
+                Organise academic notes and keep important study materials
+                together.
+              </p>
+              <div class="tool-card-bottom">
+                <span class="tool-category">Productivity</span
+                ><span class="tool-action disabled">In development</span>
+              </div>
+            </article>
+          </div>
+
+          <div id="emptyState" class="empty-state mt-5">
+            <i data-lucide="search-x" class="w-7 h-7 mx-auto mb-3"></i>
+            <p class="font-display text-xl theme-text">No tools found.</p>
+            <p class="text-sm mt-2">Try searching with another keyword.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script>
+      const themeToggle = document.getElementById("themeToggle");
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.classList.toggle("dark", isDark);
+        themeToggle.innerHTML = isDark
+          ? '<i data-lucide="sun" class="w-5 h-5"></i>'
+          : '<i data-lucide="moon" class="w-5 h-5"></i>';
+        themeToggle.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light theme" : "Switch to dark theme",
+        );
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", isDark ? "#171717" : "#F8F7F3");
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = document.documentElement.classList.contains("dark")
+          ? "light"
+          : "dark";
+        try {
+          localStorage.setItem("lex-portfolio-theme", nextTheme);
+        } catch (error) {
+          console.warn("Unable to save theme preference.");
+        }
+        applyTheme(nextTheme);
+      });
+
+      const menuButton = document.getElementById("mobileMenuButton");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      menuButton.addEventListener("click", () => {
+        const isOpen = mobileMenu.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute(
+          "aria-label",
+          isOpen ? "Close navigation menu" : "Open navigation menu",
+        );
+        menuButton.innerHTML = isOpen
+          ? '<i data-lucide="x" class="w-5 h-5"></i>'
+          : '<i data-lucide="menu" class="w-5 h-5"></i>';
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Open navigation menu");
+          menuButton.innerHTML = '<i data-lucide="menu" class="w-5 h-5"></i>';
+          if (window.lucide) window.lucide.createIcons();
+        });
+      });
+
+      const toolSearch = document.getElementById("toolSearch");
+      const toolCards = [...document.querySelectorAll(".tool-card")];
+      const emptyState = document.getElementById("emptyState");
+
+      toolSearch.addEventListener("input", () => {
+        const query = toolSearch.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        toolCards.forEach((card) => {
+          const searchable =
+            `${card.dataset.toolName} ${card.dataset.toolCategory} ${card.textContent}`.toLowerCase();
+          const isVisible = searchable.includes(query);
+          card.hidden = !isVisible;
+          if (isVisible) visibleCount++;
+        });
+
+        emptyState.style.display = visibleCount ? "none" : "block";
+      });
+
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+      applyTheme(
+        document.documentElement.classList.contains("dark") ? "dark" : "light",
+      );
+      if (window.lucide) window.lucide.createIcons();
+    </script>
+    <script src="../assets/js/content-loader.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/assets/js/header.js" defer></script>
+    <script src="/assets/js/footer.js" defer></script>
+  </body>
+</html>

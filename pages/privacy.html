@@ -38,7 +38,21 @@
       rel="stylesheet"
     />
     <script src="https://unpkg.com/lucide@latest"></script>
-
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="/assets/css/header.css" />
+    <link rel="stylesheet" href="/assets/css/footer.css" />
+    <script>
+      document.documentElement.classList.toggle(
+        "dark",
+        localStorage.getItem("lex-portfolio-theme") === "dark",
+      );
+    </script>
     <style>
       :root {
         color-scheme: light;
@@ -127,72 +141,7 @@
 
   <body class="min-h-screen">
     <!-- Header -->
-    <header class="sticky top-0 z-50 border-b theme-border theme-surface">
-      <div class="max-w-7xl mx-auto px-6 lg:px-10">
-        <div class="h-20 flex items-center justify-between">
-          <a href="../index.html" class="flex items-center gap-3">
-            <div
-              class="w-10 h-10 flex items-center justify-center border theme-border theme-accent font-serif font-bold"
-            >
-              ST.
-            </div>
-            <div>
-              <p class="font-semibold tracking-wide text-sm">
-                MD. ABU SUFIAN TALUKDAR
-              </p>
-              <p class="text-[10px] tracking-[.18em] theme-muted">
-                LEGAL RESEARCHER & WRITER
-              </p>
-            </div>
-          </a>
-
-          <nav class="hidden lg:flex items-center gap-7 text-sm theme-muted">
-            <a href="../index.html" class="theme-link">Home</a>
-            <a href="about.html" class="theme-link">About</a>
-            <a href="research.html" class="theme-link">Research</a>
-            <a href="case-reviews.html" class="theme-link">Case Reviews</a>
-            <a href="publications.html" class="theme-link">Publications</a>
-            <a href="writing.html" class="theme-link">Writing</a>
-            <a href="contact.html" class="theme-link">Contact</a>
-          </nav>
-
-          <div class="flex items-center gap-3">
-            <button
-              id="themeToggle"
-              aria-label="Toggle dark theme"
-              class="w-10 h-10 rounded-full border theme-border flex items-center justify-center theme-link"
-            >
-              <i data-lucide="moon" class="w-4 h-4" id="themeIcon"></i>
-            </button>
-
-            <button
-              id="mobileMenuButton"
-              aria-label="Open navigation menu"
-              class="lg:hidden w-10 h-10 flex items-center justify-center"
-            >
-              <i data-lucide="menu" class="w-5 h-5"></i>
-            </button>
-          </div>
-        </div>
-
-        <nav
-          id="mobileMenu"
-          class="hidden lg:hidden pb-5 border-t theme-border pt-4"
-        >
-          <div class="flex flex-col gap-4 text-sm theme-muted">
-            <a href="../index.html" class="theme-link">Home</a>
-            <a href="about.html" class="theme-link">About</a>
-            <a href="research.html" class="theme-link">Research</a>
-            <a href="case-reviews.html" class="theme-link">Case Reviews</a>
-            <a href="publications.html" class="theme-link">Publications</a>
-            <a href="education.html" class="theme-link">Education</a>
-            <a href="skills.html" class="theme-link">Skills</a>
-            <a href="writing.html" class="theme-link">Writing</a>
-            <a href="contact.html" class="theme-link">Contact</a>
-          </div>
-        </nav>
-      </div>
-    </header>
+    <div id="site-header"></div>
 
     <main>
       <!-- Hero -->
@@ -458,42 +407,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t theme-border theme-surface">
-      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-10">
-        <div class="flex flex-col md:flex-row justify-between gap-8">
-          <div>
-            <a href="../index.html" class="font-serif text-xl font-semibold">
-              MD. ABU SUFIAN TALUKDAR
-            </a>
-            <p class="text-xs tracking-[.18em] theme-muted mt-2">
-              LEGAL RESEARCHER · LAW STUDENT · WRITER
-            </p>
-            <p class="text-sm theme-muted mt-4">
-              Exploring Law. Questioning Ideas. Understanding Justice.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm theme-muted">
-            <a href="../index.html" class="theme-link">Home</a>
-            <a href="about.html" class="theme-link">About</a>
-            <a href="research.html" class="theme-link">Research</a>
-            <a href="writing.html" class="theme-link">Writing</a>
-            <a href="contact.html" class="theme-link">Contact</a>
-            <a href="privacy.html" class="theme-accent">Privacy Policy</a>
-          </div>
-        </div>
-
-        <div
-          class="border-t theme-border mt-8 pt-6 flex flex-col sm:flex-row justify-between gap-3"
-        >
-          <p class="text-xs theme-muted">
-            © <span id="currentYear"></span> MD. Abu Sufian Talukdar. All rights
-            reserved.
-          </p>
-          <p class="text-xs theme-muted">Built with purpose and clarity.</p>
-        </div>
-      </div>
-    </footer>
+    <div id="site-footer"></div>
 
     <script>
       // Theme management
@@ -535,5 +449,8 @@
       lucide.createIcons();
       updateThemeIcon();
     </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/assets/js/header.js" defer></script>
+    <script src="/assets/js/footer.js" defer></script>
   </body>
 </html>
