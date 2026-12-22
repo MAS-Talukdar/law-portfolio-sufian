@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="bn" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#064536" />
+
+    <title>মুসলিম উত্তরাধিকার ক্যালকুলেটর | ফারায়েজ ও সম্পত্তি বণ্টন</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Hind Siliguri", "system-ui", "sans-serif"],
+              serif: ["Noto Serif Bengali", "serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            colors: {
+              primary: {
+                50: "#effcf8",
+                100: "#d5f5e9",
+                200: "#aeead4",
+                500: "#159b78",
+                600: "#0e8266",
+                700: "#096b55",
+                800: "#075443",
+                900: "#064536",
+                950: "#042f25",
+              },
+              gold: {
+                50: "#fdfaf2",
+                100: "#f9f0d8",
+                500: "#c59b27",
+                600: "#a37c14",
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Hind Siliguri", sans-serif;
+        background-color: #f4f6f5;
+        color: #1e293b;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .field {
+        width: 100%;
+        padding: 10px 13px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        background: #fff;
+        color: #0f172a;
+        font-size: 15px;
+        font-weight: 500;
+        outline: none;
+        transition: all 0.18s ease;
+      }
+
+      .field:hover {
+        border-color: #94a3b8;
+      }
+
+      .field:focus {
+        border-color: #096b55;
+        box-shadow: 0 0 0 3px rgba(9, 107, 85, 0.12);
+      }
+
+      .field:disabled {
+        background: #f1f5f9;
+        color: #94a3b8;
+        cursor: not-allowed;
+        opacity: 0.65;
+      }
+
+      .panel {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      }
+
+      @media (min-width: 640px) {
+        .panel {
+          padding: 26px;
+        }
+      }
+
+      .heir-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      @media (min-width: 640px) {
+        .heir-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 14px;
+        }
+      }
+
+      .heir-item {
+        padding: 13px 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background: #f8fafc;
+        transition: all 0.18s ease;
+        min-width: 0;
+      }
+
+      .heir-item:focus-within {
+        background: #fff;
+        border-color: #159b78;
+        box-shadow: 0 4px 12px -4px rgba(9, 107, 85, 0.12);
+      }
+
+      .heir-item label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 8px;
+      }
+
+      .heir-item input {
+        width: 100%;
+        background: #fff;
+      }
+
+      .islamic-geo-bg {
+        background-color: #064536;
+        background-image:
+          radial-gradient(
+            circle at 100% 0%,
+            rgba(21, 155, 120, 0.25) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 0% 100%,
+            rgba(197, 155, 39, 0.14) 0%,
+            transparent 40%
+          );
+      }
+
+      #results {
+        scroll-margin-top: 90px;
+      }
+
+      #pieChart svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 14mm 14mm 16mm;
+        }
+
+        body {
+          background: #fff !important;
+          color: #0f172a !important;
+          font-size: 12pt !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        .no-print,
+        footer {
+          display: none !important;
+        }
+
+        .print-only {
+          display: block !important;
+        }
+
+        #results {
+          display: block !important;
+          margin-top: 0 !important;
+          padding-top: 0 !important;
+          border-top: none !important;
+        }
+
+        #summary {
+          display: grid !important;
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          gap: 10px !important;
+        }
+
+        .panel {
+          break-inside: avoid;
+          page-break-inside: avoid;
+          box-shadow: none !important;
+          border: 1px solid #cbd5e1 !important;
+          padding: 14px 16px !important;
+          border-radius: 8px !important;
+        }
+
+        table {
+          width: 100% !important;
+          min-width: 100% !important;
+          border-collapse: collapse !important;
+        }
+
+        thead {
+          background-color: #064536 !important;
+          color: #fff !important;
+        }
+
+        th,
+        td {
+          padding: 7px 8px !important;
+          border-bottom: 1px solid #cbd5e1 !important;
+          font-size: 10pt !important;
+        }
+
+        main {
+          max-width: 100% !important;
+          width: 100% !important;
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+
+        .overflow-x-auto {
+          overflow: visible !important;
+        }
+
+        .grid.lg\\:grid-cols-2 {
+          display: block !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    class="min-h-screen flex flex-col selection:bg-primary-500/20 selection:text-primary-900"
+  >
+    <!-- TOP STRIP -->
+    <div
+      class="bg-primary-950 text-primary-100 text-xs border-b border-white/10 no-print"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-3"
+      >
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="font-medium tracking-wide">
+            মুসলিম পারিবারিক আইন ও ফারায়েজ গণনা ব্যবস্থা · বাংলাদেশ
+          </span>
+        </div>
+
+        <span
+          class="hidden sm:inline-flex items-center gap-1.5 text-primary-200/80"
+        >
+          <i data-lucide="scale" class="w-3.5 h-3.5 text-gold-500"></i>
+          <span>সুন্নি-হানাফি ফিকহ অনুসারে</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <header
+      class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 min-h-16 sm:min-h-[72px] flex items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div
+            class="w-11 h-11 rounded-xl bg-gradient-to-br from-primary-800 to-primary-700 text-white flex items-center justify-center shadow-sm border border-primary-600/30 shrink-0"
+          >
+            <span class="font-serif text-2xl font-bold text-gold-100">উ</span>
+          </div>
+
+          <div class="min-w-0">
+            <h1
+              class="text-lg sm:text-xl font-bold text-slate-900 leading-tight"
+            >
+              উত্তরাধিকার ক্যালকুলেটর
+            </h1>
+            <p class="text-xs text-slate-500 font-medium">
+              মুসলিম উত্তরাধিকার আইন · সুন্নি-হানাফি
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="#results"
+          id="quickJumpResults"
+          class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-primary-700 px-3 py-2 rounded-lg hover:bg-slate-100 transition"
+        >
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+          <span>ফলাফল অংশ</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section
+      class="islamic-geo-bg text-white border-b-4 border-gold-500 py-9 sm:py-12 no-print"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-gold-100 mb-3.5"
+          >
+            <i
+              data-lucide="book-open-check"
+              class="w-3.5 h-3.5 text-gold-500"
+            ></i>
+            <span>ফারায়েজ / মুসলিম উত্তরাধিকার</span>
+          </div>
+
+          <h2
+            class="font-serif text-3xl sm:text-4xl md:text-[42px] font-bold leading-tight tracking-tight"
+          >
+            সম্পত্তি বণ্টন ক্যালকুলেটর
+          </h2>
+
+          <p
+            class="text-primary-100/90 text-sm sm:text-base mt-3 leading-relaxed max-w-2xl"
+          >
+            মৃত ব্যক্তির সম্পত্তি এবং জীবিত উত্তরাধিকারীদের তথ্য প্রদান করুন।
+            প্রাথমিক হিসাব অনুযায়ী প্রত্যেক উত্তরাধিকারীর প্রাপ্য অংশ দেখুন।
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
+      <!-- LEGAL DISCLAIMER -->
+      <div
+        class="bg-amber-50/90 border border-amber-200 border-l-4 border-l-amber-500 rounded-xl p-4 sm:p-5 mb-7 flex items-start gap-3.5 shadow-sm no-print"
+      >
+        <div
+          class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5"
+        >
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+
+        <div class="text-sm text-amber-950 leading-relaxed">
+          <strong class="font-bold text-amber-900">আইনি সতর্কতা:</strong>
+          এটি একটি শিক্ষামূলক ও প্রাথমিক হিসাবের টুল। সব জটিল উত্তরাধিকার
+          পরিস্থিতি, বিরোধপূর্ণ দাবি, বিশেষ বিধান এবং আদালতের ব্যাখ্যা এতে
+          অন্তর্ভুক্ত নয়। চূড়ান্ত সম্পত্তি বণ্টনের আগে আইনজ্ঞের পরামর্শ নিন।
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 sm:gap-7 items-start">
+        <!-- INPUT FORM -->
+        <div class="lg:col-span-2 space-y-6 no-print">
+          <!-- 1. ESTATE DETAILS -->
+          <section class="panel border-t-4 border-t-primary-700">
+            <div
+              class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4 mb-5"
+            >
+              <div class="flex items-center gap-3">
+                <span
+                  class="w-9 h-9 rounded-xl bg-primary-700 text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0"
+                  >১</span
+                >
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900">
+                    মৃত ব্যক্তির বিবরণ
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    সম্পত্তি ও প্রয়োজনীয় তথ্য প্রদান করুন।
+                  </p>
+                </div>
+              </div>
+
+              <i
+                data-lucide="landmark"
+                class="w-5 h-5 text-slate-400 shrink-0 hidden sm:block"
+              ></i>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 sm:gap-5">
+              <div>
+                <label
+                  for="deceasedName"
+                  class="block text-sm font-semibold text-slate-700 mb-1.5"
+                >
+                  মৃত ব্যক্তির নাম
+                </label>
+                <input
+                  id="deceasedName"
+                  class="field"
+                  placeholder="নাম লিখুন"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="gender"
+                  class="block text-sm font-semibold text-slate-700 mb-1.5"
+                >
+                  মৃত ব্যক্তির লিঙ্গ
+                </label>
+                <select id="gender" class="field">
+                  <option value="male">পুরুষ</option>
+                  <option value="female">নারী</option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  for="estate"
+                  class="block text-sm font-semibold text-slate-700 mb-1.5"
+                >
+                  মোট নগদ সম্পত্তির মূল্য (৳)
+                </label>
+                <input
+                  id="estate"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  class="field tabular-nums font-semibold text-primary-900"
+                  placeholder="যেমন: 1000000"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="landArea"
+                  class="block text-sm font-semibold text-slate-700 mb-1.5"
+                >
+                  মোট জমির পরিমাণ (শতাংশ)
+                </label>
+                <input
+                  id="landArea"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0"
+                  class="field tabular-nums font-semibold text-primary-900"
+                  placeholder="যেমন: ৫০"
+                />
+                <p class="text-xs text-slate-500 mt-1">
+                  মৃত ব্যক্তির মালিকানাধীন মোট জমির পরিমাণ লিখুন।
+                </p>
+              </div>
+
+              <div>
+                <label
+                  for="funeral"
+                  class="block text-sm font-semibold text-slate-700 mb-1.5"
+                >
+                  দাফন-কাফনের খরচ (৳)
+                </label>
+                <input
+                  id="funeral"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="debts"
+                  class="block text-sm font-semibold text-slate-700 mb-1.5"
+                >
+                  ঋণ ও দেনা (৳)
+                </label>
+                <input
+                  id="debts"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="will"
+                  class="block text-sm font-semibold text-slate-700 mb-1.5"
+                >
+                  ওসিয়ত (৳)
+                </label>
+                <input
+                  id="will"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+            </div>
+
+            <div
+              class="mt-5 bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 flex items-start gap-2.5 text-xs text-slate-600 leading-6"
+            >
+              <i
+                data-lucide="info"
+                class="w-4 h-4 text-primary-700 shrink-0 mt-1"
+              ></i>
+              <p>
+                প্রথমে যুক্তিসংগত দাফন-কাফনের খরচ ও ঋণ বাদ দিয়ে, এরপর বৈধ ওসিয়ত
+                কার্যকর করতে হবে। এই ফর্মে ওসিয়তকে অ-উত্তরাধিকারীর অনুকূলে
+                এক-তৃতীয়াংশের মধ্যে বৈধ ওসিয়ত হিসেবে ধরা হয়েছে। বিশেষ সম্মতির
+                প্রয়োজন হলে আলাদা আইনি যাচাই প্রয়োজন।
+              </p>
+            </div>
+          </section>
+
+          <!-- 2. SPOUSE -->
+          <section class="panel">
+            <div
+              class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4 mb-5"
+            >
+              <div class="flex items-center gap-3">
+                <span
+                  class="w-9 h-9 rounded-xl bg-primary-50 border border-primary-200 text-primary-800 flex items-center justify-center font-bold text-base shrink-0"
+                  >২</span
+                >
+                <div>
+                  <h3 class="font-bold text-lg sm:text-xl text-slate-900">
+                    স্বামী ও স্ত্রী
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    জীবিত স্বামী অথবা স্ত্রীর সংখ্যা দিন।
+                  </p>
+                </div>
+              </div>
+              <i
+                data-lucide="heart-handshake"
+                class="w-5 h-5 text-slate-400 shrink-0 hidden sm:block"
+              ></i>
+            </div>
+
+            <div class="heir-grid">
+              <div class="heir-item">
+                <label for="husband">স্বামী</label>
+                <input
+                  id="husband"
+                  type="number"
+                  min="0"
+                  max="1"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+
+              <div class="heir-item">
+                <label for="wives">স্ত্রী (সংখ্যা)</label>
+                <input
+                  id="wives"
+                  type="number"
+                  min="0"
+                  max="4"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-500 mt-3">
+              মৃত ব্যক্তির লিঙ্গ অনুযায়ী প্রযোজ্য spouse input সক্রিয় থাকবে।
+            </p>
+          </section>
+
+          <!-- 3. CHILDREN -->
+          <section class="panel">
+            <div
+              class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4 mb-5"
+            >
+              <div class="flex items-center gap-3">
+                <span
+                  class="w-9 h-9 rounded-xl bg-primary-50 border border-primary-200 text-primary-800 flex items-center justify-center font-bold text-base shrink-0"
+                  >৩</span
+                >
+                <div>
+                  <h3 class="font-bold text-lg sm:text-xl text-slate-900">
+                    সন্তান ও বংশধর
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    জীবিত সন্তান এবং পুত্রের বংশধরের সংখ্যা দিন।
+                  </p>
+                </div>
+              </div>
+              <i
+                data-lucide="users"
+                class="w-5 h-5 text-slate-400 shrink-0 hidden sm:block"
+              ></i>
+            </div>
+
+            <div class="heir-grid">
+              <div class="heir-item">
+                <label for="sons">পুত্র</label>
+                <input
+                  id="sons"
+                  type="number"
+                  min="0"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+
+              <div class="heir-item">
+                <label for="daughters">কন্যা</label>
+                <input
+                  id="daughters"
+                  type="number"
+                  min="0"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+
+              <div class="heir-item">
+                <label for="grandsons">পুত্রের পুত্র</label>
+                <input
+                  id="grandsons"
+                  type="number"
+                  min="0"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+
+              <div class="heir-item">
+                <label for="granddaughters">পুত্রের কন্যা</label>
+                <input
+                  id="granddaughters"
+                  type="number"
+                  min="0"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+            </div>
+
+            <div
+              class="mt-5 p-3.5 rounded-xl bg-sky-50/90 border border-sky-200/80 text-sky-950 text-xs sm:text-sm flex items-start gap-2.5 leading-relaxed"
+            >
+              <i
+                data-lucide="scale"
+                class="w-4 h-4 text-sky-700 shrink-0 mt-1"
+              ></i>
+              <p>
+                মৃত পুত্র বা কন্যার সন্তানদের জন্য বাংলাদেশে Muslim Family Laws
+                Ordinance, 1961-এর ধারা ৪ প্রাসঙ্গিক হতে পারে। এই সংস্করণে তাদের
+                প্রতিনিধিত্বের অংশ স্বয়ংক্রিয়ভাবে গণনা করা হচ্ছে না।
+              </p>
+            </div>
+          </section>
+
+          <!-- 4. PARENTS -->
+          <section class="panel">
+            <div
+              class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4 mb-5"
+            >
+              <div class="flex items-center gap-3">
+                <span
+                  class="w-9 h-9 rounded-xl bg-primary-50 border border-primary-200 text-primary-800 flex items-center justify-center font-bold text-base shrink-0"
+                  >৪</span
+                >
+                <div>
+                  <h3 class="font-bold text-lg sm:text-xl text-slate-900">
+                    পিতা-মাতা ও ঊর্ধ্বতন আত্মীয়
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    জীবিত আত্মীয়দের সংখ্যা নির্বাচন করুন।
+                  </p>
+                </div>
+              </div>
+              <i
+                data-lucide="git-fork"
+                class="w-5 h-5 text-slate-400 shrink-0 hidden sm:block"
+              ></i>
+            </div>
+
+            <div class="heir-grid">
+              <div class="heir-item">
+                <label for="father">পিতা</label>
+                <input
+                  id="father"
+                  type="number"
+                  min="0"
+                  max="1"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+
+              <div class="heir-item">
+                <label for="mother">মাতা</label>
+                <input
+                  id="mother"
+                  type="number"
+                  min="0"
+                  max="1"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+
+              <div class="heir-item">
+                <label for="grandfather">দাদা (পিতার পিতা)</label>
+                <input
+                  id="grandfather"
+                  type="number"
+                  min="0"
+                  max="1"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+
+              <div class="heir-item">
+                <label for="grandmother">দাদি (পিতার মাতা)</label>
+                <input
+                  id="grandmother"
+                  type="number"
+                  min="0"
+                  max="1"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+
+              <div class="heir-item">
+                <label for="maternalGrandmother">নানি (মাতার মাতা)</label>
+                <input
+                  id="maternalGrandmother"
+                  type="number"
+                  min="0"
+                  max="1"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. SIBLINGS -->
+          <section class="panel">
+            <div
+              class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4 mb-5"
+            >
+              <div class="flex items-center gap-3">
+                <span
+                  class="w-9 h-9 rounded-xl bg-primary-50 border border-primary-200 text-primary-800 flex items-center justify-center font-bold text-base shrink-0"
+                  >৫</span
+                >
+                <div>
+                  <h3 class="font-bold text-lg sm:text-xl text-slate-900">
+                    ভাই ও বোন
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    সম্পর্ক অনুযায়ী জীবিত ভাই-বোনের সংখ্যা দিন।
+                  </p>
+                </div>
+              </div>
+              <i
+                data-lucide="network"
+                class="w-5 h-5 text-slate-400 shrink-0 hidden sm:block"
+              ></i>
+            </div>
+
+            <div class="space-y-5">
+              <div>
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="w-2 h-2 rounded-full bg-primary-600"></span>
+                  <h4 class="text-sm font-bold text-primary-800">
+                    সহোদর ভাই-বোন
+                  </h4>
+                </div>
+
+                <div class="heir-grid">
+                  <div class="heir-item">
+                    <label for="fullBrothers">সহোদর ভাই</label>
+                    <input
+                      id="fullBrothers"
+                      type="number"
+                      min="0"
+                      value="0"
+                      class="field tabular-nums"
+                    />
+                  </div>
+
+                  <div class="heir-item">
+                    <label for="fullSisters">সহোদর বোন</label>
+                    <input
+                      id="fullSisters"
+                      type="number"
+                      min="0"
+                      value="0"
+                      class="field tabular-nums"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="w-2 h-2 rounded-full bg-primary-600"></span>
+                  <h4 class="text-sm font-bold text-primary-800">
+                    বৈমাত্রেয় ভাই-বোন
+                  </h4>
+                </div>
+
+                <div class="heir-grid">
+                  <div class="heir-item">
+                    <label for="consBrothers">বৈমাত্রেয় ভাই</label>
+                    <input
+                      id="consBrothers"
+                      type="number"
+                      min="0"
+                      value="0"
+                      class="field tabular-nums"
+                    />
+                  </div>
+
+                  <div class="heir-item">
+                    <label for="consSisters">বৈমাত্রেয় বোন</label>
+                    <input
+                      id="consSisters"
+                      type="number"
+                      min="0"
+                      value="0"
+                      class="field tabular-nums"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="w-2 h-2 rounded-full bg-primary-600"></span>
+                  <h4 class="text-sm font-bold text-primary-800">
+                    বৈপিত্রেয় ভাই-বোন
+                  </h4>
+                </div>
+
+                <div class="heir-grid">
+                  <div class="heir-item">
+                    <label for="uterineBrothers">বৈপিত্রেয় ভাই</label>
+                    <input
+                      id="uterineBrothers"
+                      type="number"
+                      min="0"
+                      value="0"
+                      class="field tabular-nums"
+                    />
+                  </div>
+
+                  <div class="heir-item">
+                    <label for="uterineSisters">বৈপিত্রেয় বোন</label>
+                    <input
+                      id="uterineSisters"
+                      type="number"
+                      min="0"
+                      value="0"
+                      class="field tabular-nums"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. DISTANT HEIRS -->
+          <section class="panel">
+            <div
+              class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4 mb-5"
+            >
+              <div class="flex items-center gap-3">
+                <span
+                  class="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center font-bold text-base shrink-0"
+                  >৬</span
+                >
+                <div>
+                  <h3 class="font-bold text-lg sm:text-xl text-slate-900">
+                    অন্যান্য আসাবা আত্মীয়
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    এই আত্মীয়দের তথ্য রেকর্ড করা হবে। এই সংস্করণে তাদের
+                    উত্তরাধিকার নির্ধারণ স্বয়ংক্রিয় নয়।
+                  </p>
+                </div>
+              </div>
+              <i
+                data-lucide="user-plus"
+                class="w-5 h-5 text-slate-400 shrink-0 hidden sm:block"
+              ></i>
+            </div>
+
+            <div class="heir-grid">
+              <div class="heir-item">
+                <label for="fullNephews">সহোদর ভাইয়ের পুত্র</label>
+                <input
+                  id="fullNephews"
+                  type="number"
+                  min="0"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+
+              <div class="heir-item">
+                <label for="consNephews">বৈমাত্রেয় ভাইয়ের পুত্র</label>
+                <input
+                  id="consNephews"
+                  type="number"
+                  min="0"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+
+              <div class="heir-item">
+                <label for="paternalUncles">চাচা</label>
+                <input
+                  id="paternalUncles"
+                  type="number"
+                  min="0"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+
+              <div class="heir-item">
+                <label for="cousins">চাচাতো ভাই</label>
+                <input
+                  id="cousins"
+                  type="number"
+                  min="0"
+                  value="0"
+                  class="field tabular-nums"
+                />
+              </div>
+            </div>
+          </section>
+
+          <!-- ACTION BUTTONS -->
+          <div
+            class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row gap-3"
+          >
+            <button
+              id="calculateBtn"
+              type="button"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-primary-700 hover:bg-primary-800 active:bg-primary-900 text-white py-3.5 px-6 rounded-xl text-base font-bold shadow-sm transition cursor-pointer"
+            >
+              <i data-lucide="calculator" class="w-5 h-5 text-gold-100"></i>
+              <span>হিসাব করুন →</span>
+            </button>
+
+            <button
+              id="resetBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-50 hover:bg-red-50 text-slate-700 hover:text-red-700 border border-slate-300 hover:border-red-200 rounded-xl text-sm font-semibold transition cursor-pointer"
+            >
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>মুছে ফেলুন</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside class="space-y-6 lg:sticky lg:top-24 no-print">
+          <!-- DISTRIBUTION STEPS -->
+          <div class="panel border-t-4 border-t-gold-500">
+            <div
+              class="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-100"
+            >
+              <div
+                class="w-8 h-8 rounded-lg bg-gold-50 text-gold-600 flex items-center justify-center"
+              >
+                <i data-lucide="list-ordered" class="w-4 h-4"></i>
+              </div>
+              <h3 class="font-bold text-base text-slate-900">
+                সম্পত্তি বণ্টনের ধাপ
+              </h3>
+            </div>
+
+            <div class="space-y-3.5 text-sm">
+              <div
+                class="flex items-center gap-3 p-2 rounded-lg bg-slate-50/80"
+              >
+                <span
+                  class="w-7 h-7 rounded-md bg-primary-50 border border-primary-200 text-primary-800 font-bold text-xs flex items-center justify-center shrink-0"
+                  >০১</span
+                >
+                <p class="font-medium text-slate-700">দাফন-কাফনের খরচ বাদ</p>
+              </div>
+
+              <div
+                class="flex items-center gap-3 p-2 rounded-lg bg-slate-50/80"
+              >
+                <span
+                  class="w-7 h-7 rounded-md bg-primary-50 border border-primary-200 text-primary-800 font-bold text-xs flex items-center justify-center shrink-0"
+                  >০২</span
+                >
+                <p class="font-medium text-slate-700">ঋণ ও দেনা পরিশোধ</p>
+              </div>
+
+              <div
+                class="flex items-center gap-3 p-2 rounded-lg bg-slate-50/80"
+              >
+                <span
+                  class="w-7 h-7 rounded-md bg-primary-50 border border-primary-200 text-primary-800 font-bold text-xs flex items-center justify-center shrink-0"
+                  >০৩</span
+                >
+                <p class="font-medium text-slate-700">বৈধ ওসিয়ত কার্যকর</p>
+              </div>
+
+              <div
+                class="flex items-center gap-3 p-2 rounded-lg bg-slate-50/80"
+              >
+                <span
+                  class="w-7 h-7 rounded-md bg-primary-50 border border-primary-200 text-primary-800 font-bold text-xs flex items-center justify-center shrink-0"
+                  >০৪</span
+                >
+                <p class="font-medium text-slate-700">
+                  জবিউল ফুরুজের অংশ নির্ধারণ
+                </p>
+              </div>
+
+              <div
+                class="flex items-center gap-3 p-2 rounded-lg bg-slate-50/80"
+              >
+                <span
+                  class="w-7 h-7 rounded-md bg-primary-50 border border-primary-200 text-primary-800 font-bold text-xs flex items-center justify-center shrink-0"
+                  >০৫</span
+                >
+                <p class="font-medium text-slate-700">
+                  আউল / রদ / আসাবা প্রয়োগ
+                </p>
+              </div>
+
+              <div
+                class="flex items-center gap-3 p-2 rounded-lg bg-primary-50/60 border border-primary-100"
+              >
+                <span
+                  class="w-7 h-7 rounded-md bg-primary-700 text-white font-bold text-xs flex items-center justify-center shrink-0"
+                  >০৬</span
+                >
+                <p class="font-bold text-primary-900">চূড়ান্ত বণ্টন</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- GLOSSARY -->
+          <div class="panel">
+            <div
+              class="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-100"
+            >
+              <div
+                class="w-8 h-8 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center"
+              >
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+              </div>
+              <h3 class="font-bold text-base text-slate-900">
+                গুরুত্বপূর্ণ পরিভাষা
+              </h3>
+            </div>
+
+            <div class="divide-y divide-slate-100 text-sm">
+              <div class="py-2.5 first:pt-0">
+                <p class="font-bold text-primary-900">জবিউল ফুরুজ</p>
+                <p
+                  class="text-slate-500 text-xs sm:text-sm mt-0.5 leading-relaxed"
+                >
+                  যাদের অংশ কোরআন ও সুন্নাহ দ্বারা নির্ধারিত।
+                </p>
+              </div>
+
+              <div class="py-2.5">
+                <p class="font-bold text-primary-900">আসাবা</p>
+                <p
+                  class="text-slate-500 text-xs sm:text-sm mt-0.5 leading-relaxed"
+                >
+                  নির্ধারিত অংশ দেওয়ার পর অবশিষ্ট সম্পত্তির অধিকারী।
+                </p>
+              </div>
+
+              <div class="py-2.5">
+                <p class="font-bold text-primary-900">আউল</p>
+                <p
+                  class="text-slate-500 text-xs sm:text-sm mt-0.5 leading-relaxed"
+                >
+                  নির্ধারিত অংশের যোগফল একের বেশি হলে আনুপাতিক হ্রাস।
+                </p>
+              </div>
+
+              <div class="py-2.5">
+                <p class="font-bold text-primary-900">রদ্দ</p>
+                <p
+                  class="text-slate-500 text-xs sm:text-sm mt-0.5 leading-relaxed"
+                >
+                  আসাবা না থাকলে স্বামী-স্ত্রী ব্যতীত যোগ্য অংশীদারদের মধ্যে
+                  উদ্বৃত্ত ফেরত।
+                </p>
+              </div>
+
+              <div class="py-2.5 last:pb-0">
+                <p class="font-bold text-primary-900">হাজব</p>
+                <p
+                  class="text-slate-500 text-xs sm:text-sm mt-0.5 leading-relaxed"
+                >
+                  নিকটবর্তী উত্তরাধিকারীর কারণে অন্য উত্তরাধিকারীর বঞ্চিত হওয়া।
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- OFFICIAL PORTAL -->
+          <div
+            class="bg-gradient-to-br from-primary-900 to-primary-800 text-white rounded-2xl p-5 shadow-sm border border-primary-700"
+          >
+            <div
+              class="flex items-center gap-2 text-gold-100 text-xs font-bold uppercase tracking-wider mb-1.5"
+            >
+              <i data-lucide="shield-check" class="w-4 h-4 text-gold-500"></i>
+              <span>আইনি রেফারেন্স</span>
+            </div>
+
+            <p class="text-xs text-primary-100/90 leading-relaxed">
+              Muslim Family Laws Ordinance, 1961 — Section 4-ও যাচাই করুন।
+            </p>
+
+            <a
+              href="https://uttoradhikar.gov.bd/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3.5 inline-flex items-center gap-1.5 bg-white text-primary-900 hover:bg-primary-50 px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm"
+            >
+              <span>সরকারি উত্তরাধিকার পোর্টাল</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- RESULTS SECTION -->
+      <section
+        id="results"
+        class="hidden mt-12 pt-8 border-t-2 border-slate-200 space-y-6"
+      >
+        <!-- PRINT HEADER -->
+        <div class="hidden print-only border-b-2 border-primary-900 pb-3 mb-4">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p
+                class="text-xs font-bold text-primary-800 uppercase tracking-wider"
+              >
+                মুসলিম পারিবারিক আইন ও ফারায়েজ গণনা ব্যবস্থা · বাংলাদেশ
+              </p>
+              <h1 class="font-serif text-xl font-bold text-slate-900 mt-0.5">
+                মুসলিম উত্তরাধিকার সম্পত্তি বণ্টন প্রতিবেদন
+              </h1>
+            </div>
+
+            <div class="text-right text-xs text-slate-600">
+              <p>
+                প্রস্তুতির তারিখ:
+                <span
+                  id="printDate"
+                  class="font-semibold text-slate-900"
+                ></span>
+              </p>
+              <p class="mt-0.5">উৎস: উত্তরাধিকার ক্যালকুলেটর</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORT TITLE -->
+        <div
+          class="bg-white border border-slate-200 border-t-4 border-t-primary-700 rounded-2xl p-6 shadow-sm flex flex-wrap items-center justify-between gap-4"
+        >
+          <div>
+            <div
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-primary-700 uppercase tracking-wider mb-1"
+            >
+              <i data-lucide="file-check-2" class="w-4 h-4"></i>
+              <span>হিসাবের ফলাফল</span>
+            </div>
+
+            <h2
+              class="font-serif text-2xl sm:text-3xl font-bold text-slate-900"
+            >
+              সম্পত্তি বণ্টনের প্রতিবেদন
+            </h2>
+
+            <p
+              id="reportName"
+              class="text-sm text-slate-600 font-medium mt-1.5"
+            ></p>
+          </div>
+
+          <div class="flex gap-2.5 no-print">
+            <button
+              type="button"
+              onclick="window.print()"
+              class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition cursor-pointer"
+            >
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>প্রিন্ট / PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUMMARY -->
+        <div
+          id="summary"
+          class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums"
+        ></div>
+
+        <!-- PIE CHART -->
+        <div class="panel">
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100"
+          >
+            <div>
+              <h3 class="font-bold text-lg text-slate-900">
+                সম্পত্তি বণ্টনের চিত্র
+              </h3>
+              <p class="text-sm text-slate-500 mt-1">
+                প্রত্যেক উত্তরাধিকারীর ব্যক্তিগত প্রাপ্য অংশ
+              </p>
+            </div>
+
+            <span
+              class="text-xs font-semibold text-primary-800 bg-primary-50 border border-primary-200 px-3 py-1.5 rounded-lg"
+            >
+              Percentage Distribution
+            </span>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6 items-center">
+            <div class="flex justify-center items-center min-h-[260px]">
+              <div
+                id="pieChart"
+                class="w-full max-w-[280px] aspect-square"
+              ></div>
+            </div>
+
+            <div>
+              <h4 class="text-sm font-bold text-slate-800 mb-4">
+                বণ্টনের বিস্তারিত
+              </h4>
+              <div id="pieLegend" class="space-y-3"></div>
+              <p
+                id="pieChartNote"
+                class="mt-5 text-xs text-slate-500 leading-relaxed"
+              ></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DISTRIBUTION TABLE -->
+        <div class="panel overflow-hidden p-0">
+          <div
+            class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between"
+          >
+            <div class="flex items-center gap-2">
+              <i data-lucide="table" class="w-4 h-4 text-primary-700"></i>
+              <h3 class="font-bold text-lg text-slate-900">
+                উত্তরাধিকারীদের প্রাপ্য অংশ
+              </h3>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table
+              class="w-full min-w-[700px] text-sm text-left border-collapse"
+            >
+              <thead
+                class="bg-primary-900 text-white text-xs uppercase tracking-wider"
+              >
+                <tr>
+                  <th class="px-5 py-3.5 font-semibold">উত্তরাধিকারী</th>
+                  <th class="px-5 py-3.5 font-semibold">অংশ</th>
+                  <th class="px-5 py-3.5 font-semibold">শতকরা</th>
+                  <th class="px-5 py-3.5 font-semibold">জমি (শতাংশ)</th>
+                  <th class="px-5 py-3.5 font-semibold text-right">টাকা</th>
+                </tr>
+              </thead>
+
+              <tbody
+                id="resultRows"
+                class="divide-y divide-slate-200 bg-white tabular-nums"
+              ></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- DETAILS AND EXCLUSIONS -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="panel">
+            <div
+              class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-100"
+            >
+              <i data-lucide="receipt" class="w-4 h-4 text-primary-700"></i>
+              <h3 class="font-bold text-lg text-slate-900">হিসাবের বিবরণ</h3>
+            </div>
+
+            <div
+              id="calculationDetails"
+              class="space-y-3 text-sm tabular-nums"
+            ></div>
+          </div>
+
+          <div class="panel">
+            <div
+              class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-100"
+            >
+              <i data-lucide="user-x" class="w-4 h-4 text-amber-600"></i>
+              <h3 class="font-bold text-lg text-slate-900">
+                বঞ্চিত উত্তরাধিকারী ও সতর্কতা
+              </h3>
+            </div>
+
+            <div id="excludedHeirs" class="space-y-3 text-sm"></div>
+          </div>
+        </div>
+
+        <!-- VERIFICATION -->
+        <div class="panel border-l-4 border-l-primary-700 bg-primary-50/30">
+          <div class="flex items-center gap-2 mb-2.5">
+            <i
+              data-lucide="check-circle-2"
+              class="w-5 h-5 text-primary-700"
+            ></i>
+            <h3 class="font-bold text-base text-slate-900">বণ্টন যাচাই</h3>
+          </div>
+
+          <div id="verification" class="text-sm tabular-nums"></div>
+        </div>
+
+        <!-- PRINT FOOTNOTE -->
+        <div
+          class="hidden print-only pt-3 border-t border-slate-300 text-[11px] text-slate-600 leading-relaxed"
+        >
+          <strong>বিঃদ্রঃ</strong>
+          এটি সুন্নি-হানাফি ফিকহ অনুসারে প্রস্তুতকৃত একটি প্রাথমিক ও শিক্ষামূলক
+          হিসাব। চূড়ান্ত দলিল বা আইনি বণ্টনের পূর্বে Muslim Family Laws
+          Ordinance, 1961 সহ প্রযোজ্য আইন ও বিজ্ঞ আইনজ্ঞের পরামর্শ গ্রহণ করুন।
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="bg-primary-950 text-primary-200 border-t-4 border-gold-500 mt-14 py-8 no-print"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+        <div class="inline-flex items-center justify-center gap-2.5 mb-2">
+          <div
+            class="w-7 h-7 rounded-lg bg-primary-800 border border-primary-600 text-gold-100 flex items-center justify-center font-serif font-bold text-sm"
+          >
+            উ
+          </div>
+
+          <p class="font-bold text-base text-white">
+            মুসলিম উত্তরাধিকার ক্যালকুলেটর
+          </p>
+        </div>
+
+        <p class="text-xs text-primary-300/80 mt-1">
+          শিক্ষামূলক · আইন বিষয়ক টুল · DEVELOPED BY SHERLOCK
+        </p>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="./script.js"></script>
+
+    <!-- ICON INITIALIZATION -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (window.lucide) {
+          lucide.createIcons();
+        }
+      });
+    </script>
+  </body>
+</html>
